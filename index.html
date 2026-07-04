@@ -546,6 +546,61 @@ const INTER_SUBJECTS={
       {id:'IGST-14',name:'Tax Deduction at Source and Collection of Tax at Source'},{id:'IGST-15',name:'Returns'},
     ]},
   ]},
+  ICMA:{name:'Cost & Management Accounting',group:2,modules:[
+    {label:'Module 1',chapters:[
+      {id:'ICMA-1',name:'Introduction to Cost and Management Accounting'},
+      {id:'ICMA-2',name:'Material Cost'},
+      {id:'ICMA-3',name:'Employee Cost and Direct Expenses'},
+      {id:'ICMA-4',name:'Overheads — Absorption Costing Method'},
+      {id:'ICMA-5',name:'Activity Based Costing'},
+      {id:'ICMA-6',name:'Cost Sheet'},
+    ]},
+    {label:'Module 2',chapters:[
+      {id:'ICMA-7',name:'Cost Accounting Systems'},
+      {id:'ICMA-8',name:'Unit and Batch Costing'},
+      {id:'ICMA-9',name:'Job Costing'},
+      {id:'ICMA-10',name:'Process and Operation Costing'},
+      {id:'ICMA-11',name:'Joint Products and By-Products'},
+      {id:'ICMA-12',name:'Service Costing'},
+    ]},
+    {label:'Module 3',chapters:[
+      {id:'ICMA-13',name:'Standard Costing'},
+      {id:'ICMA-14',name:'Marginal Costing'},
+      {id:'ICMA-15',name:'Budget and Budgetary Control'},
+    ]},
+  ]},
+  IAE:{name:'Auditing & Ethics',group:2,modules:[
+    {label:'Module 1',chapters:[
+      {id:'IAE-1',name:'Nature, Objective and Scope of Audit'},
+      {id:'IAE-2',name:'Audit Strategy, Audit Planning and Audit Programme'},
+      {id:'IAE-3',name:'Risk Assessment and Internal Control'},
+      {id:'IAE-4',name:'Audit Evidence'},
+      {id:'IAE-5',name:'Audit of Items of Financial Statements'},
+    ]},
+    {label:'Module 2',chapters:[
+      {id:'IAE-6',name:'Audit Documentation'},
+      {id:'IAE-7',name:'Completion and Review'},
+      {id:'IAE-8',name:'Audit Report'},
+      {id:'IAE-9',name:'Special Features of Audit of Different Types of Entities'},
+      {id:'IAE-10',name:'Audit of Banks'},
+      {id:'IAE-11',name:'Ethics and Terms of Audit Engagements'},
+    ]},
+  ]},
+  IFMSM:{name:'Financial Management & Strategic Management',group:2,modules:[
+    {label:'Section A — Financial Management',chapters:[
+      {id:'IFMSM-1',name:'Financial Management and Financial Analysis'},
+      {id:'IFMSM-2',name:'Financing Decisions and Cost of Capital'},
+      {id:'IFMSM-3',name:'Capital Investment and Dividend Decisions'},
+      {id:'IFMSM-4',name:'Management of Working Capital'},
+    ]},
+    {label:'Section B — Strategic Management',chapters:[
+      {id:'IFMSM-5',name:'Introduction to Strategic Management'},
+      {id:'IFMSM-6',name:'Strategic Analysis — External Environment'},
+      {id:'IFMSM-7',name:'Strategic Analysis — Internal Environment'},
+      {id:'IFMSM-8',name:'Strategic Choices'},
+      {id:'IFMSM-9',name:'Strategy Implementation and Evaluation'},
+    ]},
+  ]},
 };
 
 // ══════════════════════════════════════════════
@@ -593,7 +648,7 @@ function storageKey(){
 function setSyncStatus(text){ const el=document.getElementById('sync-status'); if(el) el.textContent=text; }
 
 async function saveData(){
-  const data={progress,sessions,dailyGoal,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,theme};
+  const data={progress,sessions,dailyGoal,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,theme,lastSynced:new Date().toISOString()};
   const json=JSON.stringify(data);
   const key=storageKey();
   try{ localStorage.setItem(key,json); }catch(e){}
@@ -612,15 +667,35 @@ async function saveData(){
 
 async function loadData(){
   const key=storageKey();
+  // 1. Load from localStorage instantly so the app renders immediately (0ms)
+  let loadedLocally=false;
+  try{ const r=localStorage.getItem(key); if(r){ parseData(r); setSyncStatus('Loaded locally'); loadedLocally=true; } }catch(e){}
+  try{ if(!loadedLocally&&window.storage){ const r=await window.storage.get(key,false); if(r&&r.value){ parseData(r.value); setSyncStatus('Loaded locally'); loadedLocally=true; } } }catch(e){}
+  if(!loadedLocally) setSyncStatus('New profile');
+  // 2. Then sync with Firestore silently in the background
+  syncFromFirestore(key);
+}
+
+async function syncFromFirestore(key){
   try{
-    if(window.__fb&&window.__fb.ready){
-      const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));
-      if(snap.exists()){ parseData(snap.data()); setSyncStatus('Loaded from cloud'); return; }
+    if(!window.__fb||!window.__fb.ready) return;
+    const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));
+    if(!snap.exists()){ setSyncStatus('New profile — not yet synced'); return; }
+    const remote=snap.data();
+    // Only overwrite local if Firestore data is newer
+    const remoteTime=remote.lastSynced?new Date(remote.lastSynced).getTime():0;
+    const localRaw=localStorage.getItem(key);
+    const localTime=localRaw?new Date(JSON.parse(localRaw).lastSynced||0).getTime():0;
+    if(remoteTime>localTime){
+      parseData(remote);
+      initProgress();
+      buildSidebar();
+      renderView();
+      setSyncStatus('Synced from cloud');
+    } else {
+      setSyncStatus('Synced to cloud');
     }
-  }catch(e){}
-  try{ if(window.storage){ const r=await window.storage.get(key,false); if(r&&r.value){ parseData(r.value); setSyncStatus('Loaded locally'); return; } } }catch(e){}
-  try{ const r=localStorage.getItem(key); if(r){ parseData(r); setSyncStatus('Loaded locally'); return; } }catch(e){}
-  setSyncStatus('New profile');
+  }catch(e){ setSyncStatus('Cloud sync unavailable'); }
 }
 
 function parseData(raw){
@@ -657,7 +732,7 @@ function setCourse(c){
   const grpBoth=document.getElementById('grp-both');
   const grpTwo=document.getElementById('grp-2');
   if(c==='Inter'){
-    grpBoth.style.display='none'; grpTwo.style.display='none';
+    grpBoth.style.display=''; grpTwo.style.display='';
     setGroup('Group 1');
   } else {
     grpBoth.style.display=''; grpTwo.style.display='';
@@ -722,7 +797,7 @@ function mSetCourse(c,silent){
   document.getElementById('m-btn-final').className='toggle-btn'+(c==='Final'?' active':'');
   document.getElementById('m-btn-inter').className='toggle-btn'+(c==='Inter'?' active':'');
   const both=document.getElementById('m-grp-both'), two=document.getElementById('m-grp-2');
-  if(c==='Inter'){ both.style.display='none'; two.style.display='none'; if(!silent)mSetGroup('Group 1'); }
+  if(c==='Inter'){ both.style.display=''; two.style.display=''; if(!silent)mSetGroup('Group 1'); }
   else { both.style.display=''; two.style.display=''; if(!silent)mSetGroup('Both'); }
   populateAttemptOptions('m-attempt',c,true);
 }
@@ -783,7 +858,7 @@ function initProgress(){
 // ══════════════════════════════════════════════
 // SIDEBAR
 // ══════════════════════════════════════════════
-const ICONS={FR:'📊',AFM:'💹',AA:'🔍',DT:'🏛',IDT:'📦',IACC:'📒',ILAW:'⚖️',ITAX:'📋',IGST:'🧾'};
+const ICONS={FR:'📊',AFM:'💹',AA:'🔍',DT:'🏛',IDT:'📦',IACC:'📒',ILAW:'⚖️',ITAX:'📋',IGST:'🧾',ICMA:'🧮',IAE:'🔎',IFMSM:'📈'};
 function buildSidebar(){
   const subjects=getActiveSubjects();
   const g1=Object.entries(subjects).filter(([,s])=>s.group===1);
