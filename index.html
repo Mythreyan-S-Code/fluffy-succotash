@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<title>CA Study Tracker</title>
+<title>Study Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#f8f7f4;--surface:#ffffff;--surface2:#f2f0ec;--border:#e4e0d8;--border2:#d4cfc5;
+  --bg:#f8f7f4;--surface:#fff;--surface2:#f2f0ec;--border:#e4e0d8;--border2:#d4cfc5;
   --text:#1a1816;--text2:#5a5650;--text3:#9a958e;
   --accent:#2d6a4f;--accent2:#40916c;--accent-bg:#e8f5ee;
   --warn:#b5451b;--warn-bg:#fdf0eb;--amber:#8b5a00;--amber-bg:#fff8e6;
-  --badge-g1-bg:#e8f5ee;--badge-g1-text:#2d6a4f;--badge-g2-bg:#eaf0f9;--badge-g2-text:#1d4e89;
+  --nism:#1d4e89;--nism2:#2e6fbe;--nism-bg:#eaf0f9;
+  --b1bg:#e8f5ee;--b1c:#2d6a4f;--b2bg:#eaf0f9;--b2c:#1d4e89;
   --radius:10px;--radius-lg:16px;
 }
 [data-theme="dark"]{
@@ -22,129 +22,131 @@
   --text:#e8e6e1;--text2:#aaa6a0;--text3:#75726c;
   --accent:#4caf7d;--accent2:#6cc99a;--accent-bg:#1b2f25;
   --warn:#e08a64;--warn-bg:#3a2419;--amber:#e3b659;--amber-bg:#3a2f15;
-  --badge-g1-bg:#1b2f25;--badge-g1-text:#6cc99a;--badge-g2-bg:#1a2533;--badge-g2-text:#7fb0e8;
+  --nism:#7fb0e8;--nism2:#a8c8f0;--nism-bg:#1a2533;
+  --b1bg:#1b2f25;--b1c:#6cc99a;--b2bg:#1a2533;--b2c:#7fb0e8;
 }
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
-
-/* ── THEME TOGGLE ── */
-.theme-toggle{display:flex;gap:3px;background:var(--surface2);border-radius:8px;padding:2px;width:fit-content}
-.theme-btn{border:none;background:none;cursor:pointer;font-size:12px;padding:4px 9px;border-radius:6px;color:var(--text3);line-height:1;font-family:'Inter',sans-serif}
+/* THEME */
+.theme-toggle{display:flex;gap:3px;background:var(--surface2);border-radius:8px;padding:2px}
+.theme-btn{border:none;background:none;cursor:pointer;font-size:12px;padding:4px 9px;border-radius:6px;color:var(--text3);font-family:'Inter',sans-serif}
 .theme-btn.active{background:var(--surface);color:var(--accent)}
-
-/* ── SETUP ── */
+/* SETUP */
 #setup-screen{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f5ee 0%,#f8f7f4 50%,#e8f0f9 100%);padding:2rem}
 [data-theme="dark"] #setup-screen{background:linear-gradient(135deg,#15211c 0%,#14171a 50%,#141b24 100%)}
-.setup-theme-toggle{position:absolute;top:1.25rem;right:1.25rem}
-.setup-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.75rem;max-width:500px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
-.setup-logo{font-family:'Lora',serif;font-size:12px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
-.setup-title{font-family:'Lora',serif;font-size:28px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:.4rem}
+.setup-top-right{position:absolute;top:1.25rem;right:1.25rem}
+.setup-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.75rem;max-width:500px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.setup-logo{font-family:'Lora',serif;font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+.setup-title{font-family:'Lora',serif;font-size:26px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:.4rem}
 .setup-sub{font-size:13px;color:var(--text2);margin-bottom:1.75rem}
 .setup-field{margin-bottom:1.1rem}
 .setup-field label{display:block;font-size:11px;font-weight:500;color:var(--text2);margin-bottom:5px;letter-spacing:.05em;text-transform:uppercase}
 .setup-field input,.setup-field select{width:100%;padding:10px 13px;border:1px solid var(--border2);border-radius:var(--radius);font-size:14px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s}
 .setup-field input:focus,.setup-field select:focus{border-color:var(--accent2)}
-.toggle-row{display:flex;gap:.4rem;margin-bottom:1.1rem}
-.toggle-btn{flex:1;padding:9px 8px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;color:var(--text2);transition:all .2s;text-align:center}
+.toggle-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.toggle-btn{flex:1;min-width:70px;padding:9px 8px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;color:var(--text2);transition:all .2s;text-align:center}
 .toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .toggle-btn.active-soft{background:var(--accent-bg);color:var(--accent);border-color:var(--accent2);font-weight:500}
+.toggle-btn.active-nism{background:var(--nism-bg);color:var(--nism);border-color:var(--nism2);font-weight:500}
 .btn-primary{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;margin-top:1.1rem}
 .btn-primary:hover{background:var(--accent2)}
 .btn-primary:disabled{opacity:.4;cursor:not-allowed}
 .setup-note{font-size:11px;color:var(--text3);margin-top:.75rem;text-align:center}
 .setup-divider{height:1px;background:var(--border);margin:1.1rem 0}
-
-/* ── APP SHELL ── */
+.setup-switch{text-align:center;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.setup-switch-btn{background:none;border:none;color:var(--nism);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;padding:0}
+[data-theme="dark"] .setup-switch-btn{color:var(--nism2)}
+/* APP */
 #app{display:none;min-height:100vh}
 .bg-wrap{position:fixed;inset:0;z-index:0}
 .bg-img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.8)}
 .bg-overlay{position:absolute;inset:0;background:rgba(245,242,236,.89)}
 [data-theme="dark"] .bg-overlay{background:rgba(20,23,26,.92)}
 .app-layout{position:relative;z-index:1;display:flex;min-height:100vh}
-
-/* ── SIDEBAR ── */
+/* SIDEBAR */
 .sidebar{width:264px;min-height:100vh;background:rgba(255,255,255,.93);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
 [data-theme="dark"] .sidebar{background:rgba(28,32,36,.93)}
 .sidebar-header{padding:1.1rem 1.1rem .7rem;border-bottom:1px solid var(--border)}
 .sidebar-logo{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:2px}
-.sidebar-title{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text);line-height:1.3}
+.sidebar-title{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text)}
 .sidebar-meta{font-size:11px;color:var(--text3);margin-top:2px}
 .sidebar-row2{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
 .sidebar-settings-btn{font-size:10px;color:var(--accent);cursor:pointer;background:none;border:none;padding:0;font-family:'Inter',sans-serif;text-decoration:underline}
-.sync-status{font-size:10px;color:var(--text3);margin-top:6px}
+.sync-status{font-size:10px;color:var(--text3);margin-top:5px}
 .sidebar-nav{padding:.6rem .6rem 0;flex:1}
 .nav-label{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;padding:0 .5rem;margin-bottom:.2rem;margin-top:.6rem}
-.nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:background .15s;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:background .15s}
 .nav-item:hover{background:var(--surface2)}
 .nav-item.active{background:var(--accent-bg);color:var(--accent)}
-.nav-icon{font-size:14px;width:18px;text-align:center;opacity:.8}
+.nav-icon{font-size:14px;width:18px;text-align:center}
 .nav-pill{font-size:10px;background:var(--surface2);color:var(--text3);padding:1px 6px;border-radius:20px;margin-left:auto}
 .nav-item.active .nav-pill{background:var(--accent-bg);color:var(--accent)}
 .sidebar-bottom{padding:.7rem;border-top:1px solid var(--border)}
-.countdown-box{background:var(--surface2);border-radius:var(--radius);padding:.7rem;text-align:center}
-.countdown-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.countdown-box,.selfpaced-box{background:var(--surface2);border-radius:var(--radius);padding:.7rem;text-align:center}
+.selfpaced-box{background:var(--nism-bg)}
+.countdown-label,.selfpaced-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.selfpaced-label{color:var(--nism);font-weight:500;font-size:11px}
 .countdown-days{font-size:30px;font-weight:300;color:var(--accent);font-family:'Lora',serif;line-height:1}
-.countdown-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.countdown-sub,.selfpaced-sub{font-size:10px;color:var(--text3);margin-top:2px}
 .attempt-tag{font-size:11px;color:var(--text2);margin-top:4px}
-
-/* ── MAIN ── */
-.main{flex:1;padding:1.5rem;min-height:100vh;overflow-y:auto}
+/* MAIN */
+.main{flex:1;padding:1.5rem;overflow-y:auto}
 .section-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem}
 [data-theme="dark"] .section-card{background:rgba(28,32,36,.94)}
 .section-title{font-family:'Lora',serif;font-size:18px;font-weight:500;color:var(--text);margin-bottom:.25rem}
 .section-sub{font-size:12px;color:var(--text3);margin-bottom:1rem}
-
-/* ── DASHBOARD ── */
+/* DASHBOARD */
 .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1rem}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem 1rem}
 .stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
 .stat-val{font-size:22px;font-weight:300;font-family:'Lora',serif;color:var(--text)}
-.stat-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.stat-sub{font-size:11px;color:var(--text3)}
 .subj-row{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.45rem;cursor:pointer;transition:border-color .15s}
 .subj-row:hover{border-color:var(--border2)}
 .subj-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
-.progress-bar-wrap{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;max-width:120px}
-.progress-bar{height:100%;background:var(--accent2);border-radius:3px;transition:width .4s}
+.pb-wrap{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;max-width:120px}
+.pb{height:100%;border-radius:3px;transition:width .4s;background:var(--accent2)}
+.pb.nism{background:var(--nism2)}
 .subj-pct{font-size:12px;color:var(--text2);min-width:32px;text-align:right}
 .tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500}
-.badge-g1{background:var(--badge-g1-bg);color:var(--badge-g1-text)}
-.badge-g2{background:var(--badge-g2-bg);color:var(--badge-g2-text)}
-
-/* ── SUBJECT TRACKER ── */
+.b1{background:var(--b1bg);color:var(--b1c)}
+.b2{background:var(--b2bg);color:var(--b2c)}
+.bn{background:var(--nism-bg);color:var(--nism)}
+/* SUBJECT/CHAPTER */
 .subject-header{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem}
 .subject-title{font-family:'Lora',serif;font-size:20px;font-weight:500;color:var(--text);flex:1}
 .module-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.45rem}
 .chapter-row{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.35rem;overflow:hidden}
 .chapter-head{display:flex;align-items:center;gap:.7rem;padding:.55rem .875rem;background:var(--surface);cursor:pointer;transition:background .15s}
 .chapter-head:hover{background:var(--surface2)}
-.ch-expand{font-size:11px;color:var(--text3);transition:transform .2s;width:12px;flex-shrink:0;display:inline-block}
+.ch-expand{font-size:11px;color:var(--text3);transition:transform .2s;width:12px;flex-shrink:0}
 .ch-expand.open{transform:rotate(90deg)}
 .ch-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
 .ch-controls{display:flex;align-items:center;gap:.55rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .status-sel{font-size:11px;padding:3px 7px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer;outline:none;font-family:'Inter',sans-serif}
-.status-0{color:var(--text3);border-color:var(--border)}
-.status-1{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
-.status-2{color:var(--accent);border-color:var(--accent2);background:var(--accent-bg)}
+.s0{color:var(--text3);border-color:var(--border)}
+.s1{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
+.s2{color:var(--accent);border-color:var(--accent2);background:var(--accent-bg)}
 .pct-slider{width:68px;accent-color:var(--accent2)}
-.rev-btn{font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--text3);transition:all .15s;font-family:'Inter',sans-serif;white-space:nowrap}
+.pct-slider.n{accent-color:var(--nism2)}
+.rev-btn{font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--text3);font-family:'Inter',sans-serif;white-space:nowrap;transition:all .15s}
 .rev-btn.flagged{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
-.start-btn{font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--accent2);background:none;cursor:pointer;color:var(--accent);transition:all .15s;font-family:'Inter',sans-serif;white-space:nowrap}
+.start-btn{font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--accent2);background:none;cursor:pointer;color:var(--accent);font-family:'Inter',sans-serif;white-space:nowrap;transition:all .15s}
 .start-btn:hover{background:var(--accent-bg)}
+.pw-tag{font-size:10px;color:var(--nism);background:var(--nism-bg);padding:2px 6px;border-radius:20px;white-space:nowrap}
 .unit-rows{background:var(--surface2);border-top:1px solid var(--border)}
 .unit-row{display:flex;align-items:center;gap:.7rem;padding:.45rem .875rem .45rem 2rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .unit-row:last-child{border-bottom:none}
 .unit-name{font-size:12px;color:var(--text2);flex:1}
 .notes-input{width:100%;padding:.45rem .875rem;border:none;border-top:1px solid var(--border);font-size:12px;color:var(--text2);background:rgba(242,240,236,.6);font-family:'Inter',sans-serif;outline:none;resize:none}
 [data-theme="dark"] .notes-input{background:rgba(36,40,48,.6)}
-
-/* ── SESSIONS ── */
+/* SESSIONS */
 .session-item{display:flex;align-items:center;gap:.75rem;padding:.5rem .75rem;border-bottom:1px solid var(--border);font-size:12px}
 .session-item:last-child{border-bottom:none}
-.session-subj{font-weight:500;color:var(--text);min-width:100px}
-.session-ch{flex:1;color:var(--text2)}
-.session-dur{color:var(--text3);min-width:48px;text-align:right}
-.session-date{color:var(--text3);min-width:60px;text-align:right}
-
-/* ── TOOLS ── */
+.sess-subj{font-weight:500;color:var(--text);min-width:100px}
+.sess-ch{flex:1;color:var(--text2)}
+.sess-dur{color:var(--text3);min-width:48px;text-align:right}
+.sess-date{color:var(--text3);min-width:60px;text-align:right}
+/* TOOLS */
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
 .tool-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
 [data-theme="dark"] .tool-card{background:rgba(28,32,36,.94)}
@@ -152,12 +154,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .clock-display{font-family:'Lora',serif;font-size:46px;font-weight:300;color:var(--text);text-align:center;letter-spacing:.04em;margin:.7rem 0}
 .clock-sub{font-size:11px;color:var(--text3);text-align:center;margin-bottom:.875rem}
 .tool-controls{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
-.btn-tool{padding:7px 13px;border-radius:8px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;border:1px solid var(--border2);background:var(--surface);color:var(--text);transition:all .15s;font-weight:500}
+.btn-tool{padding:7px 13px;border-radius:8px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-weight:500;transition:all .15s}
 .btn-tool:hover{background:var(--surface2)}
 .btn-tool.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-tool.primary:hover{background:var(--accent2)}
 .log-sel{width:100%;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);font-size:12px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none;margin-bottom:.45rem}
-.pomo-mode{display:flex;gap:.35rem;margin-bottom:.8rem;justify-content:center}
+.pomo-mode{display:flex;gap:.35rem;justify-content:center;margin-bottom:.8rem}
 .pomo-tab{padding:5px 10px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid var(--border2);background:none;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s}
 .pomo-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .pomo-ring{position:relative;width:140px;height:140px;margin:0 auto .8rem}
@@ -167,14 +169,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .pomo-phase{font-size:10px;color:var(--text3);margin-top:3px}
 .pomo-count{font-size:11px;color:var(--text2);text-align:center;margin-bottom:.7rem}
 .pomo-settings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.875rem;padding-top:.875rem;border-top:1px solid var(--border)}
-.pomo-setting-field{text-align:center}
-.pomo-setting-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.pomo-setting-row{display:flex;align-items:center;justify-content:center;gap:4px}
+.pomo-sf{text-align:center}
+.pomo-sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.pomo-sr{display:flex;align-items:center;justify-content:center;gap:4px}
 .pomo-adj{padding:2px 7px;border-radius:6px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s}
 .pomo-adj:hover{background:var(--surface2)}
-.pomo-val{font-size:14px;font-family:'Lora',serif;font-weight:400;color:var(--text);min-width:30px;text-align:center}
-
-/* ── MUSIC ── */
+.pomo-val{font-size:14px;font-family:'Lora',serif;color:var(--text);min-width:30px;text-align:center}
+/* MUSIC */
 .music-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem}
 [data-theme="dark"] .music-card{background:rgba(28,32,36,.94)}
 .ambient-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.875rem}
@@ -190,30 +191,53 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .yt-label{font-size:11px;color:var(--text3);margin-bottom:.45rem}
 .yt-embed{width:100%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
 .yt-embed iframe{display:block;width:100%}
-
-/* ── REVISION ── */
+/* REVISION */
 .rev-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.35rem}
 .rev-subj-tag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--surface2);color:var(--text3);white-space:nowrap;font-weight:500}
 .rev-ch-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
 .unflag-btn{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--text3);font-family:'Inter',sans-serif;transition:all .15s;white-space:nowrap}
 .unflag-btn:hover{color:var(--warn);border-color:var(--warn)}
-
-/* ── MODAL (settings) ── */
+/* RESOURCES */
+.resource-folder{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.45rem;overflow:hidden}
+.resource-folder-head{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:var(--surface);cursor:pointer;transition:background .15s}
+.resource-folder-head:hover{background:var(--surface2)}
+.resource-folder-chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.resource-folder-chevron.open{transform:rotate(90deg)}
+.resource-folder-icon{font-size:17px;flex-shrink:0}
+.resource-folder-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.resource-folder-count{font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 7px;border-radius:20px}
+.resource-folder-body{background:var(--bg);border-top:1px solid var(--border);padding:.6rem}
+.resource-item{display:flex;align-items:center;gap:.75rem;padding:.55rem .6rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.35rem;text-decoration:none;color:inherit;transition:border-color .15s;cursor:pointer}
+.resource-item:hover{border-color:var(--accent2)}
+.resource-item:last-child{margin-bottom:0}
+.yt-thumb-wrap{width:90px;height:51px;border-radius:5px;overflow:hidden;flex-shrink:0;background:#000;position:relative;display:flex;align-items:center;justify-content:center}
+.yt-thumb-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#c00,#ff4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.yt-thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;display:none}
+.res-type-icon{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.icon-pdf{background:var(--warn-bg)}
+.icon-drive{background:#e8f0fe}
+.icon-link{background:var(--surface2)}
+[data-theme="dark"] .icon-drive{background:#1a2840}
+.res-info{flex:1;min-width:0}
+.res-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.res-arrow{font-size:12px;color:var(--text3);flex-shrink:0}
+.res-empty{font-size:12px;color:var(--text3);text-align:center;padding:.75rem;font-style:italic}
+/* MODAL */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center}
-.modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;max-width:440px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;max-width:480px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
 .modal-title{font-family:'Lora',serif;font-size:18px;font-weight:500;margin-bottom:1.25rem;color:var(--text)}
 .modal-field{margin-bottom:.875rem}
 .modal-field label{display:block;font-size:11px;font-weight:500;color:var(--text2);margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}
 .modal-field input,.modal-field select{width:100%;padding:9px 12px;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none}
 .modal-field input:focus,.modal-field select:focus{border-color:var(--accent2)}
-.modal-toggle{display:flex;gap:.35rem;margin-bottom:.875rem}
+.modal-toggle{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.875rem}
 .modal-btns{display:flex;gap:.5rem;margin-top:1.25rem}
 .btn-modal-save{flex:1;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif}
 .btn-modal-save:hover{background:var(--accent2)}
 .btn-modal-cancel{padding:10px 16px;background:none;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text2)}
 .modal-warn{font-size:11px;color:var(--warn);margin-top:.5rem}
-
-/* ── TOAST ── */
+/* TOAST */
 .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:var(--bg);padding:.75rem 1.25rem;border-radius:var(--radius);font-size:13px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .empty{font-size:13px;color:var(--text3);text-align:center;padding:2rem}
@@ -221,76 +245,88 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 </head>
 <body>
 
-<!-- ══ FIREBASE (Firestore sync — works once hosted/downloaded outside Claude's preview sandbox) ══ -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-  const firebaseConfig = {
-    apiKey: "AIzaSyDYm2K1-0B5V5FtP17w6aVhzeiYHD7DSLM",
-    authDomain: "ca-study-tracker-994ea.firebaseapp.com",
-    projectId: "ca-study-tracker-994ea",
-    storageBucket: "ca-study-tracker-994ea.firebasestorage.app",
-    messagingSenderId: "902267697726",
-    appId: "1:902267697726:web:65e1f0ab1a8e60c1feaf6f"
-  };
-  try{
-    const app=initializeApp(firebaseConfig);
-    const db=getFirestore(app);
-    window.__fb={db,doc,getDoc,setDoc,ready:true};
-  }catch(e){
-    window.__fb={ready:false};
-  }
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyDYm2K1-0B5V5FtP17w6aVhzeiYHD7DSLM",authDomain:"ca-study-tracker-994ea.firebaseapp.com",projectId:"ca-study-tracker-994ea",storageBucket:"ca-study-tracker-994ea.firebasestorage.app",messagingSenderId:"902267697726",appId:"1:902267697726:web:65e1f0ab1a8e60c1feaf6f"};
+try{const app=initializeApp(cfg);const db=getFirestore(app);window.__fb={db,doc,getDoc,setDoc,ready:true};}catch(e){window.__fb={ready:false};}
 </script>
 
-<!-- ══ SETUP SCREEN ══ -->
+<!-- SETUP -->
 <div id="setup-screen">
-  <div class="theme-toggle setup-theme-toggle" id="theme-toggle-setup">
-    <button class="theme-btn" data-t="light" onclick="setTheme('light')" aria-label="Light mode">☀</button>
-    <button class="theme-btn" data-t="dark" onclick="setTheme('dark')" aria-label="Dark mode">☾</button>
-    <button class="theme-btn" data-t="system" onclick="setTheme('system')" aria-label="Use system setting">◐</button>
+  <div class="setup-top-right">
+    <div class="theme-toggle" id="theme-toggle-setup">
+      <button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button>
+      <button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button>
+      <button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button>
+    </div>
   </div>
   <div class="setup-card">
-    <div class="setup-logo">Institute of Chartered Accountants of India</div>
-    <div class="setup-title" id="setup-title">CA Study Tracker</div>
-    <div class="setup-sub">Track your preparation, chapter by chapter.</div>
 
-    <div class="setup-field">
-      <label>Course</label>
-      <div class="toggle-row" id="course-toggle">
-        <button class="toggle-btn active" id="btn-final" onclick="setCourse('Final')">CA Final</button>
-        <button class="toggle-btn" id="btn-inter" onclick="setCourse('Inter')">CA Inter</button>
+    <!-- CA Section (default) -->
+    <div id="setup-ca-section">
+      <div class="setup-logo">Institute of Chartered Accountants of India</div>
+      <div class="setup-title" id="setup-ca-title">CA Study Tracker</div>
+      <div class="setup-sub">Track your preparation, chapter by chapter.</div>
+      <div class="setup-field">
+        <label>Course</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="btn-final" onclick="setCourse('Final')">CA Final</button>
+          <button class="toggle-btn" id="btn-inter" onclick="setCourse('Inter')">CA Inter</button>
+        </div>
+      </div>
+      <div class="setup-field" id="group-field">
+        <label>Group</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active-soft" id="grp-both" onclick="setGroup('Both')">Both Groups</button>
+          <button class="toggle-btn" id="grp-1" onclick="setGroup('Group 1')">Group 1</button>
+          <button class="toggle-btn" id="grp-2" onclick="setGroup('Group 2')">Group 2</button>
+        </div>
+      </div>
+      <div class="setup-divider"></div>
+      <div class="setup-field">
+        <label>Your name</label>
+        <input type="text" id="setup-name" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetup()">
+      </div>
+      <div class="setup-field">
+        <label>Exam attempt</label>
+        <select id="setup-attempt" onchange="checkSetup()"><option value="">— Select attempt —</option></select>
+      </div>
+      <button class="btn-primary" id="setup-btn" onclick="startApp()" disabled>Begin tracking →</button>
+      <div class="setup-note">Progress is saved locally and synced to cloud.</div>
+      <div class="setup-switch">
+        <button class="setup-switch-btn" onclick="switchToNISM()">Taking a NISM exam? Switch →</button>
       </div>
     </div>
 
-    <div class="setup-field" id="group-field">
-      <label>Group</label>
-      <div class="toggle-row" id="group-toggle">
-        <button class="toggle-btn active-soft" id="grp-both" onclick="setGroup('Both')">Both Groups</button>
-        <button class="toggle-btn" id="grp-1" onclick="setGroup('Group 1')">Group 1</button>
-        <button class="toggle-btn" id="grp-2" onclick="setGroup('Group 2')">Group 2</button>
+    <!-- NISM Section (hidden) -->
+    <div id="setup-nism-section" style="display:none">
+      <div class="setup-logo">National Institute of Securities Markets</div>
+      <div class="setup-title">NISM Study Tracker</div>
+      <div class="setup-sub">Track your certification preparation.</div>
+      <div class="setup-field">
+        <label>Series</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active-nism" id="ser-ix" onclick="setSeries('IX')">Series IX: Merchant Banking</button>
+          <button class="toggle-btn" id="ser-xixc" onclick="setSeries('XIX-C')">Series XIX-C: AIF Manager</button>
+        </div>
+      </div>
+      <div class="setup-divider"></div>
+      <div class="setup-field">
+        <label>Your name</label>
+        <input type="text" id="setup-name-n" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetup()">
+      </div>
+      <button class="btn-primary" id="setup-btn-n" onclick="startApp()" disabled>Begin tracking →</button>
+      <div class="setup-note">Progress is saved locally and synced to cloud.</div>
+      <div class="setup-switch">
+        <button class="setup-switch-btn" onclick="switchToCA()">← Back to CA</button>
       </div>
     </div>
 
-    <div class="setup-divider"></div>
-
-    <div class="setup-field">
-      <label>Your name</label>
-      <input type="text" id="setup-name" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetup()">
-    </div>
-
-    <div class="setup-field">
-      <label>Exam attempt</label>
-      <select id="setup-attempt" onchange="checkSetup()">
-        <option value="">— Select attempt —</option>
-      </select>
-    </div>
-
-    <button class="btn-primary" id="setup-btn" onclick="startApp()" disabled>Begin tracking →</button>
-    <div class="setup-note">Progress is saved locally in your browser and synced to the cloud if available.</div>
   </div>
 </div>
 
-<!-- ══ APP ══ -->
+<!-- APP -->
 <div id="app">
   <div class="bg-wrap">
     <img class="bg-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80" alt="">
@@ -299,61 +335,62 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div class="app-layout">
     <nav class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-logo" id="sb-logo">CA Study Tracker</div>
-        <div class="sidebar-title" id="sb-name">Dashboard</div>
+        <div class="sidebar-logo" id="sb-logo">Study Tracker</div>
+        <div class="sidebar-title" id="sb-name"></div>
         <div class="sidebar-meta" id="sb-meta"></div>
         <div class="sidebar-row2">
           <button class="sidebar-settings-btn" onclick="openSettings()">⚙ Change settings</button>
-          <div class="theme-toggle" id="theme-toggle-sidebar">
-            <button class="theme-btn" data-t="light" onclick="setTheme('light')" aria-label="Light mode">☀</button>
-            <button class="theme-btn" data-t="dark" onclick="setTheme('dark')" aria-label="Dark mode">☾</button>
-            <button class="theme-btn" data-t="system" onclick="setTheme('system')" aria-label="Use system setting">◐</button>
+          <div class="theme-toggle">
+            <button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button>
+            <button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button>
+            <button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button>
           </div>
         </div>
         <div class="sync-status" id="sync-status"></div>
       </div>
       <div class="sidebar-nav" id="sidebar-nav"></div>
-      <div class="sidebar-bottom">
-        <div class="countdown-box">
-          <div class="countdown-label">Days to exam</div>
-          <div class="countdown-days" id="cd-days">—</div>
-          <div class="countdown-sub">days remaining</div>
-          <div class="attempt-tag" id="cd-attempt"></div>
-        </div>
-      </div>
+      <div class="sidebar-bottom" id="sidebar-bottom"></div>
     </nav>
     <main class="main" id="main-content"></main>
   </div>
 </div>
 
-<!-- ══ SETTINGS MODAL ══ -->
+<!-- SETTINGS MODAL -->
 <div class="modal-bg" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
   <div class="modal-card">
     <div class="modal-title">Change settings</div>
     <div class="modal-field">
-      <label>Course</label>
-      <div class="modal-toggle" id="m-course-toggle">
+      <label>Exam type</label>
+      <div class="modal-toggle">
         <button class="toggle-btn active" id="m-btn-final" onclick="mSetCourse('Final')">CA Final</button>
         <button class="toggle-btn" id="m-btn-inter" onclick="mSetCourse('Inter')">CA Inter</button>
+        <button class="toggle-btn" id="m-btn-nism" onclick="mSetCourse('NISM')">NISM</button>
       </div>
     </div>
     <div class="modal-field" id="m-group-field">
       <label>Group</label>
-      <div class="modal-toggle" id="m-group-toggle">
+      <div class="modal-toggle">
         <button class="toggle-btn active-soft" id="m-grp-both" onclick="mSetGroup('Both')">Both Groups</button>
         <button class="toggle-btn" id="m-grp-1" onclick="mSetGroup('Group 1')">Group 1</button>
         <button class="toggle-btn" id="m-grp-2" onclick="mSetGroup('Group 2')">Group 2</button>
+      </div>
+    </div>
+    <div class="modal-field" id="m-series-field" style="display:none">
+      <label>Series</label>
+      <div class="modal-toggle">
+        <button class="toggle-btn active-nism" id="m-ser-ix" onclick="mSetSeries('IX')">Series IX: Merchant Banking</button>
+        <button class="toggle-btn" id="m-ser-xixc" onclick="mSetSeries('XIX-C')">Series XIX-C: AIF Manager</button>
       </div>
     </div>
     <div class="modal-field">
       <label>Your name</label>
       <input type="text" id="m-name" maxlength="40">
     </div>
-    <div class="modal-field">
+    <div class="modal-field" id="m-attempt-field">
       <label>Exam attempt</label>
       <select id="m-attempt"></select>
     </div>
-    <div class="modal-warn">Changing name, group or attempt switches to that profile's save file. Your current progress isn't lost — switch back anytime to see it again.</div>
+    <div class="modal-warn">Changing name, series, group or attempt switches to that profile's save file. Your progress isn't lost — switch back anytime.</div>
     <div class="modal-btns">
       <button class="btn-modal-cancel" onclick="closeSettings()">Cancel</button>
       <button class="btn-modal-save" onclick="applySettings()">Save & apply</button>
@@ -365,14 +402,79 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
 <script>
 // ══════════════════════════════════════════════
-// SUBJECT DATA
+// RESOURCES
 // ══════════════════════════════════════════════
-const EXAM_DATES={
-  Final:{'Nov 2026':new Date('2026-11-03'),'May 2027':new Date('2027-05-03'),'Nov 2027':new Date('2027-11-01')},
-  Inter:{'Sep 2026':new Date('2026-09-01'),'Jan 2027':new Date('2027-01-01'),'May 2027':new Date('2027-05-01')}
+const RESOURCES={
+  Final:[
+    {id:'FR',name:'Financial Reporting',icon:'📊',items:[
+      {type:'yt-playlist',title:'FR Video Lectures',url:'https://youtube.com/playlist?list=PLZg_w2bN180b5AFUAWFRYtibGzhIt-E_p&si=LZJdx5fl34yJJCd2'},
+    ]},
+    {id:'AFM',name:'Advanced Financial Management',icon:'💹',items:[
+      {type:'yt-playlist',title:'AFM Video Lectures',url:'https://youtube.com/playlist?list=PLZg_w2bN180b-fzkn1GIOau71UnPzyxGd&si=ETJFpW4vH0zhHK2d'},
+    ]},
+    {id:'AA',name:'Advanced Auditing & Professional Ethics',icon:'🔍',items:[
+      {type:'yt-playlist',title:'Audit Video Lectures',url:'https://youtube.com/playlist?list=PLvLnXEJeVqhNOuNRRvWio9kre2DcXhy0s&si=WtNz1rhbinacuqt5'},
+      {type:'gdrive-folder',title:'Study Material PDFs',url:'https://drive.google.com/drive/folders/1WaHwYt49VoYXmOKPdiUhXWxnxykeHVMI?usp=sharing'},
+    ]},
+    {id:'DT',name:'Direct Tax Laws & International Taxation',icon:'🏛',items:[
+      {type:'yt-playlist',title:'Direct Tax Video Lectures',url:'https://youtube.com/playlist?list=PLELk3kAcynz77RTsFNLmuQrKqM-c2pxN9&si=hU-JRpV1iH0r8Wwt'},
+    ]},
+    {id:'IDT',name:'Indirect Tax Laws',icon:'📦',items:[
+      {type:'yt-playlist',title:'Indirect Tax Video Lectures',url:'https://youtube.com/playlist?list=PLK98fc82372A6qZlDZWtNiWu22BpiCsKR&si=vmxqhOx04r38uvjx'},
+    ]},
+  ],
+  Inter:[
+    {id:'IACC',name:'Advanced Accounting',icon:'📒',items:[]},
+    {id:'ILAW',name:'Corporate & Other Laws',icon:'⚖️',items:[]},
+    {id:'TAX',name:'Taxation',icon:'📋',items:[]},
+    {id:'ICMA',name:'Cost & Management Accounting',icon:'🧮',items:[]},
+    {id:'IAE',name:'Auditing & Ethics',icon:'🔎',items:[]},
+    {id:'IFMSM',name:'Financial Management & Strategic Management',icon:'📈',items:[]},
+  ],
+  NISM:{
+    'IX':[{id:'NIX',name:'Series IX: Merchant Banking',icon:'🏦',items:[]}],
+    'XIX-C':[{id:'NXIXC',name:'Series XIX-C: AIF Manager',icon:'💼',items:[]}],
+  },
 };
-const ATTEMPT_OPTIONS={Final:['Nov 2026','May 2027','Nov 2027'],Inter:['Sep 2026','Jan 2027','May 2027']};
 
+// ══════════════════════════════════════════════
+// NISM DATA
+// ══════════════════════════════════════════════
+const NISM_DATA={
+  'IX':{label:'Series IX: Merchant Banking',icon:'🏦',totalPages:227,chapters:[
+    {id:'NIX-1',name:'Introduction to Capital Market',pages:10},
+    {id:'NIX-2',name:'Introduction to Merchant Banking',pages:56},
+    {id:'NIX-3',name:'Registration, Code of Conduct & General Obligations of Merchant Bankers',pages:21},
+    {id:'NIX-4',name:'Issue Management: Important Terms',pages:15},
+    {id:'NIX-5',name:'Issue Management: Process and Underwriting',pages:33},
+    {id:'NIX-6',name:'Issue Management: General Obligations of Merchant Bankers and Due Diligence',pages:42},
+    {id:'NIX-7',name:'Other Merchant Banking Activities: Mergers, Acquisitions & Takeovers',pages:32},
+    {id:'NIX-8',name:'Other Merchant Banking Activities: Disinvestment, Buyback, etc.',pages:18},
+  ]},
+  'XIX-C':{label:'Series XIX-C: AIF Manager',icon:'💼',totalPages:574,chapters:[
+    {id:'NXIXC-1',name:'Investments Landscape',pages:13},
+    {id:'NXIXC-2',name:'Types of Investments',pages:18},
+    {id:'NXIXC-3',name:'Concept of Informational Efficiency',pages:6},
+    {id:'NXIXC-4',name:'Introduction to Modern Portfolio Theory',pages:10},
+    {id:'NXIXC-5',name:'Introduction to Capital Market Theory',pages:13},
+    {id:'NXIXC-6',name:'Alternative Investment Funds in India and its Suitability',pages:27},
+    {id:'NXIXC-7',name:'Alternative Investment Fund Ecosystem',pages:25},
+    {id:'NXIXC-8',name:'Alternative Investment Fund Structuring',pages:17},
+    {id:'NXIXC-9',name:'Fee Structure and Fund Performance',pages:77},
+    {id:'NXIXC-10',name:'Indices and Benchmarking',pages:29},
+    {id:'NXIXC-11',name:'Investment Strategies, Investment Process and Governance of Funds',pages:66},
+    {id:'NXIXC-12',name:'Fund Due Diligence — Investor Perspective',pages:23},
+    {id:'NXIXC-13',name:'Legal Documentation and Negotiations',pages:25},
+    {id:'NXIXC-14',name:'Valuation',pages:59},
+    {id:'NXIXC-15',name:'Fund Monitoring, Reporting and Exit',pages:22},
+    {id:'NXIXC-16',name:'Taxation',pages:40},
+    {id:'NXIXC-17',name:'Regulatory Framework',pages:104},
+  ]},
+};
+
+// ══════════════════════════════════════════════
+// CA FINAL SUBJECTS
+// ══════════════════════════════════════════════
 const FINAL_SUBJECTS={
   FR:{name:'Financial Reporting',group:1,modules:[
     {label:'Module 1',chapters:[
@@ -403,18 +505,16 @@ const FINAL_SUBJECTS={
       {id:'FR-17',name:'Accounting and Technology'},
     ]},
   ]},
-  AFM:{name:'Advanced Financial Management',group:1,modules:[
-    {label:'Chapters',chapters:[
-      {id:'AFM-1',name:'Financial Policy and Corporate Strategy'},{id:'AFM-2',name:'Risk Management'},
-      {id:'AFM-3',name:'Advanced Capital Budgeting Decisions'},{id:'AFM-4',name:'Security Analysis'},
-      {id:'AFM-5',name:'Security Valuation'},{id:'AFM-6',name:'Portfolio Management'},
-      {id:'AFM-7',name:'Securitization'},{id:'AFM-8',name:'Mutual Funds'},
-      {id:'AFM-9',name:'Derivatives Analysis and Valuation'},{id:'AFM-10',name:'Foreign Exchange Exposure and Risk Management'},
-      {id:'AFM-11',name:'International Financial Management'},{id:'AFM-12',name:'Interest Rate Risk Management'},
-      {id:'AFM-13',name:'Business Valuation'},{id:'AFM-14',name:'Mergers, Acquisitions and Corporate Restructuring'},
-      {id:'AFM-15',name:'Startup Finance'},
-    ]},
-  ]},
+  AFM:{name:'Advanced Financial Management',group:1,modules:[{label:'Chapters',chapters:[
+    {id:'AFM-1',name:'Financial Policy and Corporate Strategy'},{id:'AFM-2',name:'Risk Management'},
+    {id:'AFM-3',name:'Advanced Capital Budgeting Decisions'},{id:'AFM-4',name:'Security Analysis'},
+    {id:'AFM-5',name:'Security Valuation'},{id:'AFM-6',name:'Portfolio Management'},
+    {id:'AFM-7',name:'Securitization'},{id:'AFM-8',name:'Mutual Funds'},
+    {id:'AFM-9',name:'Derivatives Analysis and Valuation'},{id:'AFM-10',name:'Foreign Exchange Exposure and Risk Management'},
+    {id:'AFM-11',name:'International Financial Management'},{id:'AFM-12',name:'Interest Rate Risk Management'},
+    {id:'AFM-13',name:'Business Valuation'},{id:'AFM-14',name:'Mergers, Acquisitions and Corporate Restructuring'},
+    {id:'AFM-15',name:'Startup Finance'},
+  ]}]},
   AA:{name:'Advanced Auditing & Professional Ethics',group:1,modules:[
     {label:'Module 1',chapters:[
       {id:'AA-1',name:'Quality Control'},{id:'AA-2',name:'General Auditing Principles and Auditors Responsibilities'},
@@ -483,13 +583,14 @@ const FINAL_SUBJECTS={
   ]},
 };
 
+// ══════════════════════════════════════════════
+// CA INTER SUBJECTS
+// ══════════════════════════════════════════════
 const INTER_SUBJECTS={
   IACC:{name:'Advanced Accounting',group:1,modules:[
     {label:'Module I',chapters:[
-      {id:'IACC-1',name:'Introduction to Accounting Standards'},
-      {id:'IACC-2',name:'Framework for Preparation and Presentation of Financial Statements'},
-      {id:'IACC-3',name:'Applicability of Accounting Standards'},
-      {id:'IACC-4',name:'Presentation & Disclosures Based Accounting Standards'},
+      {id:'IACC-1',name:'Introduction to Accounting Standards'},{id:'IACC-2',name:'Framework for Preparation and Presentation of Financial Statements'},
+      {id:'IACC-3',name:'Applicability of Accounting Standards'},{id:'IACC-4',name:'Presentation & Disclosures Based Accounting Standards'},
     ]},
     {label:'Module II',chapters:[
       {id:'IACC-5',name:'Assets Based Accounting Standards'},{id:'IACC-6',name:'Liabilities based Accounting Standards'},
@@ -515,9 +616,8 @@ const INTER_SUBJECTS={
       {id:'ILAW-11',name:'Companies Incorporated Outside India'},
     ]},
     {label:'Module 3 — Other Laws',chapters:[
-      {id:'ILAW-12',name:'The Limited Liability Partnership Act, 2008'},
-      {id:'ILAW-13',name:'The General Clauses Act, 1897'},{id:'ILAW-14',name:'Interpretation of Statutes'},
-      {id:'ILAW-15',name:'The Foreign Exchange Management Act, 1999'},
+      {id:'ILAW-12',name:'The Limited Liability Partnership Act, 2008'},{id:'ILAW-13',name:'The General Clauses Act, 1897'},
+      {id:'ILAW-14',name:'Interpretation of Statutes'},{id:'ILAW-15',name:'The Foreign Exchange Management Act, 1999'},
     ]},
   ]},
   ITAX:{name:'Taxation — Section A (Income Tax)',group:1,modules:[
@@ -546,215 +646,258 @@ const INTER_SUBJECTS={
       {id:'IGST-14',name:'Tax Deduction at Source and Collection of Tax at Source'},{id:'IGST-15',name:'Returns'},
     ]},
   ]},
+  ICMA:{name:'Cost & Management Accounting',group:2,modules:[
+    {label:'Module 1',chapters:[
+      {id:'ICMA-1',name:'Introduction to Cost and Management Accounting'},{id:'ICMA-2',name:'Material Cost'},
+      {id:'ICMA-3',name:'Employee Cost and Direct Expenses'},{id:'ICMA-4',name:'Overheads — Absorption Costing Method'},
+      {id:'ICMA-5',name:'Activity Based Costing'},{id:'ICMA-6',name:'Cost Sheet'},
+    ]},
+    {label:'Module 2',chapters:[
+      {id:'ICMA-7',name:'Cost Accounting Systems'},{id:'ICMA-8',name:'Unit and Batch Costing'},
+      {id:'ICMA-9',name:'Job Costing'},{id:'ICMA-10',name:'Process and Operation Costing'},
+      {id:'ICMA-11',name:'Joint Products and By-Products'},{id:'ICMA-12',name:'Service Costing'},
+    ]},
+    {label:'Module 3',chapters:[
+      {id:'ICMA-13',name:'Standard Costing'},{id:'ICMA-14',name:'Marginal Costing'},{id:'ICMA-15',name:'Budget and Budgetary Control'},
+    ]},
+  ]},
+  IAE:{name:'Auditing & Ethics',group:2,modules:[
+    {label:'Module 1',chapters:[
+      {id:'IAE-1',name:'Nature, Objective and Scope of Audit'},{id:'IAE-2',name:'Audit Strategy, Audit Planning and Audit Programme'},
+      {id:'IAE-3',name:'Risk Assessment and Internal Control'},{id:'IAE-4',name:'Audit Evidence'},
+      {id:'IAE-5',name:'Audit of Items of Financial Statements'},
+    ]},
+    {label:'Module 2',chapters:[
+      {id:'IAE-6',name:'Audit Documentation'},{id:'IAE-7',name:'Completion and Review'},
+      {id:'IAE-8',name:'Audit Report'},{id:'IAE-9',name:'Special Features of Audit of Different Types of Entities'},
+      {id:'IAE-10',name:'Audit of Banks'},{id:'IAE-11',name:'Ethics and Terms of Audit Engagements'},
+    ]},
+  ]},
+  IFMSM:{name:'Financial Management & Strategic Management',group:2,modules:[
+    {label:'Section A — Financial Management',chapters:[
+      {id:'IFMSM-1',name:'Financial Management and Financial Analysis'},{id:'IFMSM-2',name:'Financing Decisions and Cost of Capital'},
+      {id:'IFMSM-3',name:'Capital Investment and Dividend Decisions'},{id:'IFMSM-4',name:'Management of Working Capital'},
+    ]},
+    {label:'Section B — Strategic Management',chapters:[
+      {id:'IFMSM-5',name:'Introduction to Strategic Management'},{id:'IFMSM-6',name:'Strategic Analysis — External Environment'},
+      {id:'IFMSM-7',name:'Strategic Analysis — Internal Environment'},{id:'IFMSM-8',name:'Strategic Choices'},
+      {id:'IFMSM-9',name:'Strategy Implementation and Evaluation'},
+    ]},
+  ]},
 };
+
+// ══════════════════════════════════════════════
+// EXAM DATES & ATTEMPTS
+// ══════════════════════════════════════════════
+const EXAM_DATES={
+  Final:{'Nov 2026':new Date('2026-11-03'),'May 2027':new Date('2027-05-03'),'Nov 2027':new Date('2027-11-01')},
+  Inter:{'Sep 2026':new Date('2026-09-01'),'Jan 2027':new Date('2027-01-01'),'May 2027':new Date('2027-05-01')}
+};
+const ATTEMPT_OPTIONS={Final:['Nov 2026','May 2027','Nov 2027'],Inter:['Sep 2026','Jan 2027','May 2027']};
 
 // ══════════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════════
-let userName='',userAttempt='',userCourse='Final',userGroup='Both';
+let userName='',userAttempt='',userCourse='Final',userGroup='Both',userSeries='IX';
 let currentView='dashboard';
-let progress={},sessions=[],dailyGoal=6,streak=0,lastStudyDate=null;
-let theme='system';
-let expandedChapters=new Set();
+let progress={},sessions=[],dailyGoal=6,streak=0,lastStudyDate=null,theme='system';
+let expandedChapters=new Set(),expandedFolders=new Set();
 let swRunning=false,swStart=0,swElapsed=0,swTick=null,swSubject='',swChapter='',swChapterName='';
 let pomoRunning=false,pomoTick=null,pomoMode='focus';
 let pomoFocusMins=25,pomoBreakMins=5,pomoLongMins=15,pomoSecsLeft=25*60,pomoCount=0;
 let audioCtx=null,audioNodes={},ambientVolume=0.3;
-let mCourse='Final',mGroup='Both';
+let mCourse='Final',mGroup='Both',mSeries='IX';
+const ytThumbCache={};
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+const isNISM=()=>userCourse==='NISM';
+const getNISMSeries=()=>NISM_DATA[userSeries];
+function escQ(s){return(s||'').replace(/'/g,"\\'")}
+function escH(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmtTime(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`}
+function fmtDur(sec){const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);if(h>0)return`${h}h ${m}m`;if(m>0)return`${m}m`;return`${sec}s`}
+function fmtDate(iso){const d=new Date(iso),t=new Date();if(d.toDateString()===t.toDateString())return'Today';return d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}
+function greeting(){const h=new Date().getHours();if(h<12)return'morning';if(h<17)return'afternoon';return'evening'}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),2500)}
 
 // ══════════════════════════════════════════════
 // THEME
 // ══════════════════════════════════════════════
-function applyTheme(){
-  let effective=theme;
-  if(theme==='system') effective=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  document.documentElement.setAttribute('data-theme',effective);
-}
-function renderThemeToggle(){
-  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.t===theme));
-}
-function setTheme(t){
-  theme=t; applyTheme(); renderThemeToggle();
-  if(userName&&userAttempt) saveData();
-}
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(theme==='system') applyTheme(); });
+function applyTheme(){let e=theme;if(theme==='system')e=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',e)}
+function renderThemeToggle(){document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.t===theme))}
+function setTheme(t){theme=t;applyTheme();renderThemeToggle();if(userName)saveData()}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='system')applyTheme()});
 
 // ══════════════════════════════════════════════
-// STORAGE — Firestore (cloud, cross-device) → window.storage (Claude cloud)
-// → localStorage (always-on local cache/fallback)
-// Key = course + name + group + attempt, so each profile gets its own record.
+// STORAGE
 // ══════════════════════════════════════════════
 function storageKey(){
   const n=userName.toLowerCase().trim().replace(/\s+/g,'_');
+  if(isNISM()){const s=userSeries.replace(/[^a-z0-9]/gi,'').toLowerCase();return`nism_${s}_${n}`;}
   const g=userGroup.replace(/\s+/g,'').toLowerCase();
   const a=userAttempt.replace(/\s+/g,'').toLowerCase();
-  return `ca_tracker_${userCourse.toLowerCase()}_${n}_${g}_${a}`;
+  return`ca_tracker_${userCourse.toLowerCase()}_${n}_${g}_${a}`;
 }
-function setSyncStatus(text){ const el=document.getElementById('sync-status'); if(el) el.textContent=text; }
+function setSyncStatus(t){const el=document.getElementById('sync-status');if(el)el.textContent=t}
 
 async function saveData(){
-  const data={progress,sessions,dailyGoal,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,theme};
-  const json=JSON.stringify(data);
-  const key=storageKey();
-  try{ localStorage.setItem(key,json); }catch(e){}
-  try{ if(window.storage) await window.storage.set(key,json,false); }catch(e){}
+  const data={progress,sessions,dailyGoal,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,theme,userSeries,lastSynced:new Date().toISOString()};
+  const json=JSON.stringify(data);const key=storageKey();
+  try{localStorage.setItem(key,json);}catch(e){}
+  try{if(window.storage)await window.storage.set(key,json,false);}catch(e){}
   try{
     if(window.__fb&&window.__fb.ready){
+      const meta=isNISM()?{series:userSeries}:{group:userGroup,attempt:userAttempt};
       await window.__fb.setDoc(window.__fb.doc(window.__fb.db,'users',key),
-        {...data,name:userName,course:userCourse,group:userGroup,attempt:userAttempt,lastSynced:new Date().toISOString()},
-        {merge:true});
-      setSyncStatus('Synced to cloud');
+        {...data,name:userName,course:userCourse,...meta},{merge:true});
+      const patch={};
+      patch[key]={name:userName,course:userCourse,...meta,overallPct:getTotalPct(),lastSynced:data.lastSynced};
+      await window.__fb.setDoc(window.__fb.doc(window.__fb.db,'meta','summary'),patch,{merge:true});
+      setSyncStatus('Synced · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
       return;
     }
-  }catch(e){ setSyncStatus('Cloud sync unavailable — saved locally'); return; }
+  }catch(e){setSyncStatus('Cloud unavailable — saved locally');return;}
   setSyncStatus('Saved locally');
 }
 
 async function loadData(){
-  const key=storageKey();
-  try{
-    if(window.__fb&&window.__fb.ready){
-      const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));
-      if(snap.exists()){ parseData(snap.data()); setSyncStatus('Loaded from cloud'); return; }
-    }
-  }catch(e){}
-  try{ if(window.storage){ const r=await window.storage.get(key,false); if(r&&r.value){ parseData(r.value); setSyncStatus('Loaded locally'); return; } } }catch(e){}
-  try{ const r=localStorage.getItem(key); if(r){ parseData(r); setSyncStatus('Loaded locally'); return; } }catch(e){}
-  setSyncStatus('New profile');
+  const key=storageKey();let loadedLocally=false;
+  try{const r=localStorage.getItem(key);if(r){parseData(r);setSyncStatus('Loaded locally');loadedLocally=true;}}catch(e){}
+  try{if(!loadedLocally&&window.storage){const r=await window.storage.get(key,false);if(r&&r.value){parseData(r.value);setSyncStatus('Loaded locally');loadedLocally=true;}}}catch(e){}
+  if(!loadedLocally)setSyncStatus('New profile');
+  syncFromFirestore(key);
 }
-
+async function syncFromFirestore(key){
+  try{
+    if(!window.__fb||!window.__fb.ready)return;
+    const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));
+    if(!snap.exists())return;
+    const remote=snap.data();
+    const rT=remote.lastSynced?new Date(remote.lastSynced).getTime():0;
+    const lRaw=localStorage.getItem(key);
+    const lT=lRaw?new Date(JSON.parse(lRaw).lastSynced||0).getTime():0;
+    if(rT>lT){parseData(remote);initProgress();buildSidebar();renderView();setSyncStatus('Updated from cloud');}
+    else setSyncStatus('Cloud in sync');
+  }catch(e){setSyncStatus('Cloud sync unavailable');}
+}
 function parseData(raw){
   try{
     const d=typeof raw==='string'?JSON.parse(raw):raw;
-    progress=d.progress||{};sessions=d.sessions||[];
-    dailyGoal=d.dailyGoal||6;streak=d.streak||0;lastStudyDate=d.lastStudyDate||null;
-    if(d.pomoFocusMins)pomoFocusMins=d.pomoFocusMins;
-    if(d.pomoBreakMins)pomoBreakMins=d.pomoBreakMins;
-    if(d.pomoLongMins)pomoLongMins=d.pomoLongMins;
-    if(d.theme)theme=d.theme;
+    progress=d.progress||{};sessions=d.sessions||[];dailyGoal=d.dailyGoal||6;streak=d.streak||0;lastStudyDate=d.lastStudyDate||null;
+    if(d.pomoFocusMins)pomoFocusMins=d.pomoFocusMins;if(d.pomoBreakMins)pomoBreakMins=d.pomoBreakMins;if(d.pomoLongMins)pomoLongMins=d.pomoLongMins;
+    if(d.theme)theme=d.theme;if(d.userSeries)userSeries=d.userSeries;
     pomoSecsLeft=pomoFocusMins*60;
   }catch(e){}
 }
-
-// ══════════════════════════════════════════════
-// ATTEMPT OPTIONS (course-dependent)
-// ══════════════════════════════════════════════
-function populateAttemptOptions(selectId,course,preserve){
-  const sel=document.getElementById(selectId); if(!sel)return;
+function populateAttemptOptions(selId,course,preserve){
+  const sel=document.getElementById(selId);if(!sel)return;
   const prev=sel.value;
-  sel.innerHTML='<option value="">— Select attempt —</option>'+ATTEMPT_OPTIONS[course].map(a=>`<option value="${a}">${a}</option>`).join('');
-  if(preserve&&ATTEMPT_OPTIONS[course].includes(prev)) sel.value=prev;
+  sel.innerHTML='<option value="">— Select attempt —</option>'+(ATTEMPT_OPTIONS[course]||[]).map(a=>`<option value="${a}">${a}</option>`).join('');
+  if(preserve&&(ATTEMPT_OPTIONS[course]||[]).includes(prev))sel.value=prev;
 }
 
 // ══════════════════════════════════════════════
 // SETUP SCREEN
 // ══════════════════════════════════════════════
+function switchToNISM(){
+  userCourse='NISM';
+  document.getElementById('setup-ca-section').style.display='none';
+  document.getElementById('setup-nism-section').style.display='';
+  setSeries('IX');checkSetup();
+}
+function switchToCA(){
+  userCourse='Final';
+  document.getElementById('setup-nism-section').style.display='none';
+  document.getElementById('setup-ca-section').style.display='';
+  setCourse('Final');checkSetup();
+}
 function setCourse(c){
   userCourse=c;
   document.getElementById('btn-final').className='toggle-btn'+(c==='Final'?' active':'');
   document.getElementById('btn-inter').className='toggle-btn'+(c==='Inter'?' active':'');
-  document.getElementById('setup-title').textContent=c==='Final'?'CA Final Study Tracker':'CA Inter Study Tracker';
-  const grpBoth=document.getElementById('grp-both');
-  const grpTwo=document.getElementById('grp-2');
-  if(c==='Inter'){
-    grpBoth.style.display='none'; grpTwo.style.display='none';
-    setGroup('Group 1');
-  } else {
-    grpBoth.style.display=''; grpTwo.style.display='';
-    setGroup('Both');
-  }
-  populateAttemptOptions('setup-attempt',c,false);
+  document.getElementById('setup-ca-title').textContent=c==='Final'?'CA Final Study Tracker':'CA Inter Study Tracker';
+  if(c==='Inter'){setGroup('Group 1');populateAttemptOptions('setup-attempt',c,false);}
+  else{setGroup('Both');populateAttemptOptions('setup-attempt',c,false);}
   checkSetup();
 }
-
 function setGroup(g){
   userGroup=g;
-  ['grp-both','grp-1','grp-2'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.className='toggle-btn'+(
-      (id==='grp-both'&&g==='Both')||(id==='grp-1'&&g==='Group 1')||(id==='grp-2'&&g==='Group 2')
-      ?' active-soft':'');
-  });
+  ['grp-both','grp-1','grp-2'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='grp-both'&&g==='Both')||(id==='grp-1'&&g==='Group 1')||(id==='grp-2'&&g==='Group 2')?' active-soft':'');});
   checkSetup();
 }
-
+function setSeries(s){
+  userSeries=s;
+  ['ser-ix','ser-xixc'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='ser-ix'&&s==='IX')||(id==='ser-xixc'&&s==='XIX-C')?' active-nism':'');});
+  checkSetup();
+}
 function checkSetup(){
-  const n=document.getElementById('setup-name').value.trim();
-  const a=document.getElementById('setup-attempt').value;
+  if(isNISM()){const n=document.getElementById('setup-name-n').value.trim();document.getElementById('setup-btn-n').disabled=!n;return;}
+  const n=document.getElementById('setup-name').value.trim();const a=document.getElementById('setup-attempt').value;
   document.getElementById('setup-btn').disabled=!(n&&a);
 }
-
 async function startApp(){
-  userName=document.getElementById('setup-name').value.trim();
-  userAttempt=document.getElementById('setup-attempt').value;
+  if(isNISM()){userName=document.getElementById('setup-name-n').value.trim();userAttempt='self-paced';}
+  else{userName=document.getElementById('setup-name').value.trim();userAttempt=document.getElementById('setup-attempt').value;}
   document.getElementById('setup-screen').style.display='none';
   document.getElementById('app').style.display='block';
   updateSidebarHeader();
-  updateCountdown();
-  await loadData();
-  applyTheme(); renderThemeToggle();
-  initProgress();
-  buildSidebar();
-  renderView();
+  await loadData();applyTheme();renderThemeToggle();initProgress();buildSidebar();renderView();
 }
-
 function updateSidebarHeader(){
-  document.getElementById('sb-logo').textContent=userCourse==='Final'?'CA Final Tracker':'CA Inter Tracker';
+  document.getElementById('sb-logo').textContent=isNISM()?'NISM Tracker':userCourse==='Final'?'CA Final Tracker':'CA Inter Tracker';
   document.getElementById('sb-name').textContent=userName;
-  document.getElementById('sb-meta').textContent=userGroup+' · '+userAttempt;
+  document.getElementById('sb-meta').textContent=isNISM()?getNISMSeries()?.label:userGroup+' · '+userAttempt;
 }
 
 // ══════════════════════════════════════════════
 // SETTINGS MODAL
 // ══════════════════════════════════════════════
 function openSettings(){
-  mCourse=userCourse; mGroup=userGroup;
+  mCourse=userCourse;mGroup=userGroup;mSeries=userSeries;
   document.getElementById('m-name').value=userName;
-  populateAttemptOptions('m-attempt',mCourse,false);
-  document.getElementById('m-attempt').value=userAttempt;
-  mSetCourse(mCourse,true); mSetGroup(mGroup,true);
+  mSetCourse(mCourse,true);
+  if(mCourse!=='NISM')document.getElementById('m-attempt').value=userAttempt;
   document.getElementById('settings-modal').style.display='flex';
 }
-function closeSettings(){ document.getElementById('settings-modal').style.display='none'; }
-
+function closeSettings(){document.getElementById('settings-modal').style.display='none';}
 function mSetCourse(c,silent){
   mCourse=c;
-  document.getElementById('m-btn-final').className='toggle-btn'+(c==='Final'?' active':'');
-  document.getElementById('m-btn-inter').className='toggle-btn'+(c==='Inter'?' active':'');
-  const both=document.getElementById('m-grp-both'), two=document.getElementById('m-grp-2');
-  if(c==='Inter'){ both.style.display='none'; two.style.display='none'; if(!silent)mSetGroup('Group 1'); }
-  else { both.style.display=''; two.style.display=''; if(!silent)mSetGroup('Both'); }
-  populateAttemptOptions('m-attempt',c,true);
+  ['m-btn-final','m-btn-inter','m-btn-nism'].forEach(id=>document.getElementById(id).className='toggle-btn');
+  document.getElementById(c==='Final'?'m-btn-final':c==='Inter'?'m-btn-inter':'m-btn-nism').className='toggle-btn active';
+  const n=c==='NISM';
+  document.getElementById('m-group-field').style.display=n?'none':'';
+  document.getElementById('m-series-field').style.display=n?'':'none';
+  document.getElementById('m-attempt-field').style.display=n?'none':'';
+  if(n){if(!silent)mSetSeries('IX');}
+  else if(c==='Inter'){if(!silent)mSetGroup('Group 1');populateAttemptOptions('m-attempt',c,true);}
+  else{if(!silent)mSetGroup('Both');populateAttemptOptions('m-attempt',c,true);}
 }
 function mSetGroup(g){
   mGroup=g;
-  ['m-grp-both','m-grp-1','m-grp-2'].forEach(id=>{
-    const el=document.getElementById(id); if(!el)return;
-    el.className='toggle-btn'+((id==='m-grp-both'&&g==='Both')||(id==='m-grp-1'&&g==='Group 1')||(id==='m-grp-2'&&g==='Group 2')?' active-soft':'');
-  });
+  ['m-grp-both','m-grp-1','m-grp-2'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='m-grp-both'&&g==='Both')||(id==='m-grp-1'&&g==='Group 1')||(id==='m-grp-2'&&g==='Group 2')?' active-soft':'');});
 }
-
+function mSetSeries(s){
+  mSeries=s;
+  ['m-ser-ix','m-ser-xixc'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='m-ser-ix'&&s==='IX')||(id==='m-ser-xixc'&&s==='XIX-C')?' active-nism':'');});
+}
 async function applySettings(){
   const newName=document.getElementById('m-name').value.trim();
-  const newAttempt=document.getElementById('m-attempt').value;
-  if(!newName||!newAttempt){ toast('Please fill in all fields'); return; }
-  userCourse=mCourse; userGroup=mGroup; userName=newName; userAttempt=newAttempt;
-  closeSettings();
-  progress={}; sessions=[]; streak=0; lastStudyDate=null; dailyGoal=6; expandedChapters=new Set();
-  await loadData();
-  applyTheme(); renderThemeToggle();
-  initProgress();
-  updateSidebarHeader();
-  updateCountdown();
-  buildSidebar();
-  showView('dashboard');
+  if(!newName){toast('Please enter your name');return;}
+  if(mCourse!=='NISM'&&!document.getElementById('m-attempt').value){toast('Please select an attempt');return;}
+  userCourse=mCourse;userGroup=mGroup;userSeries=mSeries;userName=newName;
+  userAttempt=mCourse==='NISM'?'self-paced':document.getElementById('m-attempt').value;
+  closeSettings();progress={};sessions=[];streak=0;lastStudyDate=null;dailyGoal=6;expandedChapters=new Set();
+  await loadData();applyTheme();renderThemeToggle();initProgress();updateSidebarHeader();buildSidebar();showView('dashboard');
   toast('Settings updated — profile loaded');
 }
 
 // ══════════════════════════════════════════════
-// ACTIVE SUBJECTS
+// ACTIVE SUBJECTS (CA)
 // ══════════════════════════════════════════════
 function getActiveSubjects(){
+  if(isNISM())return{};
   const src=userCourse==='Final'?FINAL_SUBJECTS:INTER_SUBJECTS;
   return Object.fromEntries(Object.entries(src).filter(([,s])=>{
     if(userGroup==='Both')return true;
@@ -768,22 +911,49 @@ function getActiveSubjects(){
 // INIT PROGRESS
 // ══════════════════════════════════════════════
 function initProgress(){
-  Object.values(getActiveSubjects()).forEach(subj=>{
-    subj.modules.forEach(mod=>{ mod.chapters.forEach(ch=>{
-      if(!progress[ch.id]){
-        progress[ch.id]={status:0,pct:0,revision:false,notes:''};
-        if(ch.units) progress[ch.id].units=ch.units.map(()=>({status:0,pct:0}));
-      } else if(ch.units && !progress[ch.id].units){
-        progress[ch.id].units=ch.units.map(()=>({status:0,pct:0}));
-      }
-    });});
-  });
+  if(isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach(ch=>{if(!progress[ch.id])progress[ch.id]={status:0,pct:0,revision:false,notes:''};});return;}
+  Object.values(getActiveSubjects()).forEach(subj=>subj.modules.forEach(mod=>mod.chapters.forEach(ch=>{
+    if(!progress[ch.id])progress[ch.id]={status:0,pct:0,revision:false,notes:''};
+    if(ch.units&&!progress[ch.id].units)progress[ch.id].units=ch.units.map(()=>({status:0,pct:0}));
+  })));
 }
+
+// ══════════════════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════════════════
+function getNISMOverallPct(){const s=getNISMSeries();if(!s)return 0;let w=0;s.chapters.forEach(ch=>{const p=progress[ch.id]||{pct:0};w+=(p.pct/100)*ch.pages;});return Math.round(w/s.totalPages*100);}
+function getChapterPct(chId){const p=progress[chId];if(!p)return 0;const ch=findChapter(chId);if(ch&&ch.units&&p.units&&p.units.length)return Math.round(p.units.reduce((a,u)=>a+(u.pct||0),0)/p.units.length);return p.pct||0;}
+function getSubjectPct(code){const subj=getActiveSubjects()[code];if(!subj)return 0;const all=subj.modules.flatMap(m=>m.chapters);if(!all.length)return 0;return Math.round(all.reduce((a,ch)=>a+getChapterPct(ch.id),0)/all.length);}
+function getTotalPct(){if(isNISM())return getNISMOverallPct();const codes=Object.keys(getActiveSubjects());if(!codes.length)return 0;return Math.round(codes.reduce((a,c)=>a+getSubjectPct(c),0)/codes.length);}
+function getTodayHours(){const t=new Date().toDateString();return sessions.filter(s=>new Date(s.date).toDateString()===t).reduce((a,s)=>a+s.duration,0)/3600;}
+function getRevisionItems(){
+  const items=[];
+  if(isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach(ch=>{const p=progress[ch.id];if(p&&p.revision)items.push({code:'NISM',chId:ch.id,chName:ch.name});});return items;}
+  Object.entries(getActiveSubjects()).forEach(([code,subj])=>subj.modules.forEach(mod=>mod.chapters.forEach(ch=>{const p=progress[ch.id];if(p&&p.revision)items.push({code,chId:ch.id,chName:ch.name});})));
+  return items;
+}
+function updateSidebarPills(){if(isNISM()){const el=document.getElementById('pil-nism');if(el)el.textContent=getNISMOverallPct()+'%';return;}Object.keys(getActiveSubjects()).forEach(c=>{const el=document.getElementById('pil-'+c);if(el)el.textContent=getSubjectPct(c)+'%';});}
+function updateRevCount(){const el=document.getElementById('rev-count');if(el)el.textContent=getRevisionItems().length;}
+function findChapter(chId){if(isNISM()){const s=getNISMSeries();return s?s.chapters.find(c=>c.id===chId):null;}return Object.values(getActiveSubjects()).flatMap(s=>s.modules.flatMap(m=>m.chapters)).find(c=>c.id===chId);}
+
+// ══════════════════════════════════════════════
+// CHAPTER ↔ UNIT RELATIONSHIP
+// ══════════════════════════════════════════════
+function recalcChapterFromUnits(chId){const ch=findChapter(chId);if(!ch||!ch.units)return;const p=progress[chId];if(!p||!p.units)return;const allC=p.units.every(u=>u.status===2),anyS=p.units.some(u=>u.status>0||u.pct>0);p.pct=Math.round(p.units.reduce((a,u)=>a+(u.pct||0),0)/p.units.length);if(allC){p.status=2;p.pct=100;}else if(anyS)p.status=1;else p.status=0;}
+function updateStatus(chId,val){const ch=findChapter(chId);const p=progress[chId];if(!p)return;p.status=parseInt(val,10);if(p.status===2){p.pct=100;if(ch&&ch.units)p.units=ch.units.map(()=>({status:2,pct:100}));}else if(p.status===0&&!(ch&&ch.units))p.pct=0;saveData();renderView();buildSidebar();}
+function updatePct(chId,val){const p=progress[chId];if(!p)return;p.pct=parseInt(val,10);p.status=p.pct>=100?2:p.pct>0?1:0;saveData();renderView();buildSidebar();}
+function updateUnitStatus(chId,idx,val){const ch=findChapter(chId);const p=progress[chId];if(!p)return;if(!p.units)p.units=ch.units.map(()=>({status:0,pct:0}));p.units[idx].status=parseInt(val,10);p.units[idx].pct=p.units[idx].status===2?100:p.units[idx].status===0?0:p.units[idx].pct;recalcChapterFromUnits(chId);saveData();renderView();buildSidebar();}
+function updateUnitPct(chId,idx,val){const ch=findChapter(chId);const p=progress[chId];if(!p)return;if(!p.units)p.units=ch.units.map(()=>({status:0,pct:0}));p.units[idx].pct=parseInt(val,10);p.units[idx].status=p.units[idx].pct>=100?2:p.units[idx].pct>0?1:0;recalcChapterFromUnits(chId);saveData();renderView();buildSidebar();}
+function toggleChapter(chId){if(expandedChapters.has(chId))expandedChapters.delete(chId);else expandedChapters.add(chId);renderView();}
+function toggleRevision(chId){progress[chId].revision=!progress[chId].revision;saveData();renderView();buildSidebar();}
+function unflag(chId){progress[chId].revision=false;saveData();renderView();buildSidebar();}
+function updateNotes(chId,val){progress[chId].notes=val;saveData();}
+function setGoal(val){const n=parseFloat(val);if(!isNaN(n)&&n>0){dailyGoal=n;saveData();renderView();}}
 
 // ══════════════════════════════════════════════
 // SIDEBAR
 // ══════════════════════════════════════════════
-const ICONS={FR:'📊',AFM:'💹',AA:'🔍',DT:'🏛',IDT:'📦',IACC:'📒',ILAW:'⚖️',ITAX:'📋',IGST:'🧾'};
+const CA_ICONS={FR:'📊',AFM:'💹',AA:'🔍',DT:'🏛',IDT:'📦',IACC:'📒',ILAW:'⚖️',ITAX:'📋',IGST:'🧾',ICMA:'🧮',IAE:'🔎',IFMSM:'📈'};
 function buildSidebar(){
   const subjects=getActiveSubjects();
   const g1=Object.entries(subjects).filter(([,s])=>s.group===1);
@@ -792,143 +962,44 @@ function buildSidebar(){
     <button class="nav-item" onclick="showView('dashboard')"><span class="nav-icon">◎</span><span>Dashboard</span></button>
     <button class="nav-item" onclick="showView('revision')"><span class="nav-icon">↺</span><span>Revision list</span><span class="nav-pill" id="rev-count">0</span></button>
     <button class="nav-item" onclick="showView('sessions')"><span class="nav-icon">⏱</span><span>Session log</span></button>`;
-  if(g1.length){ html+=`<div class="nav-label">Group 1</div>`; g1.forEach(([code,subj])=>{ html+=`<button class="nav-item" onclick="showSubject('${code}')"><span class="nav-icon">${ICONS[code]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${code}">0%</span></button>`; }); }
-  if(g2.length){ html+=`<div class="nav-label">Group 2</div>`; g2.forEach(([code,subj])=>{ html+=`<button class="nav-item" onclick="showSubject('${code}')"><span class="nav-icon">${ICONS[code]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${code}">0%</span></button>`; }); }
+  if(isNISM()){
+    const s=getNISMSeries();
+    html+=`<div class="nav-label">NISM</div><button class="nav-item" onclick="showView('nism_series')"><span class="nav-icon">${s?.icon||'📜'}</span><span>${s?.label||'Series'}</span><span class="nav-pill" id="pil-nism">0%</span></button>`;
+  } else {
+    if(g1.length){html+=`<div class="nav-label">Group 1</div>`;g1.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}
+    if(g2.length){html+=`<div class="nav-label">Group 2</div>`;g2.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}
+  }
   html+=`<div class="nav-label">Tools</div>
     <button class="nav-item" onclick="showView('tools')"><span class="nav-icon">⏱</span><span>Stopwatch & Pomodoro</span></button>
-    <button class="nav-item" onclick="showView('music')"><span class="nav-icon">♪</span><span>Music & Sounds</span></button>`;
+    <button class="nav-item" onclick="showView('music')"><span class="nav-icon">♪</span><span>Music & Sounds</span></button>
+    <button class="nav-item" onclick="showView('resources')"><span class="nav-icon">📁</span><span>Resources</span></button>`;
   document.getElementById('sidebar-nav').innerHTML=html;
-  updateSidebarPills(); updateRevCount();
-}
-
-// ══════════════════════════════════════════════
-// COUNTDOWN (date used only for the day-count — never displayed)
-// ══════════════════════════════════════════════
-function updateCountdown(){
-  const dates=EXAM_DATES[userCourse]; const date=dates&&dates[userAttempt]; if(!date)return;
-  const diff=Math.ceil((date-new Date())/(1000*60*60*24));
-  document.getElementById('cd-days').textContent=diff>0?diff:0;
-  document.getElementById('cd-attempt').textContent=userAttempt;
+  const bot=document.getElementById('sidebar-bottom');
+  if(isNISM()){
+    bot.innerHTML=`<div class="selfpaced-box"><div class="selfpaced-label">NISM — Self-paced</div><div class="selfpaced-sub">${getNISMSeries()?.label||''}</div><div class="selfpaced-sub" style="margin-top:4px">${getNISMOverallPct()}% complete</div></div>`;
+  } else {
+    const dates=EXAM_DATES[userCourse];const date=dates&&dates[userAttempt];
+    const diff=date?Math.max(0,Math.ceil((date-new Date())/(864e5))):0;
+    bot.innerHTML=`<div class="countdown-box"><div class="countdown-label">Days to exam</div><div class="countdown-days">${diff||'—'}</div><div class="countdown-sub">days remaining</div><div class="attempt-tag">${userAttempt}</div></div>`;
+  }
+  updateSidebarPills();updateRevCount();
 }
 
 // ══════════════════════════════════════════════
 // NAVIGATION
 // ══════════════════════════════════════════════
-function showView(v){ currentView=v; renderView(); }
-function showSubject(s){ currentView='subject_'+s; renderView(); }
+function showView(v){currentView=v;renderView();if(v==='resources')setTimeout(loadAllYTThumbs,100);}
+function showSubject(s){currentView='subject_'+s;renderView();}
 function renderView(){
   const mc=document.getElementById('main-content');
-  if(currentView==='dashboard') mc.innerHTML=renderDashboard();
-  else if(currentView==='revision') mc.innerHTML=renderRevision();
-  else if(currentView==='sessions') mc.innerHTML=renderSessions();
-  else if(currentView==='tools') mc.innerHTML=renderTools();
-  else if(currentView==='music') mc.innerHTML=renderMusic();
-  else if(currentView.startsWith('subject_')) mc.innerHTML=renderSubject(currentView.split('_')[1]);
-}
-
-// ══════════════════════════════════════════════
-// PROGRESS HELPERS
-// ══════════════════════════════════════════════
-function getChapterPct(chId){
-  const p=progress[chId]; if(!p)return 0;
-  const ch=findChapter(chId);
-  if(ch&&ch.units&&p.units&&p.units.length) return Math.round(p.units.reduce((a,u)=>a+(u.pct||0),0)/p.units.length);
-  return p.pct||0;
-}
-function getSubjectPct(code){
-  const subj=getActiveSubjects()[code]; if(!subj)return 0;
-  const all=subj.modules.flatMap(m=>m.chapters); if(!all.length)return 0;
-  return Math.round(all.reduce((a,ch)=>a+getChapterPct(ch.id),0)/all.length);
-}
-function getTotalPct(){ const codes=Object.keys(getActiveSubjects()); if(!codes.length)return 0; return Math.round(codes.reduce((a,c)=>a+getSubjectPct(c),0)/codes.length); }
-function getTodayHours(){ const t=new Date().toDateString(); return sessions.filter(s=>new Date(s.date).toDateString()===t).reduce((a,s)=>a+s.duration,0)/3600; }
-function getRevisionItems(){ const items=[]; Object.entries(getActiveSubjects()).forEach(([code,subj])=>{ subj.modules.forEach(mod=>{ mod.chapters.forEach(ch=>{ const p=progress[ch.id]; if(p&&p.revision)items.push({code,chId:ch.id,chName:ch.name}); }); }); }); return items; }
-function updateSidebarPills(){ Object.keys(getActiveSubjects()).forEach(c=>{ const el=document.getElementById('pil-'+c); if(el)el.textContent=getSubjectPct(c)+'%'; }); }
-function updateRevCount(){ const el=document.getElementById('rev-count'); if(el)el.textContent=getRevisionItems().length; }
-function findChapter(chId){ return Object.values(getActiveSubjects()).flatMap(s=>s.modules.flatMap(m=>m.chapters)).find(c=>c.id===chId); }
-
-// ══════════════════════════════════════════════
-// CHAPTER ↔ UNIT RELATIONSHIP
-// ══════════════════════════════════════════════
-function recalcChapterFromUnits(chId){
-  const ch=findChapter(chId); if(!ch||!ch.units)return;
-  const p=progress[chId]; if(!p||!p.units)return;
-  const allComplete=p.units.every(u=>u.status===2);
-  const anyStarted=p.units.some(u=>u.status>0||u.pct>0);
-  p.pct=Math.round(p.units.reduce((a,u)=>a+(u.pct||0),0)/p.units.length);
-  if(allComplete){ p.status=2; p.pct=100; }
-  else if(anyStarted){ p.status=1; }
-  else { p.status=0; }
-}
-
-function updateStatus(chId,val){
-  const ch=findChapter(chId); const p=progress[chId]; if(!p)return;
-  p.status=parseInt(val,10);
-  if(p.status===2){ p.pct=100; if(ch&&ch.units){ p.units=ch.units.map(()=>({status:2,pct:100})); } }
-  else if(p.status===0 && !(ch&&ch.units)){ p.pct=0; }
-  saveData(); renderView(); buildSidebar();
-}
-function updatePct(chId,val){
-  const p=progress[chId]; if(!p)return;
-  p.pct=parseInt(val,10);
-  p.status=p.pct>=100?2:(p.pct>0?1:0);
-  saveData(); renderView(); buildSidebar();
-}
-function updateUnitStatus(chId,idx,val){
-  const ch=findChapter(chId); const p=progress[chId]; if(!p)return;
-  if(!p.units) p.units=ch.units.map(()=>({status:0,pct:0}));
-  p.units[idx].status=parseInt(val,10);
-  p.units[idx].pct=p.units[idx].status===2?100:(p.units[idx].status===0?0:p.units[idx].pct);
-  recalcChapterFromUnits(chId);
-  saveData(); renderView(); buildSidebar();
-}
-function updateUnitPct(chId,idx,val){
-  const ch=findChapter(chId); const p=progress[chId]; if(!p)return;
-  if(!p.units) p.units=ch.units.map(()=>({status:0,pct:0}));
-  p.units[idx].pct=parseInt(val,10);
-  p.units[idx].status=p.units[idx].pct>=100?2:(p.units[idx].pct>0?1:0);
-  recalcChapterFromUnits(chId);
-  saveData(); renderView(); buildSidebar();
-}
-function toggleChapter(chId){
-  if(expandedChapters.has(chId)) expandedChapters.delete(chId); else expandedChapters.add(chId);
-  renderView();
-}
-function toggleRevision(chId){ progress[chId].revision=!progress[chId].revision; saveData(); renderView(); buildSidebar(); }
-function unflag(chId){ progress[chId].revision=false; saveData(); renderView(); buildSidebar(); }
-function updateNotes(chId,val){ progress[chId].notes=val; saveData(); }
-function setGoal(val){ const n=parseFloat(val); if(!isNaN(n)&&n>0){ dailyGoal=n; saveData(); renderView(); } }
-
-// ══════════════════════════════════════════════
-// SMALL UTILS
-// ══════════════════════════════════════════════
-function escQ(s){ return (s||'').replace(/'/g,"\\'"); }
-function escHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function fmtTime(ms){
-  const s=Math.max(0,Math.floor(ms/1000));
-  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
-  return h>0?`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-}
-function fmtDur(sec){
-  const h=Math.floor(sec/3600), m=Math.round((sec%3600)/60);
-  if(h>0) return `${h}h ${m}m`;
-  if(m>0) return `${m}m`;
-  return `${sec}s`;
-}
-function fmtDate(iso){
-  const d=new Date(iso), today=new Date();
-  if(d.toDateString()===today.toDateString()) return 'Today';
-  return d.toLocaleDateString('en-IN',{month:'short',day:'numeric'});
-}
-function greeting(){
-  const h=new Date().getHours();
-  if(h<12) return 'morning'; if(h<17) return 'afternoon'; return 'evening';
-}
-function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg; el.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer=setTimeout(()=>el.classList.remove('show'),2500);
+  if(currentView==='dashboard')mc.innerHTML=renderDashboard();
+  else if(currentView==='revision')mc.innerHTML=renderRevision();
+  else if(currentView==='sessions')mc.innerHTML=renderSessions();
+  else if(currentView==='tools')mc.innerHTML=renderTools();
+  else if(currentView==='music')mc.innerHTML=renderMusic();
+  else if(currentView==='resources')mc.innerHTML=renderResources();
+  else if(currentView==='nism_series')mc.innerHTML=renderNISMSeries();
+  else if(currentView.startsWith('subject_'))mc.innerHTML=renderSubject(currentView.split('_')[1]);
 }
 
 // ══════════════════════════════════════════════
@@ -937,21 +1008,22 @@ function toast(msg){
 function renderDashboard(){
   const todayHrs=getTodayHours().toFixed(1),totalPct=getTotalPct(),revItems=getRevisionItems().length;
   const todayPct=Math.min(100,Math.round((todayHrs/dailyGoal)*100));
-  const subjects=getActiveSubjects();
-  const g1=Object.entries(subjects).filter(([,s])=>s.group===1);
-  const g2=Object.entries(subjects).filter(([,s])=>s.group===2);
-  const sRow=([code,subj])=>{const pct=getSubjectPct(code);return `<div class="subj-row" onclick="showSubject('${code}')"><span class="tag ${subj.group===1?'badge-g1':'badge-g2'}">G${subj.group}</span><span class="subj-name">${subj.name}</span><div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;};
   let subjHtml='';
-  if(g1.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem">Group 1</div>`;subjHtml+=g1.map(sRow).join('');}
-  if(g2.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:.7rem 0 .45rem">Group 2</div>`;subjHtml+=g2.map(sRow).join('');}
-  const recent=sessions.slice(-5).reverse().map(s=>`<div class="session-item"><span class="session-subj">${escHtml(s.subject)}</span><span class="session-ch">${escHtml(s.chapterName)}</span><span class="session-dur">${fmtDur(s.duration)}</span><span class="session-date">${fmtDate(s.date)}</span></div>`).join('')||'<div class="empty" style="padding:1rem">No sessions yet. Start the stopwatch to log study time.</div>';
-  return `<div class="section-card">
+  if(isNISM()){const s=getNISMSeries();const pct=getNISMOverallPct();subjHtml=`<div class="subj-row" onclick="showView('nism_series')"><span class="tag bn">NISM</span><span class="subj-name">${s?.label||''}</span><div class="pb-wrap"><div class="pb nism" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;}
+  else{
+    const subjects=getActiveSubjects();const g1=Object.entries(subjects).filter(([,s])=>s.group===1);const g2=Object.entries(subjects).filter(([,s])=>s.group===2);
+    const sRow=([code,subj])=>{const pct=getSubjectPct(code);return`<div class="subj-row" onclick="showSubject('${code}')"><span class="tag ${subj.group===1?'b1':'b2'}">G${subj.group}</span><span class="subj-name">${subj.name}</span><div class="pb-wrap"><div class="pb" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;};
+    if(g1.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem">Group 1</div>`;subjHtml+=g1.map(sRow).join('');}
+    if(g2.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:.7rem 0 .45rem">Group 2</div>`;subjHtml+=g2.map(sRow).join('');}
+  }
+  const recent=sessions.slice(-5).reverse().map(s=>`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span><span class="sess-date">${fmtDate(s.date)}</span></div>`).join('')||'<div class="empty" style="padding:1rem">No sessions yet.</div>';
+  return`<div class="section-card">
     <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-      <div><div class="section-title">Good ${greeting()}, ${escHtml(userName.split(' ')[0])} 👋</div><div style="font-size:12px;color:var(--text3)">CA ${userCourse} · ${userGroup} · ${userAttempt}</div></div>
+      <div><div class="section-title">Good ${greeting()}, ${escH(userName.split(' ')[0])} 👋</div><div style="font-size:12px;color:var(--text3)">${isNISM()?'NISM':'CA '+userCourse} · ${isNISM()?getNISMSeries()?.label:userGroup} · ${isNISM()?'Self-paced':userAttempt}</div></div>
       <div style="margin-left:auto;display:flex;align-items:center;gap:.45rem"><span style="font-size:18px">🔥</span><div><div style="font-size:20px;font-weight:300;font-family:'Lora',serif;color:var(--warn);line-height:1">${streak}</div><div style="font-size:10px;color:var(--text3)">day streak</div></div></div>
     </div>
     <div class="dash-grid">
-      <div class="stat-card"><div class="stat-label">Overall</div><div class="stat-val">${totalPct}%</div><div class="stat-sub">complete</div></div>
+      <div class="stat-card"><div class="stat-label">Overall</div><div class="stat-val">${totalPct}%</div><div class="stat-sub">${isNISM()?'page-weighted':''} complete</div></div>
       <div class="stat-card"><div class="stat-label">Today</div><div class="stat-val">${todayHrs}h</div><div class="stat-sub">goal: ${dailyGoal}h</div></div>
       <div class="stat-card"><div class="stat-label">Sessions</div><div class="stat-val">${sessions.length}</div><div class="stat-sub">total logged</div></div>
       <div class="stat-card"><div class="stat-label">Revision</div><div class="stat-val">${revItems}</div><div class="stat-sub">flagged</div></div>
@@ -959,76 +1031,75 @@ function renderDashboard(){
     <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem">
       <span style="font-size:12px;font-weight:500;color:var(--text2)">Today's goal</span>
       <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">${todayHrs}h / <input type="number" min="1" max="16" step="0.5" value="${dailyGoal}" style="width:44px;padding:2px 4px;border:1px solid var(--border2);border-radius:4px;font-size:11px;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)" onchange="setGoal(this.value)">h</span>
-    </div>
-    <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${todayPct}%;background:var(--accent2);border-radius:3px;transition:width .4s"></div></div></div>
+    </div><div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${todayPct}%;background:${isNISM()?'var(--nism2)':'var(--accent2)'};border-radius:3px;transition:width .4s"></div></div></div>
   </div>
-  <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.875rem">Subject overview</div>${subjHtml}</div>
+  <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.875rem">${isNISM()?'Series overview':'Subject overview'}</div>${subjHtml}</div>
   <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.875rem">Recent sessions</div>${recent}</div>`;
 }
 
 // ══════════════════════════════════════════════
-// SUBJECT VIEW
+// NISM SERIES VIEW
+// ══════════════════════════════════════════════
+function renderNISMSeries(){
+  const s=getNISMSeries();if(!s)return'<div class="empty">Series not found.</div>';
+  const overallPct=getNISMOverallPct();
+  let html=`<div class="section-card"><div class="subject-header"><div><div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--nism);margin-bottom:3px">NISM — Self-paced</div><div class="subject-title">${s.label}</div><div style="font-size:11px;color:var(--text3);margin-top:3px">${s.totalPages} total pages · progress weighted by chapter length</div></div><div style="text-align:right"><div style="font-size:26px;font-family:'Lora',serif;font-weight:300;color:var(--nism)">${overallPct}%</div><div style="font-size:11px;color:var(--text3)">complete</div></div></div>
+  <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem"><div style="height:100%;width:${overallPct}%;background:var(--nism2);border-radius:3px"></div></div>`;
+  s.chapters.forEach((ch,i)=>{
+    const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const sc=['s0','s1','s2'][p.status];
+    const weight=((ch.pages/s.totalPages)*100).toFixed(1);const pagesRead=Math.round(p.pct/100*ch.pages);
+    html+=`<div class="chapter-row"><div class="chapter-head" style="cursor:default">
+      <span style="width:12px;flex-shrink:0;display:inline-block"></span>
+      <span class="ch-name">${i+1}. ${ch.name}</span>
+      <div class="ch-controls" onclick="event.stopPropagation()">
+        <span class="pw-tag">${ch.pages}pp · ${weight}%</span>
+        <span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${p.pct}%</span>
+        <input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider n" onchange="updatePct('${ch.id}',this.value)">
+        <select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)"><option value="0" ${p.status==0?'selected':''}>Not started</option><option value="1" ${p.status==1?'selected':''}>In progress</option><option value="2" ${p.status==2?'selected':''}>Completed</option></select>
+        <button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button>
+        <button class="start-btn" onclick="quickStart('NISM','${ch.id}','${escQ(ch.name)}')">▶ Study</button>
+      </div></div>
+      <div style="padding:4px .875rem 6px 2.1rem;font-size:11px;color:var(--text3)">${pagesRead} of ${ch.pages} pages</div>
+      <textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escH(p.notes)}</textarea>
+    </div>`;
+  });
+  return html+`</div>`;
+}
+
+// ══════════════════════════════════════════════
+// CA SUBJECT VIEW
 // ══════════════════════════════════════════════
 function renderSubject(code){
-  const subj=getActiveSubjects()[code]; if(!subj)return '<div class="empty">Subject not found.</div>';
+  const subj=getActiveSubjects()[code];if(!subj)return'<div class="empty">Subject not found.</div>';
   const pct=getSubjectPct(code);
-  let html=`<div class="section-card">
-    <div class="subject-header">
-      <div><div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:3px">CA ${userCourse} · Group ${subj.group}</div><div class="subject-title">${subj.name}</div></div>
-      <div style="text-align:right"><div style="font-size:26px;font-family:'Lora',serif;font-weight:300;color:var(--accent)">${pct}%</div><div style="font-size:11px;color:var(--text3)">complete</div></div>
-    </div>
-    <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem"><div style="height:100%;width:${pct}%;background:var(--accent2);border-radius:3px"></div></div>`;
+  let html=`<div class="section-card"><div class="subject-header"><div><div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:3px">CA ${userCourse} · Group ${subj.group}</div><div class="subject-title">${subj.name}</div></div><div style="text-align:right"><div style="font-size:26px;font-family:'Lora',serif;font-weight:300;color:var(--accent)">${pct}%</div><div style="font-size:11px;color:var(--text3)">complete</div></div></div>
+  <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem"><div style="height:100%;width:${pct}%;background:var(--accent2);border-radius:3px"></div></div>`;
   subj.modules.forEach(mod=>{
     html+=`<div style="margin-bottom:1.25rem"><div class="module-label">${mod.label}</div>`;
     mod.chapters.forEach(ch=>{
-      const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};
-      const chPct=getChapterPct(ch.id);
-      const hasUnits=ch.units&&ch.units.length;
-      const sc=['status-0','status-1','status-2'][p.status];
-      const chNum=ch.id.split('-').pop();
-      const isOpen=expandedChapters.has(ch.id);
-      html+=`<div class="chapter-row">
-        <div class="chapter-head" onclick="toggleChapter('${ch.id}')">
-          ${hasUnits?`<span class="ch-expand${isOpen?' open':''}">▶</span>`:'<span style="width:12px;flex-shrink:0;display:inline-block"></span>'}
-          <span class="ch-name">${chNum}. ${ch.name}</span>
-          <div class="ch-controls" onclick="event.stopPropagation()">
-            <span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${chPct}%</span>
-            ${!hasUnits?`<input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider" onchange="updatePct('${ch.id}',this.value)">`:``}
-            <select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)">
-              <option value="0" ${p.status==0?'selected':''}>Not started</option>
-              <option value="1" ${p.status==1?'selected':''}>In progress</option>
-              <option value="2" ${p.status==2?'selected':''}>Completed</option>
-            </select>
-            <button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button>
-            <button class="start-btn" onclick="quickStart('${code}','${ch.id}','${escQ(ch.name)}')">▶ Study</button>
-          </div>
-        </div>`;
+      const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const chPct=getChapterPct(ch.id);
+      const hasUnits=ch.units&&ch.units.length;const sc=['s0','s1','s2'][p.status];
+      const chNum=ch.id.split('-').pop();const isOpen=expandedChapters.has(ch.id);
+      html+=`<div class="chapter-row"><div class="chapter-head" onclick="toggleChapter('${ch.id}')">
+        ${hasUnits?`<span class="ch-expand${isOpen?' open':''}">▶</span>`:'<span style="width:12px;flex-shrink:0;display:inline-block"></span>'}
+        <span class="ch-name">${chNum}. ${ch.name}</span>
+        <div class="ch-controls" onclick="event.stopPropagation()">
+          <span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${chPct}%</span>
+          ${!hasUnits?`<input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider" onchange="updatePct('${ch.id}',this.value)">`:``}
+          <select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)"><option value="0" ${p.status==0?'selected':''}>Not started</option><option value="1" ${p.status==1?'selected':''}>In progress</option><option value="2" ${p.status==2?'selected':''}>Completed</option></select>
+          <button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button>
+          <button class="start-btn" onclick="quickStart('${code}','${ch.id}','${escQ(ch.name)}')">▶ Study</button>
+        </div></div>`;
       if(hasUnits){
         html+=`<div class="unit-rows" style="display:${isOpen?'block':'none'}">`;
-        ch.units.forEach((u,i)=>{
-          const up=(p.units&&p.units[i])||{status:0,pct:0};
-          const usc=['status-0','status-1','status-2'][up.status];
-          html+=`<div class="unit-row">
-            <span class="unit-name">Unit ${i+1}: ${u}</span>
-            <div class="ch-controls" onclick="event.stopPropagation()">
-              <input type="range" min="0" max="100" step="5" value="${up.pct}" class="pct-slider" onchange="updateUnitPct('${ch.id}',${i},this.value)">
-              <span style="font-size:11px;color:var(--text3);min-width:26px">${up.pct}%</span>
-              <select class="status-sel ${usc}" onchange="updateUnitStatus('${ch.id}',${i},this.value)">
-                <option value="0" ${up.status==0?'selected':''}>Not started</option>
-                <option value="1" ${up.status==1?'selected':''}>In progress</option>
-                <option value="2" ${up.status==2?'selected':''}>Completed</option>
-              </select>
-            </div>
-          </div>`;
-        });
+        ch.units.forEach((u,i)=>{const up=(p.units&&p.units[i])||{status:0,pct:0};const usc=['s0','s1','s2'][up.status];
+          html+=`<div class="unit-row"><span class="unit-name">Unit ${i+1}: ${u}</span><div class="ch-controls"><input type="range" min="0" max="100" step="5" value="${up.pct}" class="pct-slider" onchange="updateUnitPct('${ch.id}',${i},this.value)"><span style="font-size:11px;color:var(--text3);min-width:26px">${up.pct}%</span><select class="status-sel ${usc}" onchange="updateUnitStatus('${ch.id}',${i},this.value)"><option value="0" ${up.status==0?'selected':''}>Not started</option><option value="1" ${up.status==1?'selected':''}>In progress</option><option value="2" ${up.status==2?'selected':''}>Completed</option></select></div></div>`;});
         html+=`</div>`;
       }
-      html+=`<textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escHtml(p.notes)}</textarea></div>`;
-    });
-    html+=`</div>`;
+      html+=`<textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escH(p.notes)}</textarea></div>`;
+    });html+=`</div>`;
   });
-  html+=`</div>`;
-  return html;
+  return html+`</div>`;
 }
 
 // ══════════════════════════════════════════════
@@ -1038,8 +1109,8 @@ function renderRevision(){
   const items=getRevisionItems();
   let html=`<div class="section-card"><div class="section-title">Revision list</div><div class="section-sub">${items.length} item${items.length!==1?'s':''} flagged</div>`;
   if(!items.length)html+=`<div class="empty">No chapters flagged yet.<br>Use the ↺ Revise button on any chapter.</div>`;
-  else items.forEach(item=>{ html+=`<div class="rev-item"><span class="rev-subj-tag">${item.code}</span><div style="flex:1"><div class="rev-ch-name">${escHtml(item.chName)}</div></div><button class="unflag-btn" onclick="unflag('${item.chId}')">Remove</button><button class="start-btn" onclick="quickStart('${item.code}','${item.chId}','${escQ(item.chName)}')">▶ Study</button></div>`; });
-  html+=`</div>`;return html;
+  else items.forEach(item=>{html+=`<div class="rev-item"><span class="rev-subj-tag">${item.code}</span><div style="flex:1"><div class="rev-ch-name">${escH(item.chName)}</div></div><button class="unflag-btn" onclick="unflag('${item.chId}')">Remove</button><button class="start-btn" onclick="quickStart('${item.code}','${item.chId}','${escQ(item.chName)}')">▶ Study</button></div>`;});
+  return html+`</div>`;
 }
 
 // ══════════════════════════════════════════════
@@ -1048,234 +1119,176 @@ function renderRevision(){
 function renderSessions(){
   let html=`<div class="section-card"><div class="section-title">Session log</div><div class="section-sub">${sessions.length} total session${sessions.length!==1?'s':''}</div>`;
   if(!sessions.length)html+=`<div class="empty">No sessions yet.</div>`;
-  else{
-    const byDate={};
-    sessions.slice().reverse().forEach(s=>{ const d=new Date(s.date).toDateString(); if(!byDate[d])byDate[d]=[]; byDate[d].push(s); });
-    Object.entries(byDate).forEach(([date,ss])=>{
-      const total=ss.reduce((a,s)=>a+s.duration,0);
-      html+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.35rem">${date===new Date().toDateString()?'Today':date} — ${fmtDur(total)} total</div>`;
-      ss.forEach(s=>{ html+=`<div class="session-item"><span class="session-subj">${escHtml(s.subject)}</span><span class="session-ch">${escHtml(s.chapterName)}</span><span class="session-dur">${fmtDur(s.duration)}</span></div>`; });
-    });
-  }
-  html+=`</div>`;return html;
+  else{const byDate={};sessions.slice().reverse().forEach(s=>{const d=new Date(s.date).toDateString();if(!byDate[d])byDate[d]=[];byDate[d].push(s);});Object.entries(byDate).forEach(([date,ss])=>{const total=ss.reduce((a,s)=>a+s.duration,0);html+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.35rem">${date===new Date().toDateString()?'Today':date} — ${fmtDur(total)}</div>`;ss.forEach(s=>{html+=`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`;});});}
+  return html+`</div>`;
 }
 
 // ══════════════════════════════════════════════
 // STOPWATCH
 // ══════════════════════════════════════════════
-function swSetSubject(code){ swSubject=code; swChapter=''; swChapterName=''; renderView(); }
-function swSetChapter(val){
-  if(!val){ swChapter=''; swChapterName=''; return; }
-  const idx=val.indexOf('|');
-  swChapter=val.slice(0,idx); swChapterName=val.slice(idx+1);
-}
-function updateSwDisplay(){
-  const el=document.getElementById('sw-display');
-  if(el) el.textContent=fmtTime(swElapsed+(swRunning?Date.now()-swStart:0));
-}
-function swToggle(){
-  if(swRunning){ swElapsed+=Date.now()-swStart; swRunning=false; clearInterval(swTick); }
-  else { swStart=Date.now(); swRunning=true; swTick=setInterval(updateSwDisplay,1000); }
-  renderView();
-}
-function swReset(){ clearInterval(swTick); swRunning=false; swElapsed=0; swStart=0; renderView(); }
-function updateStreak(){
-  const today=new Date().toDateString();
-  if(lastStudyDate===today) return;
-  const y=new Date(); y.setDate(y.getDate()-1);
-  if(lastStudyDate===y.toDateString()) streak++; else streak=1;
-  lastStudyDate=today;
-}
+function swSetSubject(code){swSubject=code;swChapter='';swChapterName='';renderView();}
+function swSetChapter(val){if(!val){swChapter='';swChapterName='';return;}const idx=val.indexOf('|');swChapter=val.slice(0,idx);swChapterName=val.slice(idx+1);}
+function updateSwDisplay(){const el=document.getElementById('sw-display');if(el)el.textContent=fmtTime(swElapsed+(swRunning?Date.now()-swStart:0));}
+function swToggle(){if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);}else{swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);}renderView();}
+function swReset(){clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;renderView();}
+function updateStreak(){const today=new Date().toDateString();if(lastStudyDate===today)return;const y=new Date();y.setDate(y.getDate()-1);if(lastStudyDate===y.toDateString())streak++;else streak=1;lastStudyDate=today;}
 function swLog(){
-  const totalMs=swElapsed+(swRunning?Date.now()-swStart:0);
-  const totalSec=Math.round(totalMs/1000);
-  if(totalSec<5){ toast('Study for a bit before logging a session'); return; }
-  if(!swSubject||!swChapter){ toast('Select a subject and chapter first'); return; }
-  const subj=getActiveSubjects()[swSubject]; if(!subj)return;
-  sessions.push({subject:subj.name,chapterName:swChapterName||swChapter,duration:totalSec,date:new Date().toISOString()});
-  updateStreak();
-  clearInterval(swTick); swRunning=false; swElapsed=0; swStart=0;
-  saveData(); renderView(); buildSidebar();
-  toast('Session logged: '+fmtDur(totalSec));
+  const totalMs=swElapsed+(swRunning?Date.now()-swStart:0),totalSec=Math.round(totalMs/1000);
+  if(totalSec<5){toast('Study for a bit first');return;}if(!swSubject||!swChapter){toast('Select a subject and chapter first');return;}
+  const subjName=(swSubject==='NISM'||isNISM())?(getNISMSeries()?.label||'NISM'):getActiveSubjects()[swSubject]?.name||swSubject;
+  sessions.push({subject:subjName,chapterName:swChapterName||swChapter,duration:totalSec,date:new Date().toISOString()});
+  updateStreak();clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;
+  saveData();renderView();buildSidebar();toast('Session logged: '+fmtDur(totalSec));
 }
-function quickStart(code,chId,chName){
-  swSubject=code; swChapter=chId; swChapterName=chName;
-  if(!swRunning){ swStart=Date.now(); swRunning=true; swTick=setInterval(updateSwDisplay,1000); }
-  showView('tools');
-}
+function quickStart(code,chId,chName){swSubject=code;swChapter=chId;swChapterName=chName;if(!swRunning){swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);}showView('tools');}
 
 // ══════════════════════════════════════════════
 // POMODORO
 // ══════════════════════════════════════════════
-function currentPomoTotal(){ return (pomoMode==='focus'?pomoFocusMins:pomoMode==='break'?pomoBreakMins:pomoLongMins)*60; }
-function setPomoMode(mode){
-  clearInterval(pomoTick); pomoRunning=false;
-  pomoMode=mode; pomoSecsLeft=currentPomoTotal();
-  renderView();
-}
-function updatePomoDisplay(){
-  const disp=document.getElementById('pomo-display');
-  if(disp) disp.textContent=fmtTime(pomoSecsLeft*1000);
-  const arc=document.getElementById('pomo-arc');
-  if(arc){ const r=60,circ=2*Math.PI*r; arc.setAttribute('stroke-dashoffset',circ*(pomoSecsLeft/currentPomoTotal())); }
-}
-function pomoToggle(){
-  if(pomoRunning){ clearInterval(pomoTick); pomoRunning=false; }
-  else {
-    pomoRunning=true;
-    pomoTick=setInterval(()=>{
-      pomoSecsLeft--;
-      if(pomoSecsLeft<=0){
-        clearInterval(pomoTick); pomoRunning=false;
-        if(pomoMode==='focus'){ pomoCount++; toast('Focus session done — take a break'); setPomoMode(pomoCount%4===0?'long':'break'); }
-        else { toast('Break over — back to focus'); setPomoMode('focus'); }
-        return;
-      }
-      updatePomoDisplay();
-    },1000);
-  }
-  renderView();
-}
-function pomoReset(){ clearInterval(pomoTick); pomoRunning=false; pomoSecsLeft=currentPomoTotal(); renderView(); }
-function adjPomo(type,delta){
-  if(type==='focus') pomoFocusMins=Math.max(5,Math.min(120,pomoFocusMins+delta));
-  if(type==='break') pomoBreakMins=Math.max(1,Math.min(30,pomoBreakMins+delta));
-  if(type==='long') pomoLongMins=Math.max(5,Math.min(60,pomoLongMins+delta));
-  if(!pomoRunning && pomoMode===type) pomoSecsLeft=currentPomoTotal();
-  saveData(); renderView();
-}
+function currentPomoTotal(){return(pomoMode==='focus'?pomoFocusMins:pomoMode==='break'?pomoBreakMins:pomoLongMins)*60;}
+function setPomoMode(mode){clearInterval(pomoTick);pomoRunning=false;pomoMode=mode;pomoSecsLeft=currentPomoTotal();renderView();}
+function updatePomoDisplay(){const d=document.getElementById('pomo-display');if(d)d.textContent=fmtTime(pomoSecsLeft*1000);const arc=document.getElementById('pomo-arc');if(arc){const r=60,c=2*Math.PI*r;arc.setAttribute('stroke-dashoffset',c*(pomoSecsLeft/currentPomoTotal()));}}
+function pomoToggle(){if(pomoRunning){clearInterval(pomoTick);pomoRunning=false;}else{pomoRunning=true;pomoTick=setInterval(()=>{pomoSecsLeft--;if(pomoSecsLeft<=0){clearInterval(pomoTick);pomoRunning=false;if(pomoMode==='focus'){pomoCount++;toast('Focus done — take a break');setPomoMode(pomoCount%4===0?'long':'break');}else{toast('Break over — back to focus');setPomoMode('focus');}return;}updatePomoDisplay();},1000);}renderView();}
+function pomoReset(){clearInterval(pomoTick);pomoRunning=false;pomoSecsLeft=currentPomoTotal();renderView();}
+function adjPomo(type,delta){if(type==='focus')pomoFocusMins=Math.max(5,Math.min(120,pomoFocusMins+delta));if(type==='break')pomoBreakMins=Math.max(1,Math.min(30,pomoBreakMins+delta));if(type==='long')pomoLongMins=Math.max(5,Math.min(60,pomoLongMins+delta));if(!pomoRunning&&pomoMode===type)pomoSecsLeft=currentPomoTotal();saveData();renderView();}
 
 // ══════════════════════════════════════════════
 // TOOLS VIEW
 // ══════════════════════════════════════════════
 function renderTools(){
   const elapsed=swElapsed+(swRunning?Date.now()-swStart:0);
-  const pomoTotal=currentPomoTotal();
-  const r=60,circ=2*Math.PI*r,dash=circ*(pomoSecsLeft/pomoTotal);
+  const r=60,circ=2*Math.PI*r,dash=circ*(pomoSecsLeft/currentPomoTotal());
   const phaseLabel={focus:'Focus time',break:'Short break',long:'Long break'}[pomoMode];
-  const subjects=getActiveSubjects();
   let sOpts=`<option value="">— Select subject —</option>`;
-  Object.entries(subjects).forEach(([code,subj])=>{ sOpts+=`<option value="${code}" ${swSubject===code?'selected':''}>${subj.name}</option>`; });
+  if(isNISM()){const s=getNISMSeries();if(s)sOpts+=`<option value="NISM" ${swSubject==='NISM'?'selected':''}>${s.label}</option>`;}
+  else Object.entries(getActiveSubjects()).forEach(([c,subj])=>{sOpts+=`<option value="${c}" ${swSubject===c?'selected':''}>${subj.name}</option>`;});
   let cOpts=`<option value="">— Select chapter —</option>`;
-  if(swSubject&&subjects[swSubject]){ subjects[swSubject].modules.forEach(mod=>{ mod.chapters.forEach(ch=>{ cOpts+=`<option value="${ch.id}|${escQ(ch.name).replace(/"/g,'&quot;')}" ${swChapter===ch.id?'selected':''}>${ch.id.split('-').pop()}. ${ch.name}</option>`; }); }); }
+  if(swSubject==='NISM'||isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach((ch,i)=>{cOpts+=`<option value="${ch.id}|${escQ(ch.name)}" ${swChapter===ch.id?'selected':''}>${i+1}. ${ch.name}</option>`;});}
+  else if(swSubject&&getActiveSubjects()[swSubject])getActiveSubjects()[swSubject].modules.forEach(mod=>mod.chapters.forEach(ch=>{cOpts+=`<option value="${ch.id}|${escQ(ch.name).replace(/"/g,'&quot;')}" ${swChapter===ch.id?'selected':''}>${ch.id.split('-').pop()}. ${ch.name}</option>`;}));
   const todaySessions=sessions.filter(s=>new Date(s.date).toDateString()===new Date().toDateString());
-
-  return `<div class="tools-grid">
-    <div class="tool-card">
-      <div class="tool-title">⏱ Stopwatch</div>
+  return`<div class="tools-grid">
+    <div class="tool-card"><div class="tool-title">⏱ Stopwatch</div>
       <select class="log-sel" onchange="swSetSubject(this.value)">${sOpts}</select>
-      <select class="log-sel" id="sw-chap" onchange="swSetChapter(this.value)">${cOpts}</select>
+      <select class="log-sel" onchange="swSetChapter(this.value)">${cOpts}</select>
       <div class="clock-display" id="sw-display">${fmtTime(elapsed)}</div>
-      <div class="clock-sub">${swChapterName?'Logging to: '+escHtml(swChapterName):'Select subject & chapter above'}</div>
-      <div class="tool-controls">
-        <button class="btn-tool primary" onclick="swToggle()">${swRunning?'Pause':'Start'}</button>
-        <button class="btn-tool" onclick="swReset()">Reset</button>
-        <button class="btn-tool" onclick="swLog()">Log session</button>
-      </div>
+      <div class="clock-sub">${swChapterName?'Logging to: '+escH(swChapterName):'Select subject & chapter above'}</div>
+      <div class="tool-controls"><button class="btn-tool primary" onclick="swToggle()">${swRunning?'Pause':'Start'}</button><button class="btn-tool" onclick="swReset()">Reset</button><button class="btn-tool" onclick="swLog()">Log session</button></div>
     </div>
-    <div class="tool-card">
-      <div class="tool-title">🍅 Pomodoro</div>
-      <div class="pomo-mode">
-        <button class="pomo-tab ${pomoMode==='focus'?'active':''}" onclick="setPomoMode('focus')">Focus</button>
-        <button class="pomo-tab ${pomoMode==='break'?'active':''}" onclick="setPomoMode('break')">Break</button>
-        <button class="pomo-tab ${pomoMode==='long'?'active':''}" onclick="setPomoMode('long')">Long break</button>
-      </div>
-      <div class="pomo-ring">
-        <svg width="140" height="140" viewBox="0 0 140 140">
-          <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="6"/>
-          <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--accent2)" stroke-width="6"
-            stroke-dasharray="${circ}" stroke-dashoffset="${dash}" stroke-linecap="round" id="pomo-arc"/>
-        </svg>
-        <div class="pomo-ring-text"><div class="pomo-time" id="pomo-display">${fmtTime(pomoSecsLeft*1000)}</div><div class="pomo-phase">${phaseLabel}</div></div>
-      </div>
+    <div class="tool-card"><div class="tool-title">🍅 Pomodoro</div>
+      <div class="pomo-mode"><button class="pomo-tab ${pomoMode==='focus'?'active':''}" onclick="setPomoMode('focus')">Focus</button><button class="pomo-tab ${pomoMode==='break'?'active':''}" onclick="setPomoMode('break')">Break</button><button class="pomo-tab ${pomoMode==='long'?'active':''}" onclick="setPomoMode('long')">Long break</button></div>
+      <div class="pomo-ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="6"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--accent2)" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${dash}" stroke-linecap="round" id="pomo-arc"/></svg><div class="pomo-ring-text"><div class="pomo-time" id="pomo-display">${fmtTime(pomoSecsLeft*1000)}</div><div class="pomo-phase">${phaseLabel}</div></div></div>
       <div class="pomo-count">${pomoCount} pomodoro${pomoCount!==1?'s':''} complete</div>
-      <div class="tool-controls">
-        <button class="btn-tool primary" onclick="pomoToggle()">${pomoRunning?'Pause':'Start'}</button>
-        <button class="btn-tool" onclick="pomoReset()">Reset</button>
-      </div>
+      <div class="tool-controls"><button class="btn-tool primary" onclick="pomoToggle()">${pomoRunning?'Pause':'Start'}</button><button class="btn-tool" onclick="pomoReset()">Reset</button></div>
       <div class="pomo-settings">
-        <div class="pomo-setting-field">
-          <div class="pomo-setting-label">Focus</div>
-          <div class="pomo-setting-row"><button class="pomo-adj" onclick="adjPomo('focus',-5)">−</button><span class="pomo-val">${pomoFocusMins}m</span><button class="pomo-adj" onclick="adjPomo('focus',5)">+</button></div>
-        </div>
-        <div class="pomo-setting-field">
-          <div class="pomo-setting-label">Break</div>
-          <div class="pomo-setting-row"><button class="pomo-adj" onclick="adjPomo('break',-1)">−</button><span class="pomo-val">${pomoBreakMins}m</span><button class="pomo-adj" onclick="adjPomo('break',1)">+</button></div>
-        </div>
-        <div class="pomo-setting-field">
-          <div class="pomo-setting-label">Long break</div>
-          <div class="pomo-setting-row"><button class="pomo-adj" onclick="adjPomo('long',-5)">−</button><span class="pomo-val">${pomoLongMins}m</span><button class="pomo-adj" onclick="adjPomo('long',5)">+</button></div>
-        </div>
+        <div class="pomo-sf"><div class="pomo-sl">Focus</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('focus',-5)">−</button><span class="pomo-val">${pomoFocusMins}m</span><button class="pomo-adj" onclick="adjPomo('focus',5)">+</button></div></div>
+        <div class="pomo-sf"><div class="pomo-sl">Break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('break',-1)">−</button><span class="pomo-val">${pomoBreakMins}m</span><button class="pomo-adj" onclick="adjPomo('break',1)">+</button></div></div>
+        <div class="pomo-sf"><div class="pomo-sl">Long break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('long',-5)">−</button><span class="pomo-val">${pomoLongMins}m</span><button class="pomo-adj" onclick="adjPomo('long',5)">+</button></div></div>
       </div>
     </div>
   </div>
-  <div class="section-card">
-    <div class="section-title" style="font-size:15px;margin-bottom:.6rem">Today's sessions</div>
-    ${todaySessions.length?todaySessions.slice().reverse().map(s=>`<div class="session-item"><span class="session-subj">${escHtml(s.subject)}</span><span class="session-ch">${escHtml(s.chapterName)}</span><span class="session-dur">${fmtDur(s.duration)}</span></div>`).join(''):'<div class="empty" style="padding:1rem">No sessions logged today yet.</div>'}
+  <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.6rem">Today's sessions</div>
+    ${todaySessions.length?todaySessions.slice().reverse().map(s=>`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`).join(''):'<div class="empty" style="padding:1rem">No sessions today yet.</div>'}
   </div>`;
 }
 
 // ══════════════════════════════════════════════
+// RESOURCES
+// ══════════════════════════════════════════════
+function getResourceFolders(){
+  if(isNISM())return RESOURCES.NISM[userSeries]||[];
+  return RESOURCES[userCourse]||[];
+}
+
+function toggleFolder(fid){
+  if(expandedFolders.has(fid))expandedFolders.delete(fid);else expandedFolders.add(fid);
+  renderView();setTimeout(loadAllYTThumbs,80);
+}
+
+function renderResources(){
+  const folders=getResourceFolders();
+  const courseLabel=isNISM()?NISM_DATA[userSeries]?.label:'CA '+userCourse;
+  let html=`<div class="section-card"><div class="section-title">Resources</div><div class="section-sub">${courseLabel} · ${folders.length} folder${folders.length!==1?'s':''}</div>`;
+  if(!folders.length){html+=`<div class="empty">No folders configured for this course.</div></div>`;return html;}
+  folders.forEach(folder=>{
+    const isOpen=expandedFolders.has(folder.id);
+    const count=folder.items.length;
+    html+=`<div class="resource-folder"><div class="resource-folder-head" onclick="toggleFolder('${folder.id}')">
+      <span class="resource-folder-chevron${isOpen?' open':''}">▶</span>
+      <span class="resource-folder-icon">${folder.icon}</span>
+      <span class="resource-folder-name">${folder.name}</span>
+      <span class="resource-folder-count">${count} item${count!==1?'s':''}</span>
+    </div>`;
+    if(isOpen){
+      html+=`<div class="resource-folder-body">`;
+      if(!folder.items.length){html+=`<div class="res-empty">No resources added yet.</div>`;}
+      else folder.items.forEach((item,i)=>{
+        const thumbId=`yt-${folder.id}-${i}`;
+        if(item.type==='yt-playlist'||item.type==='yt-video'){
+          html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item">
+            <div class="yt-thumb-wrap"><div class="yt-thumb-placeholder">▶</div><img id="${thumbId}" class="yt-thumb-img" data-url="${item.url}" src="" alt="" style="display:none"></div>
+            <div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">YouTube ${item.type==='yt-playlist'?'Playlist':'Video'} · Opens in browser</div></div>
+            <span class="res-arrow">↗</span></a>`;
+        } else if(item.type==='pdf'){
+          const viewUrl=item.url.includes('drive.google.com/file')?item.url.replace('/view','/preview').replace('/edit','/preview'):item.url;
+          html+=`<a href="${viewUrl}" target="_blank" rel="noopener" class="resource-item">
+            <div class="res-type-icon icon-pdf">📄</div>
+            <div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">PDF · Opens in browser</div></div>
+            <span class="res-arrow">↗</span></a>`;
+        } else if(item.type==='gdrive-folder'){
+          html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item">
+            <div class="res-type-icon icon-drive">📂</div>
+            <div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">Google Drive Folder</div></div>
+            <span class="res-arrow">↗</span></a>`;
+        } else {
+          html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item">
+            <div class="res-type-icon icon-link">🔗</div>
+            <div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">External link</div></div>
+            <span class="res-arrow">↗</span></a>`;
+        }
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+  return html+`</div>`;
+}
+
+// YouTube thumbnail via oEmbed (no API key required)
+async function loadYTThumb(url,imgId){
+  if(ytThumbCache[url]){const el=document.getElementById(imgId);if(el){el.src=ytThumbCache[url];el.style.display='block';}return;}
+  try{
+    const r=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+    if(!r.ok)return;const d=await r.json();
+    if(d.thumbnail_url){ytThumbCache[url]=d.thumbnail_url;const el=document.getElementById(imgId);if(el){el.src=d.thumbnail_url;el.style.display='block';}}
+  }catch(e){}
+}
+function loadAllYTThumbs(){document.querySelectorAll('.yt-thumb-img').forEach(img=>{if(img.dataset.url)loadYTThumb(img.dataset.url,img.id);});}
+
+// ══════════════════════════════════════════════
 // AMBIENT SOUNDS
 // ══════════════════════════════════════════════
-function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
-function makeNoiseBuffer(brown){
-  const bufferSize=2*audioCtx.sampleRate;
-  const buffer=audioCtx.createBuffer(1,bufferSize,audioCtx.sampleRate);
-  const data=buffer.getChannelData(0);
-  if(brown){ let last=0; for(let i=0;i<bufferSize;i++){ const white=Math.random()*2-1; data[i]=(last+0.02*white)/1.02; last=data[i]; data[i]*=3.5; } }
-  else { for(let i=0;i<bufferSize;i++) data[i]=Math.random()*2-1; }
-  return buffer;
-}
-function toggleAmbient(type){
-  initAudio();
-  if(audioNodes[type]){ try{audioNodes[type].source.stop();}catch(e){} delete audioNodes[type]; renderView(); return; }
-  Object.keys(audioNodes).forEach(k=>{ try{audioNodes[k].source.stop();}catch(e){} delete audioNodes[k]; });
-  const source=audioCtx.createBufferSource();
-  source.buffer=makeNoiseBuffer(type==='brown');
-  source.loop=true;
-  const gain=audioCtx.createGain(); gain.gain.value=ambientVolume;
-  if(type==='rain'){
-    const filter=audioCtx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=1200; filter.Q.value=0.6;
-    source.connect(filter); filter.connect(gain);
-  } else { source.connect(gain); }
-  gain.connect(audioCtx.destination);
-  source.start();
-  audioNodes[type]={source,gain};
-  renderView();
-}
-function setVolume(val){ ambientVolume=val/100; Object.values(audioNodes).forEach(n=>n.gain.gain.value=ambientVolume); }
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();}
+function makeNoiseBuffer(brown){const bs=2*audioCtx.sampleRate,buf=audioCtx.createBuffer(1,bs,audioCtx.sampleRate),data=buf.getChannelData(0);if(brown){let last=0;for(let i=0;i<bs;i++){const w=Math.random()*2-1;data[i]=(last+0.02*w)/1.02;last=data[i];data[i]*=3.5;}}else for(let i=0;i<bs;i++)data[i]=Math.random()*2-1;return buf;}
+function toggleAmbient(type){initAudio();if(audioNodes[type]){try{audioNodes[type].source.stop();}catch(e){}delete audioNodes[type];renderView();return;}Object.keys(audioNodes).forEach(k=>{try{audioNodes[k].source.stop();}catch(e){}delete audioNodes[k];});const source=audioCtx.createBufferSource();source.buffer=makeNoiseBuffer(type==='brown');source.loop=true;const gain=audioCtx.createGain();gain.gain.value=ambientVolume;if(type==='rain'){const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=1200;f.Q.value=0.6;source.connect(f);f.connect(gain);}else source.connect(gain);gain.connect(audioCtx.destination);source.start();audioNodes[type]={source,gain};renderView();}
+function setVolume(val){ambientVolume=val/100;Object.values(audioNodes).forEach(n=>n.gain.gain.value=ambientVolume);}
 
 // ══════════════════════════════════════════════
 // MUSIC VIEW
 // ══════════════════════════════════════════════
 function renderMusic(){
   const types=[{id:'rain',icon:'🌧',label:'Rain'},{id:'white',icon:'📻',label:'White Noise'},{id:'brown',icon:'🌊',label:'Brown Noise'}];
-  const amb=types.map(t=>`<button class="ambient-btn ${audioNodes[t.id]?'playing':''}" onclick="toggleAmbient('${t.id}')"><span class="ambient-icon">${t.icon}</span><span>${t.label}</span></button>`).join('');
-  return `<div class="music-card">
-    <div class="tool-title">Ambient sounds</div>
-    <div class="ambient-grid">${amb}</div>
-    <div class="vol-row"><span class="vol-label">Volume</span><input type="range" class="vol-slider" min="0" max="100" value="${ambientVolume*100}" onchange="setVolume(this.value)"></div>
-  </div>
-  <div class="music-card">
-    <div class="tool-title">Lofi study playlist</div>
-    <div class="yt-block">
-      <div class="yt-label">Lofi Beats — Study Mix 1</div>
-      <div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/3Zmk5G6h-qo" title="Lofi study mix 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    </div>
-    <div class="yt-block">
-      <div class="yt-label">Lofi Beats — Study Mix 2</div>
-      <div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/O5f0pIlCKww" title="Lofi study mix 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    </div>
+  return`<div class="music-card"><div class="tool-title">Ambient sounds</div><div class="ambient-grid">${types.map(t=>`<button class="ambient-btn ${audioNodes[t.id]?'playing':''}" onclick="toggleAmbient('${t.id}')"><span class="ambient-icon">${t.icon}</span><span>${t.label}</span></button>`).join('')}</div><div class="vol-row"><span class="vol-label">Volume</span><input type="range" class="vol-slider" min="0" max="100" value="${ambientVolume*100}" onchange="setVolume(this.value)"></div></div>
+  <div class="music-card"><div class="tool-title">Lofi study playlist</div>
+    <div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 1</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/3Zmk5G6h-qo" frameborder="0" allowfullscreen></iframe></div></div>
+    <div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 2</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/O5f0pIlCKww" frameborder="0" allowfullscreen></iframe></div></div>
   </div>`;
 }
 
 // ══════════════════════════════════════════════
-// INIT (runs once, on page load)
+// INIT
 // ══════════════════════════════════════════════
 populateAttemptOptions('setup-attempt','Final',false);
-applyTheme();
-renderThemeToggle();
+applyTheme();renderThemeToggle();
 </script>
 </body>
 </html>
