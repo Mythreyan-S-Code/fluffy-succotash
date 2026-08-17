@@ -29,7 +29,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .theme-toggle{display:flex;gap:3px;background:var(--surface2);border-radius:8px;padding:2px}
 .theme-btn{border:none;background:none;cursor:pointer;font-size:12px;padding:4px 9px;border-radius:6px;color:var(--text3);font-family:'Inter',sans-serif}
 .theme-btn.active{background:var(--surface);color:var(--accent)}
-/* SETUP */
 #setup-screen{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f5ee 0%,#f8f7f4 50%,#e8f0f9 100%);padding:2rem}
 [data-theme="dark"] #setup-screen{background:linear-gradient(135deg,#15211c 0%,#14171a 50%,#141b24 100%)}
 .setup-top-right{position:absolute;top:1.25rem;right:1.25rem}
@@ -37,7 +36,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .step-bar{display:flex;gap:4px;margin-bottom:1.5rem}
 .step-seg{height:3px;flex:1;border-radius:2px;background:var(--border);transition:background .3s}
 .step-seg.done{background:var(--accent)}
-.step-seg.nism-done{background:var(--nism)}
 .setup-logo{font-family:'Lora',serif;font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
 .setup-title{font-family:'Lora',serif;font-size:26px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:.4rem}
 .setup-sub{font-size:13px;color:var(--text2);margin-bottom:1.75rem}
@@ -60,14 +58,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .setup-switch-btn{background:none;border:none;color:var(--nism);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;padding:0}
 [data-theme="dark"] .setup-switch-btn{color:var(--nism2)}
 .back-link{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;padding:0}
-/* APP */
 #app{display:none;min-height:100vh}
 .bg-wrap{position:fixed;inset:0;z-index:0}
 .bg-img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.8)}
 .bg-overlay{position:absolute;inset:0;background:rgba(245,242,236,.89)}
 [data-theme="dark"] .bg-overlay{background:rgba(20,23,26,.92)}
 .app-layout{position:relative;z-index:1;display:flex;min-height:100vh}
-/* SIDEBAR */
 .sidebar{width:264px;min-height:100vh;background:rgba(255,255,255,.93);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
 [data-theme="dark"] .sidebar{background:rgba(28,32,36,.93)}
 .sidebar-header{padding:1.1rem 1.1rem .7rem;border-bottom:1px solid var(--border)}
@@ -93,13 +89,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .countdown-days{font-size:30px;font-weight:300;color:var(--accent);font-family:'Lora',serif;line-height:1}
 .countdown-sub,.selfpaced-sub{font-size:10px;color:var(--text3);margin-top:2px}
 .attempt-tag{font-size:11px;color:var(--text2);margin-top:4px}
-/* MAIN */
 .main{flex:1;padding:1.5rem;overflow-y:auto}
 .section-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem}
 [data-theme="dark"] .section-card{background:rgba(28,32,36,.94)}
 .section-title{font-family:'Lora',serif;font-size:18px;font-weight:500;color:var(--text);margin-bottom:.25rem}
 .section-sub{font-size:12px;color:var(--text3);margin-bottom:1rem}
-/* DASHBOARD */
 .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin-bottom:1rem}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem .875rem}
 .stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
@@ -114,25 +108,21 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .subj-pct{font-size:12px;color:var(--text2);min-width:32px;text-align:right}
 .tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500}
 .b1{background:var(--b1bg);color:var(--b1c)}.b2{background:var(--b2bg);color:var(--b2c)}.bn{background:var(--nism-bg);color:var(--nism)}
-/* PACE */
 .pace-banner{border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
-.pace-on{background:var(--accent-bg);border:1px solid var(--accent2)}
-.pace-off{background:var(--warn-bg);border:1px solid var(--warn)}
+.pace-on{background:var(--accent-bg);border:1px solid var(--accent2)}.pace-off{background:var(--warn-bg);border:1px solid var(--warn)}
 .pace-icon{font-size:22px;flex-shrink:0}
-.pace-main{font-size:13px;font-weight:500;color:var(--text)}
-.pace-sub{font-size:11px;color:var(--text2);margin-top:1px}
-/* WEEKLY CHART */
-.weekly-chart-wrap{margin-top:.875rem}
-.weekly-bars{display:flex;align-items:flex-end;gap:.3rem;height:72px}
-.weekly-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-.weekly-bar-label{font-size:9px;color:var(--text3);height:12px;line-height:12px;text-align:center}
-.weekly-bar-track{flex:1;width:100%;display:flex;align-items:flex-end}
+.pace-main{font-size:13px;font-weight:500;color:var(--text)}.pace-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.range-select{padding:6px 10px;border:1px solid var(--border2);border-radius:8px;font-size:12px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);cursor:pointer;outline:none}
+.weekly-chart-wrap{margin-top:.4rem}
+.weekly-bar-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.weekly-bar-label{color:var(--text3);height:12px;line-height:12px;text-align:center;font-weight:500}
+.weekly-bar-track{width:100%;display:flex;align-items:flex-end}
 .weekly-bar{width:100%;border-radius:3px 3px 0 0;transition:height .3s}
-.weekly-day-label{font-size:10px;text-align:center}
-.weekly-legend{display:flex;gap:.875rem;margin-top:.5rem;justify-content:center}
+.weekly-day-label{text-align:center}
+.weekly-legend{display:flex;gap:.75rem;margin-top:.6rem;justify-content:center;flex-wrap:wrap}
 .weekly-legend-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3)}
 .weekly-legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
-/* SUBJECT/CHAPTER */
+.week-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.35rem}
 .subject-header{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem}
 .subject-title{font-family:'Lora',serif;font-size:20px;font-weight:500;color:var(--text);flex:1}
 .module-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.45rem}
@@ -145,8 +135,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .ch-controls{display:flex;align-items:center;gap:.55rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .status-sel{font-size:11px;padding:3px 7px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer;outline:none;font-family:'Inter',sans-serif}
 .s0{color:var(--text3);border-color:var(--border)}.s1{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}.s2{color:var(--accent);border-color:var(--accent2);background:var(--accent-bg)}
-.pct-slider{width:68px;accent-color:var(--accent2)}
-.pct-slider.n{accent-color:var(--nism2)}
+.pct-slider{width:68px;accent-color:var(--accent2)}.pct-slider.n{accent-color:var(--nism2)}
 .rev-btn{font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--text3);font-family:'Inter',sans-serif;white-space:nowrap;transition:all .15s}
 .rev-btn.flagged{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
 .start-btn{font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--accent2);background:none;cursor:pointer;color:var(--accent);font-family:'Inter',sans-serif;white-space:nowrap;transition:all .15s}
@@ -158,7 +147,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .unit-name{font-size:12px;color:var(--text2);flex:1}
 .notes-input{width:100%;padding:.45rem .875rem;border:none;border-top:1px solid var(--border);font-size:12px;color:var(--text2);background:rgba(242,240,236,.6);font-family:'Inter',sans-serif;outline:none;resize:none}
 [data-theme="dark"] .notes-input{background:rgba(36,40,48,.6)}
-/* TOOLS */
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
 .tool-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
 [data-theme="dark"] .tool-card{background:rgba(28,32,36,.94)}
@@ -172,28 +160,28 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .btn-tool.primary:hover{background:var(--accent2)}
 .log-sel{width:100%;padding:7px 10px;border:1px solid var(--border2);border-radius:var(--radius);font-size:12px;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);outline:none;margin-bottom:.45rem}
 .timer-saved-badge{font-size:10px;color:var(--accent);background:var(--accent-bg);border-radius:20px;padding:2px 8px;text-align:center;margin-bottom:.5rem}
-.pomo-mode{display:flex;gap:.35rem;justify-content:center;margin-bottom:.8rem}
-.pomo-tab{padding:5px 10px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid var(--border2);background:none;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s}
-.pomo-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.pomo-ring{position:relative;width:140px;height:140px;margin:0 auto .8rem}
-.pomo-ring svg{transform:rotate(-90deg)}
-.pomo-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Lora',serif}
-.pomo-time{font-size:30px;font-weight:300;color:var(--text);line-height:1}
-.pomo-phase{font-size:10px;color:var(--text3);margin-top:3px}
-.pomo-count{font-size:11px;color:var(--text2);text-align:center;margin-bottom:.7rem}
+.pomo-dual{display:flex;align-items:center;justify-content:center;gap:1rem;margin:.4rem 0 .7rem}
+.pomo-ring-col{display:flex;flex-direction:column;align-items:center;gap:5px}
+.pomo-ring-wrap{position:relative}
+.pomo-ring-wrap svg{transform:rotate(-90deg)}
+.pomo-ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pomo-ring-label{font-size:10px;font-weight:500;display:flex;align-items:center;gap:3px}
+.pomo-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.pomo-lb-wrap{position:relative;width:140px;height:140px;margin:.5rem auto .7rem}
+.pomo-lb-wrap svg{transform:rotate(-90deg)}
+.pomo-lb-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pomo-settings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.875rem;padding-top:.875rem;border-top:1px solid var(--border)}
 .pomo-sf{text-align:center}.pomo-sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .pomo-sr{display:flex;align-items:center;justify-content:center;gap:4px}
 .pomo-adj{padding:2px 7px;border-radius:6px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:var(--text2);transition:all .15s}
 .pomo-adj:hover{background:var(--surface2)}
 .pomo-val{font-size:14px;font-family:'Lora',serif;color:var(--text);min-width:30px;text-align:center}
-/* MUSIC */
+.pomo-count-row{font-size:11px;color:var(--text2);text-align:center;margin-bottom:.5rem}
 .music-card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem}
 [data-theme="dark"] .music-card{background:rgba(28,32,36,.94)}
 .ambient-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.875rem}
 .ambient-btn{padding:.6rem .45rem;border:1px solid var(--border2);border-radius:8px;background:var(--surface);cursor:pointer;font-size:11px;color:var(--text2);font-family:'Inter',sans-serif;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:3px}
-.ambient-btn:hover{background:var(--surface2)}
-.ambient-btn.playing{background:var(--accent-bg);color:var(--accent);border-color:var(--accent2)}
+.ambient-btn:hover{background:var(--surface2)}.ambient-btn.playing{background:var(--accent-bg);color:var(--accent);border-color:var(--accent2)}
 .ambient-icon{font-size:19px}
 .vol-row{display:flex;align-items:center;gap:.75rem}
 .vol-label{font-size:11px;color:var(--text3);min-width:42px}
@@ -202,56 +190,49 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .yt-label{font-size:11px;color:var(--text3);margin-bottom:.45rem}
 .yt-embed{width:100%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
 .yt-embed iframe{display:block;width:100%}
-/* RESOURCES */
 .resource-folder{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.45rem;overflow:hidden}
 .resource-folder-head{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:var(--surface);cursor:pointer;transition:background .15s}
 .resource-folder-head:hover{background:var(--surface2)}
-.rf-chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0}
-.rf-chevron.open{transform:rotate(90deg)}
-.rf-icon{font-size:17px;flex-shrink:0}
-.rf-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.rf-chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0}.rf-chevron.open{transform:rotate(90deg)}
+.rf-icon{font-size:17px;flex-shrink:0}.rf-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
 .rf-count{font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 7px;border-radius:20px}
 .resource-folder-body{background:var(--bg);border-top:1px solid var(--border);padding:.6rem}
 .resource-item{display:flex;align-items:center;gap:.75rem;padding:.55rem .6rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.35rem;text-decoration:none;color:inherit;transition:border-color .15s}
-.resource-item:hover{border-color:var(--accent2)}
-.resource-item:last-child{margin-bottom:0}
+.resource-item:hover{border-color:var(--accent2)}.resource-item:last-child{margin-bottom:0}
 .yt-thumb-wrap{width:90px;height:51px;border-radius:5px;overflow:hidden;flex-shrink:0;background:#000;position:relative;display:flex;align-items:center;justify-content:center}
 .yt-thumb-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#c00,#ff4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
 .yt-thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px;display:none}
 .res-type-icon{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .icon-pdf{background:var(--warn-bg)}.icon-drive{background:#e8f0fe}.icon-link{background:var(--surface2)}
 [data-theme="dark"] .icon-drive{background:#1a2840}
-.res-info{flex:1;min-width:0}
-.res-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res-sub{font-size:10px;color:var(--text3);margin-top:1px}
-.res-arrow{font-size:12px;color:var(--text3);flex-shrink:0}
+.res-info{flex:1;min-width:0}.res-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-sub{font-size:10px;color:var(--text3);margin-top:1px}.res-arrow{font-size:12px;color:var(--text3);flex-shrink:0}
 .res-empty{font-size:12px;color:var(--text3);text-align:center;padding:.75rem;font-style:italic}
-/* SESSIONS */
 .session-item{display:flex;align-items:center;gap:.75rem;padding:.5rem .75rem;border-bottom:1px solid var(--border);font-size:12px}
 .session-item:last-child{border-bottom:none}
 .sess-subj{font-weight:500;color:var(--text);min-width:100px}.sess-ch{flex:1;color:var(--text2)}.sess-dur{color:var(--text3);min-width:48px;text-align:right}
-/* REVISION */
 .rev-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.35rem}
 .rev-subj-tag{font-size:10px;padding:2px 7px;border-radius:20px;background:var(--surface2);color:var(--text3);white-space:nowrap;font-weight:500}
 .rev-ch-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
 .unflag-btn{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--text3);font-family:'Inter',sans-serif;transition:all .15s;white-space:nowrap}
 .unflag-btn:hover{color:var(--warn);border-color:var(--warn)}
-/* MILESTONE */
-.milestone-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:center;justify-content:center;animation:mFadeIn .3s}
-.milestone-card{background:var(--surface);border-radius:var(--radius-lg);padding:2.5rem 2rem;max-width:320px;width:90%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.3);animation:mPopIn .45s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
-.milestone-emoji{font-size:60px;line-height:1;margin-bottom:.875rem;display:block;animation:mBounce 1.2s infinite}
-.milestone-pct-label{font-family:'Lora',serif;font-size:38px;font-weight:400;color:var(--accent);line-height:1;margin-bottom:.3rem}
-.milestone-subject{font-size:14px;font-weight:500;color:var(--text);margin-bottom:.25rem}
-.milestone-subtext{font-size:12px;color:var(--text3);margin-bottom:1.5rem}
-.milestone-close-btn{padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif}
-.milestone-close-btn:hover{background:var(--accent2)}
+.milestone-bg,.pomo-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:center;justify-content:center;animation:mFadeIn .3s}
+.milestone-card,.pomo-modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:2.25rem 2rem;max-width:320px;width:90%;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.3);animation:mPopIn .45s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.milestone-emoji,.pomo-modal-emoji{font-size:56px;line-height:1;margin-bottom:.75rem;display:block;animation:mBounce 1.2s infinite}
+.milestone-pct-label{font-family:'Lora',serif;font-size:36px;font-weight:400;color:var(--accent);line-height:1;margin-bottom:.3rem}
+.pomo-modal-title{font-family:'Lora',serif;font-size:22px;font-weight:500;color:var(--text);margin-bottom:.3rem}
+.milestone-subject,.pomo-modal-sub{font-size:13px;color:var(--text2);margin-bottom:.2rem}
+.milestone-subtext,.pomo-modal-note{font-size:11px;color:var(--text3);margin-bottom:1.35rem}
+.milestone-close-btn,.pomo-modal-btn{padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;width:100%;transition:background .2s}
+.milestone-close-btn:hover,.pomo-modal-btn:hover{background:var(--accent2)}
+.pomo-modal-btn-sec{padding:10px;background:none;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text2);width:100%;margin-top:.5rem;transition:all .15s}
+.pomo-modal-btn-sec:hover{background:var(--surface2)}
 .confetti-container{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti-piece{position:absolute;width:7px;height:7px;border-radius:2px;animation:confettiFall linear infinite}
 @keyframes mFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes mPopIn{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes mBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(500px) rotate(720deg);opacity:0}}
-/* MODAL */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center}
 .modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;max-width:480px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
 .modal-title{font-family:'Lora',serif;font-size:18px;font-weight:500;margin-bottom:1.25rem;color:var(--text)}
@@ -265,7 +246,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .btn-modal-save:hover{background:var(--accent2)}
 .btn-modal-cancel{padding:10px 16px;background:none;border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text2)}
 .modal-warn{font-size:11px;color:var(--warn);margin-top:.5rem}
-/* TOAST */
 .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:var(--bg);padding:.75rem 1.25rem;border-radius:var(--radius);font-size:13px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .empty{font-size:13px;color:var(--text3);text-align:center;padding:2rem}
@@ -280,151 +260,58 @@ const cfg={apiKey:"AIzaSyDYm2K1-0B5V5FtP17w6aVhzeiYHD7DSLM",authDomain:"ca-study
 try{const app=initializeApp(cfg);const db=getFirestore(app);window.__fb={db,doc,getDoc,setDoc,ready:true};}catch(e){window.__fb={ready:false};}
 </script>
 
-<!-- SETUP SCREEN -->
+<!-- SETUP -->
 <div id="setup-screen">
-  <div class="setup-top-right">
-    <div class="theme-toggle" id="theme-toggle-setup">
-      <button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button>
-      <button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button>
-      <button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button>
-    </div>
-  </div>
+  <div class="setup-top-right"><div class="theme-toggle" id="theme-toggle-setup"><button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button><button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button><button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button></div></div>
   <div class="setup-card">
-
-    <!-- CA STEP 1 -->
+    <!-- CA Step 1 -->
     <div id="sca1">
       <div class="step-bar"><div class="step-seg done"></div><div class="step-seg"></div></div>
       <div class="setup-logo">Institute of Chartered Accountants of India</div>
       <div class="setup-title" id="setup-ca-title">CA Study Tracker</div>
       <div class="setup-sub">Track your preparation, chapter by chapter.</div>
-      <div class="setup-field">
-        <label>Course</label>
-        <div class="toggle-row">
-          <button class="toggle-btn active" id="btn-final" onclick="setCourse('Final')">CA Final</button>
-          <button class="toggle-btn" id="btn-inter" onclick="setCourse('Inter')">CA Inter</button>
-        </div>
-      </div>
-      <div class="setup-field" id="group-field">
-        <label>Group</label>
-        <div class="toggle-row">
-          <button class="toggle-btn active-soft" id="grp-both" onclick="setGroup('Both')">Both Groups</button>
-          <button class="toggle-btn" id="grp-1" onclick="setGroup('Group 1')">Group 1</button>
-          <button class="toggle-btn" id="grp-2" onclick="setGroup('Group 2')">Group 2</button>
-        </div>
-      </div>
+      <div class="setup-field"><label>Course</label><div class="toggle-row"><button class="toggle-btn active" id="btn-final" onclick="setCourse('Final')">CA Final</button><button class="toggle-btn" id="btn-inter" onclick="setCourse('Inter')">CA Inter</button></div></div>
+      <div class="setup-field" id="group-field"><label>Group</label><div class="toggle-row"><button class="toggle-btn active-soft" id="grp-both" onclick="setGroup('Both')">Both Groups</button><button class="toggle-btn" id="grp-1" onclick="setGroup('Group 1')">Group 1</button><button class="toggle-btn" id="grp-2" onclick="setGroup('Group 2')">Group 2</button></div></div>
       <div class="setup-divider"></div>
-      <div class="setup-field">
-        <label>Your name</label>
-        <input type="text" id="setup-name" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetupCA()">
-      </div>
-      <div class="setup-field">
-        <label>Exam attempt</label>
-        <select id="setup-attempt" onchange="checkSetupCA()"><option value="">— Select attempt —</option></select>
-      </div>
+      <div class="setup-field"><label>Your name</label><input type="text" id="setup-name" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetupCA()"></div>
+      <div class="setup-field"><label>Exam attempt</label><select id="setup-attempt" onchange="checkSetupCA()"><option value="">— Select attempt —</option></select></div>
       <button class="btn-primary" id="setup-btn-ca" onclick="nextStepCA()" disabled>Next →</button>
-      <div class="setup-switch">
-        <button class="setup-switch-btn" onclick="switchToNISM()">Taking a NISM exam? Switch →</button>
-      </div>
+      <div class="setup-switch"><button class="setup-switch-btn" onclick="switchToNISM()">Taking a NISM exam? Switch →</button></div>
     </div>
-
-    <!-- CA STEP 2 -->
+    <!-- CA Step 2 -->
     <div id="sca2" style="display:none">
       <div class="step-bar"><div class="step-seg done"></div><div class="step-seg done"></div></div>
       <div class="setup-logo">Institute of Chartered Accountants of India</div>
       <div class="setup-title">One more thing...</div>
-      <div class="setup-sub">Help us personalise your pace tracker and streak. You can change these anytime from Settings.</div>
-      <div class="setup-field">
-        <label>When did you start studying? <span style="font-weight:400;text-transform:none;color:var(--text3)">(optional)</span></label>
-        <input type="date" id="setup-start-date">
-        <div class="field-note">Used to show whether you're on pace for your exam date.</div>
-      </div>
-      <div class="setup-field">
-        <label>Minimum daily study to count as a streak day</label>
-        <select id="setup-streak-min">
-          <option value="15">15 minutes</option>
-          <option value="30" selected>30 minutes</option>
-          <option value="45">45 minutes</option>
-          <option value="60">1 hour</option>
-          <option value="90">1.5 hours</option>
-          <option value="120">2 hours</option>
-        </select>
-      </div>
+      <div class="setup-sub">Optional — helps show whether you're on pace for your exam. Change anytime from Settings.</div>
+      <div class="setup-field"><label>When did you start studying? <span style="font-weight:400;text-transform:none;color:var(--text3)">(optional)</span></label><input type="date" id="setup-start-date"><div class="field-note">Used to show whether you're on pace for your exam date.</div></div>
       <button class="btn-primary" onclick="startApp()">Begin tracking →</button>
-      <div class="setup-switch">
-        <button class="back-link" onclick="prevStepCA()">← Back</button>
-      </div>
+      <div class="setup-switch"><button class="back-link" onclick="prevStepCA()">← Back</button></div>
     </div>
-
-    <!-- NISM STEP 1 -->
+    <!-- NISM (single step) -->
     <div id="snism1" style="display:none">
-      <div class="step-bar"><div class="step-seg nism-done"></div><div class="step-seg"></div></div>
       <div class="setup-logo">National Institute of Securities Markets</div>
       <div class="setup-title">NISM Study Tracker</div>
       <div class="setup-sub">Track your certification preparation.</div>
-      <div class="setup-field">
-        <label>Series</label>
-        <div class="toggle-row">
-          <button class="toggle-btn active-nism" id="ser-ix" onclick="setSeries('IX')">Series IX: Merchant Banking</button>
-          <button class="toggle-btn" id="ser-xixc" onclick="setSeries('XIX-C')">Series XIX-C: AIF Manager</button>
-        </div>
-      </div>
+      <div class="setup-field"><label>Series</label><div class="toggle-row"><button class="toggle-btn active-nism" id="ser-ix" onclick="setSeries('IX')">Series IX: Merchant Banking</button><button class="toggle-btn" id="ser-xixc" onclick="setSeries('XIX-C')">Series XIX-C: AIF Manager</button></div></div>
       <div class="setup-divider"></div>
-      <div class="setup-field">
-        <label>Your name</label>
-        <input type="text" id="setup-name-n" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetupNISM()">
-      </div>
-      <button class="btn-primary" id="setup-btn-nism" onclick="nextStepNISM()" disabled>Next →</button>
-      <div class="setup-switch">
-        <button class="back-link" onclick="switchToCA()">← Back to CA</button>
-      </div>
+      <div class="setup-field"><label>Your name</label><input type="text" id="setup-name-n" placeholder="e.g. Priya Sharma" maxlength="40" oninput="checkSetupNISM()"></div>
+      <button class="btn-primary" id="setup-btn-nism" onclick="startApp()" disabled>Begin tracking →</button>
+      <div class="setup-switch"><button class="back-link" onclick="switchToCA()">← Back to CA</button></div>
     </div>
-
-    <!-- NISM STEP 2 -->
-    <div id="snism2" style="display:none">
-      <div class="step-bar"><div class="step-seg nism-done"></div><div class="step-seg nism-done"></div></div>
-      <div class="setup-logo">National Institute of Securities Markets</div>
-      <div class="setup-title">One more thing...</div>
-      <div class="setup-sub">Set your streak preference. You can change this anytime from Settings.</div>
-      <div class="setup-field">
-        <label>Minimum daily study to count as a streak day</label>
-        <select id="setup-streak-min-n">
-          <option value="15">15 minutes</option>
-          <option value="30" selected>30 minutes</option>
-          <option value="45">45 minutes</option>
-          <option value="60">1 hour</option>
-          <option value="90">1.5 hours</option>
-          <option value="120">2 hours</option>
-        </select>
-      </div>
-      <button class="btn-primary" onclick="startApp()">Begin tracking →</button>
-      <div class="setup-switch">
-        <button class="back-link" onclick="prevStepNISM()">← Back</button>
-      </div>
-    </div>
-
   </div>
 </div>
 
 <!-- APP -->
 <div id="app">
-  <div class="bg-wrap">
-    <img class="bg-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80" alt="">
-    <div class="bg-overlay"></div>
-  </div>
+  <div class="bg-wrap"><img class="bg-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80" alt=""><div class="bg-overlay"></div></div>
   <div class="app-layout">
     <nav class="sidebar">
       <div class="sidebar-header">
         <div class="sidebar-logo" id="sb-logo">Study Tracker</div>
         <div class="sidebar-title" id="sb-name"></div>
         <div class="sidebar-meta" id="sb-meta"></div>
-        <div class="sidebar-row2">
-          <button class="sidebar-settings-btn" onclick="openSettings()">⚙ Change settings</button>
-          <div class="theme-toggle">
-            <button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button>
-            <button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button>
-            <button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button>
-          </div>
-        </div>
+        <div class="sidebar-row2"><button class="sidebar-settings-btn" onclick="openSettings()">⚙ Change settings</button><div class="theme-toggle"><button class="theme-btn" data-t="light" onclick="setTheme('light')">☀</button><button class="theme-btn" data-t="dark" onclick="setTheme('dark')">☾</button><button class="theme-btn" data-t="system" onclick="setTheme('system')">◐</button></div></div>
         <div class="sync-status" id="sync-status"></div>
       </div>
       <div class="sidebar-nav" id="sidebar-nav"></div>
@@ -446,61 +333,41 @@ try{const app=initializeApp(cfg);const db=getFirestore(app);window.__fb={db,doc,
   </div>
 </div>
 
+<!-- POMODORO: Long Break Offer -->
+<div class="pomo-modal-bg" id="pomo-lb-offer" style="display:none">
+  <div class="pomo-modal-card">
+    <span class="pomo-modal-emoji">🏆</span>
+    <div class="pomo-modal-title">4 Pomodoros Done!</div>
+    <div class="pomo-modal-sub">Exceptional discipline and dedication!</div>
+    <div class="pomo-modal-note">You've earned a long break. Rest your mind before the next sprint.</div>
+    <button class="pomo-modal-btn" id="pomo-lb-start-btn" onclick="startLongBreak()">Start Long Break</button>
+    <button class="pomo-modal-btn-sec" onclick="keepGoing()">Keep Going →</button>
+  </div>
+</div>
+
+<!-- POMODORO: Long Break Done -->
+<div class="pomo-modal-bg" id="pomo-lb-done" style="display:none">
+  <div class="pomo-modal-card">
+    <span class="pomo-modal-emoji">📚</span>
+    <div class="pomo-modal-title">Long Break Over!</div>
+    <div class="pomo-modal-sub">Recharged and ready?</div>
+    <div class="pomo-modal-note">Select a chapter in the stopwatch section and hit Start to begin your next focus session.</div>
+    <button class="pomo-modal-btn" onclick="returnFromLongBreak()">Start Studying →</button>
+  </div>
+</div>
+
 <!-- SETTINGS MODAL -->
 <div class="modal-bg" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
   <div class="modal-card">
     <div class="modal-title">Change settings</div>
-    <div class="modal-field">
-      <label>Exam type</label>
-      <div class="modal-toggle">
-        <button class="toggle-btn active" id="m-btn-final" onclick="mSetCourse('Final')">CA Final</button>
-        <button class="toggle-btn" id="m-btn-inter" onclick="mSetCourse('Inter')">CA Inter</button>
-        <button class="toggle-btn" id="m-btn-nism" onclick="mSetCourse('NISM')">NISM</button>
-      </div>
-    </div>
-    <div class="modal-field" id="m-group-field">
-      <label>Group</label>
-      <div class="modal-toggle">
-        <button class="toggle-btn active-soft" id="m-grp-both" onclick="mSetGroup('Both')">Both Groups</button>
-        <button class="toggle-btn" id="m-grp-1" onclick="mSetGroup('Group 1')">Group 1</button>
-        <button class="toggle-btn" id="m-grp-2" onclick="mSetGroup('Group 2')">Group 2</button>
-      </div>
-    </div>
-    <div class="modal-field" id="m-series-field" style="display:none">
-      <label>Series</label>
-      <div class="modal-toggle">
-        <button class="toggle-btn active-nism" id="m-ser-ix" onclick="mSetSeries('IX')">Series IX: Merchant Banking</button>
-        <button class="toggle-btn" id="m-ser-xixc" onclick="mSetSeries('XIX-C')">Series XIX-C: AIF Manager</button>
-      </div>
-    </div>
-    <div class="modal-field">
-      <label>Your name</label>
-      <input type="text" id="m-name" maxlength="40">
-    </div>
-    <div class="modal-field" id="m-attempt-field">
-      <label>Exam attempt</label>
-      <select id="m-attempt"></select>
-    </div>
-    <div class="modal-field" id="m-startdate-field">
-      <label>Study start date <span style="font-weight:400;text-transform:none;color:var(--text3)">(optional)</span></label>
-      <input type="date" id="m-start-date">
-    </div>
-    <div class="modal-field">
-      <label>Minimum daily study for streak</label>
-      <select id="m-streak-min">
-        <option value="15">15 minutes</option>
-        <option value="30">30 minutes</option>
-        <option value="45">45 minutes</option>
-        <option value="60">1 hour</option>
-        <option value="90">1.5 hours</option>
-        <option value="120">2 hours</option>
-      </select>
-    </div>
+    <div class="modal-field"><label>Exam type</label><div class="modal-toggle"><button class="toggle-btn active" id="m-btn-final" onclick="mSetCourse('Final')">CA Final</button><button class="toggle-btn" id="m-btn-inter" onclick="mSetCourse('Inter')">CA Inter</button><button class="toggle-btn" id="m-btn-nism" onclick="mSetCourse('NISM')">NISM</button></div></div>
+    <div class="modal-field" id="m-group-field"><label>Group</label><div class="modal-toggle"><button class="toggle-btn active-soft" id="m-grp-both" onclick="mSetGroup('Both')">Both Groups</button><button class="toggle-btn" id="m-grp-1" onclick="mSetGroup('Group 1')">Group 1</button><button class="toggle-btn" id="m-grp-2" onclick="mSetGroup('Group 2')">Group 2</button></div></div>
+    <div class="modal-field" id="m-series-field" style="display:none"><label>Series</label><div class="modal-toggle"><button class="toggle-btn active-nism" id="m-ser-ix" onclick="mSetSeries('IX')">Series IX: Merchant Banking</button><button class="toggle-btn" id="m-ser-xixc" onclick="mSetSeries('XIX-C')">Series XIX-C: AIF Manager</button></div></div>
+    <div class="modal-field"><label>Your name</label><input type="text" id="m-name" maxlength="40"></div>
+    <div class="modal-field" id="m-attempt-field"><label>Exam attempt</label><select id="m-attempt"></select></div>
+    <div class="modal-field" id="m-startdate-field"><label>Study start date <span style="font-weight:400;text-transform:none;color:var(--text3)">(optional)</span></label><input type="date" id="m-start-date"></div>
     <div class="modal-warn">Changing name, series, group or attempt switches to that profile's save file. Progress isn't lost — switch back anytime.</div>
-    <div class="modal-btns">
-      <button class="btn-modal-cancel" onclick="closeSettings()">Cancel</button>
-      <button class="btn-modal-save" onclick="applySettings()">Save & apply</button>
-    </div>
+    <div class="modal-btns"><button class="btn-modal-cancel" onclick="closeSettings()">Cancel</button><button class="btn-modal-save" onclick="applySettings()">Save & apply</button></div>
   </div>
 </div>
 
@@ -516,116 +383,55 @@ const RESOURCES={
     {id:'DT',name:'Direct Tax Laws & International Taxation',icon:'🏛',items:[{type:'yt-playlist',title:'Direct Tax Video Lectures',url:'https://youtube.com/playlist?list=PLELk3kAcynz77RTsFNLmuQrKqM-c2pxN9&si=hU-JRpV1iH0r8Wwt'}]},
     {id:'IDT',name:'Indirect Tax Laws',icon:'📦',items:[{type:'yt-playlist',title:'Indirect Tax Video Lectures',url:'https://youtube.com/playlist?list=PLK98fc82372A6qZlDZWtNiWu22BpiCsKR&si=vmxqhOx04r38uvjx'}]},
   ],
-  Inter:[
-    {id:'IACC',name:'Advanced Accounting',icon:'📒',items:[]},{id:'ILAW',name:'Corporate & Other Laws',icon:'⚖️',items:[]},
-    {id:'TAX',name:'Taxation',icon:'📋',items:[]},{id:'ICMA',name:'Cost & Management Accounting',icon:'🧮',items:[]},
-    {id:'IAE',name:'Auditing & Ethics',icon:'🔎',items:[]},{id:'IFMSM',name:'Financial Management & Strategic Management',icon:'📈',items:[]},
-  ],
+  Inter:[{id:'IACC',name:'Advanced Accounting',icon:'📒',items:[]},{id:'ILAW',name:'Corporate & Other Laws',icon:'⚖️',items:[]},{id:'TAX',name:'Taxation',icon:'📋',items:[]},{id:'ICMA',name:'Cost & Management Accounting',icon:'🧮',items:[]},{id:'IAE',name:'Auditing & Ethics',icon:'🔎',items:[]},{id:'IFMSM',name:'Financial Management & Strategic Management',icon:'📈',items:[]}],
   NISM:{'IX':[{id:'NIX',name:'Series IX: Merchant Banking',icon:'🏦',items:[]}],'XIX-C':[{id:'NXIXC',name:'Series XIX-C: AIF Manager',icon:'💼',items:[]}]},
 };
 
 // ══ NISM DATA ══
 const NISM_DATA={
-  'IX':{label:'Series IX: Merchant Banking',icon:'🏦',totalPages:227,chapters:[
-    {id:'NIX-1',name:'Introduction to Capital Market',pages:10},{id:'NIX-2',name:'Introduction to Merchant Banking',pages:56},
-    {id:'NIX-3',name:'Registration, Code of Conduct & General Obligations of Merchant Bankers',pages:21},{id:'NIX-4',name:'Issue Management: Important Terms',pages:15},
-    {id:'NIX-5',name:'Issue Management: Process and Underwriting',pages:33},{id:'NIX-6',name:'Issue Management: General Obligations of Merchant Bankers and Due Diligence',pages:42},
-    {id:'NIX-7',name:'Other Merchant Banking Activities: Mergers, Acquisitions & Takeovers',pages:32},{id:'NIX-8',name:'Other Merchant Banking Activities: Disinvestment, Buyback, etc.',pages:18},
-  ]},
-  'XIX-C':{label:'Series XIX-C: AIF Manager',icon:'💼',totalPages:574,chapters:[
-    {id:'NXIXC-1',name:'Investments Landscape',pages:13},{id:'NXIXC-2',name:'Types of Investments',pages:18},{id:'NXIXC-3',name:'Concept of Informational Efficiency',pages:6},{id:'NXIXC-4',name:'Introduction to Modern Portfolio Theory',pages:10},
-    {id:'NXIXC-5',name:'Introduction to Capital Market Theory',pages:13},{id:'NXIXC-6',name:'Alternative Investment Funds in India and its Suitability',pages:27},{id:'NXIXC-7',name:'Alternative Investment Fund Ecosystem',pages:25},
-    {id:'NXIXC-8',name:'Alternative Investment Fund Structuring',pages:17},{id:'NXIXC-9',name:'Fee Structure and Fund Performance',pages:77},{id:'NXIXC-10',name:'Indices and Benchmarking',pages:29},
-    {id:'NXIXC-11',name:'Investment Strategies, Investment Process and Governance of Funds',pages:66},{id:'NXIXC-12',name:'Fund Due Diligence — Investor Perspective',pages:23},
-    {id:'NXIXC-13',name:'Legal Documentation and Negotiations',pages:25},{id:'NXIXC-14',name:'Valuation',pages:59},{id:'NXIXC-15',name:'Fund Monitoring, Reporting and Exit',pages:22},
-    {id:'NXIXC-16',name:'Taxation',pages:40},{id:'NXIXC-17',name:'Regulatory Framework',pages:104},
-  ]},
+  'IX':{label:'Series IX: Merchant Banking',icon:'🏦',totalPages:227,chapters:[{id:'NIX-1',name:'Introduction to Capital Market',pages:10},{id:'NIX-2',name:'Introduction to Merchant Banking',pages:56},{id:'NIX-3',name:'Registration, Code of Conduct & General Obligations of Merchant Bankers',pages:21},{id:'NIX-4',name:'Issue Management: Important Terms',pages:15},{id:'NIX-5',name:'Issue Management: Process and Underwriting',pages:33},{id:'NIX-6',name:'Issue Management: General Obligations of Merchant Bankers and Due Diligence',pages:42},{id:'NIX-7',name:'Other Merchant Banking Activities: Mergers, Acquisitions & Takeovers',pages:32},{id:'NIX-8',name:'Other Merchant Banking Activities: Disinvestment, Buyback, etc.',pages:18}]},
+  'XIX-C':{label:'Series XIX-C: AIF Manager',icon:'💼',totalPages:574,chapters:[{id:'NXIXC-1',name:'Investments Landscape',pages:13},{id:'NXIXC-2',name:'Types of Investments',pages:18},{id:'NXIXC-3',name:'Concept of Informational Efficiency',pages:6},{id:'NXIXC-4',name:'Introduction to Modern Portfolio Theory',pages:10},{id:'NXIXC-5',name:'Introduction to Capital Market Theory',pages:13},{id:'NXIXC-6',name:'Alternative Investment Funds in India and its Suitability',pages:27},{id:'NXIXC-7',name:'Alternative Investment Fund Ecosystem',pages:25},{id:'NXIXC-8',name:'Alternative Investment Fund Structuring',pages:17},{id:'NXIXC-9',name:'Fee Structure and Fund Performance',pages:77},{id:'NXIXC-10',name:'Indices and Benchmarking',pages:29},{id:'NXIXC-11',name:'Investment Strategies, Investment Process and Governance of Funds',pages:66},{id:'NXIXC-12',name:'Fund Due Diligence — Investor Perspective',pages:23},{id:'NXIXC-13',name:'Legal Documentation and Negotiations',pages:25},{id:'NXIXC-14',name:'Valuation',pages:59},{id:'NXIXC-15',name:'Fund Monitoring, Reporting and Exit',pages:22},{id:'NXIXC-16',name:'Taxation',pages:40},{id:'NXIXC-17',name:'Regulatory Framework',pages:104}]},
 };
 
 // ══ CA FINAL ══
 const FINAL_SUBJECTS={
-  FR:{name:'Financial Reporting',group:1,modules:[
-    {label:'Module 1',chapters:[{id:'FR-1',name:'Introduction to Indian Accounting Standards'},{id:'FR-2',name:'Conceptual Framework for Financial Reporting under Ind AS'},{id:'FR-3',name:'Ind AS on Presentation of Items in the Financial Statements',units:['Ind AS 1 "Presentation of Financial Statements"','Ind AS 34 "Interim Financial Reporting"','Ind AS 7 "Statement of Cash Flows"']},{id:'FR-4',name:'Ind AS on Measurement based on Accounting Policies',units:['Ind AS 8 "Accounting Policies, Changes in Accounting Estimates and Errors"','Ind AS 10 "Events after the Reporting Period"','Ind AS 113 "Fair Value Measurement"']}]},
-    {label:'Module 2',chapters:[{id:'FR-5',name:'Ind AS on Assets of the Financial Statements',units:['Ind AS 2 "Inventories"','Ind AS 16 "Property, Plant and Equipment"','Ind AS 23 "Borrowing Costs"','Ind AS 36 "Impairment of Assets"','Ind AS 38 "Intangible Assets"','Ind AS 40 "Investment Property"','Ind AS 105 "Non-current Assets Held for Sale and Discontinued Operations"','Ind AS 116 "Leases"']}]},
-    {label:'Module 3',chapters:[{id:'FR-6',name:'Ind AS on Liabilities of the Financial Statements',units:['Ind AS 19 "Employee Benefits"','Ind AS 37 "Provisions, Contingent Liabilities and Contingent Assets"']},{id:'FR-7',name:'Ind AS on Items impacting the Financial Statements',units:['Ind AS 12 "Income Taxes"','Ind AS 21 "The Effects of Changes in Foreign Exchange Rates"']},{id:'FR-8',name:'Ind AS on Disclosures in the Financial Statements',units:['Ind AS 24 "Related Party Disclosures"','Ind AS 33 "Earnings per Share"','Ind AS 108 "Operating Segments"']}]},
-    {label:'Module 4',chapters:[{id:'FR-9',name:'Ind AS 115 "Revenue from Contracts with Customers"'},{id:'FR-10',name:'Other Indian Accounting Standards',units:['Ind AS 41 "Agriculture"','Ind AS 20 "Accounting for Government Grants and Disclosure of Government Assistance"','Ind AS 102 "Share Based Payment"']},{id:'FR-11',name:'Accounting and Reporting of Financial Instruments',units:['Financial Instruments: Scope and Definitions','Classification and Measurement of Financial Assets and Financial Liabilities','Financial Instruments: Equity and Financial Liabilities','Derivatives and Embedded Derivatives','Recognition and Derecognition of Financial Instruments','Hedge Accounting','Disclosures']}]},
-    {label:'Module 5',chapters:[{id:'FR-12',name:'Ind AS 103 "Business Combinations"'},{id:'FR-13',name:'Consolidated and Separate Financial Statements of Group Entities',units:['Introduction to Consolidated and Separate Financial Statements','Important Definitions','Consolidated Financial Statements','Ind AS 110: Consolidation Procedure for Subsidiaries','Ind AS 111: Joint Arrangements','Ind AS 28: Investment in Associates & Joint Ventures','Ind AS 27: Separate Financial Statements','Disclosures']},{id:'FR-14',name:'Ind AS 101 "First-time Adoption of Indian Accounting Standards"'},{id:'FR-15',name:'Analysis of Financial Statements'},{id:'FR-16',name:'Professional and Ethical Duty of a Chartered Accountant'},{id:'FR-17',name:'Accounting and Technology'}]},
-  ]},
+  FR:{name:'Financial Reporting',group:1,modules:[{label:'Module 1',chapters:[{id:'FR-1',name:'Introduction to Indian Accounting Standards'},{id:'FR-2',name:'Conceptual Framework for Financial Reporting under Ind AS'},{id:'FR-3',name:'Ind AS on Presentation of Items in the Financial Statements',units:['Ind AS 1 "Presentation of Financial Statements"','Ind AS 34 "Interim Financial Reporting"','Ind AS 7 "Statement of Cash Flows"']},{id:'FR-4',name:'Ind AS on Measurement based on Accounting Policies',units:['Ind AS 8 "Accounting Policies, Changes in Accounting Estimates and Errors"','Ind AS 10 "Events after the Reporting Period"','Ind AS 113 "Fair Value Measurement"']}]},{label:'Module 2',chapters:[{id:'FR-5',name:'Ind AS on Assets of the Financial Statements',units:['Ind AS 2 "Inventories"','Ind AS 16 "Property, Plant and Equipment"','Ind AS 23 "Borrowing Costs"','Ind AS 36 "Impairment of Assets"','Ind AS 38 "Intangible Assets"','Ind AS 40 "Investment Property"','Ind AS 105 "Non-current Assets Held for Sale and Discontinued Operations"','Ind AS 116 "Leases"']}]},{label:'Module 3',chapters:[{id:'FR-6',name:'Ind AS on Liabilities of the Financial Statements',units:['Ind AS 19 "Employee Benefits"','Ind AS 37 "Provisions, Contingent Liabilities and Contingent Assets"']},{id:'FR-7',name:'Ind AS on Items impacting the Financial Statements',units:['Ind AS 12 "Income Taxes"','Ind AS 21 "The Effects of Changes in Foreign Exchange Rates"']},{id:'FR-8',name:'Ind AS on Disclosures in the Financial Statements',units:['Ind AS 24 "Related Party Disclosures"','Ind AS 33 "Earnings per Share"','Ind AS 108 "Operating Segments"']}]},{label:'Module 4',chapters:[{id:'FR-9',name:'Ind AS 115 "Revenue from Contracts with Customers"'},{id:'FR-10',name:'Other Indian Accounting Standards',units:['Ind AS 41 "Agriculture"','Ind AS 20 "Accounting for Government Grants and Disclosure of Government Assistance"','Ind AS 102 "Share Based Payment"']},{id:'FR-11',name:'Accounting and Reporting of Financial Instruments',units:['Financial Instruments: Scope and Definitions','Classification and Measurement of Financial Assets and Financial Liabilities','Financial Instruments: Equity and Financial Liabilities','Derivatives and Embedded Derivatives','Recognition and Derecognition of Financial Instruments','Hedge Accounting','Disclosures']}]},{label:'Module 5',chapters:[{id:'FR-12',name:'Ind AS 103 "Business Combinations"'},{id:'FR-13',name:'Consolidated and Separate Financial Statements of Group Entities',units:['Introduction to Consolidated and Separate Financial Statements','Important Definitions','Consolidated Financial Statements','Ind AS 110: Consolidation Procedure for Subsidiaries','Ind AS 111: Joint Arrangements','Ind AS 28: Investment in Associates & Joint Ventures','Ind AS 27: Separate Financial Statements','Disclosures']},{id:'FR-14',name:'Ind AS 101 "First-time Adoption of Indian Accounting Standards"'},{id:'FR-15',name:'Analysis of Financial Statements'},{id:'FR-16',name:'Professional and Ethical Duty of a Chartered Accountant'},{id:'FR-17',name:'Accounting and Technology'}]}]},
   AFM:{name:'Advanced Financial Management',group:1,modules:[{label:'Chapters',chapters:[{id:'AFM-1',name:'Financial Policy and Corporate Strategy'},{id:'AFM-2',name:'Risk Management'},{id:'AFM-3',name:'Advanced Capital Budgeting Decisions'},{id:'AFM-4',name:'Security Analysis'},{id:'AFM-5',name:'Security Valuation'},{id:'AFM-6',name:'Portfolio Management'},{id:'AFM-7',name:'Securitization'},{id:'AFM-8',name:'Mutual Funds'},{id:'AFM-9',name:'Derivatives Analysis and Valuation'},{id:'AFM-10',name:'Foreign Exchange Exposure and Risk Management'},{id:'AFM-11',name:'International Financial Management'},{id:'AFM-12',name:'Interest Rate Risk Management'},{id:'AFM-13',name:'Business Valuation'},{id:'AFM-14',name:'Mergers, Acquisitions and Corporate Restructuring'},{id:'AFM-15',name:'Startup Finance'}]}]},
-  AA:{name:'Advanced Auditing & Professional Ethics',group:1,modules:[
-    {label:'Module 1',chapters:[{id:'AA-1',name:'Quality Control'},{id:'AA-2',name:'General Auditing Principles and Auditors Responsibilities'},{id:'AA-3',name:'Audit Planning, Strategy and Execution'},{id:'AA-4',name:'Materiality, Risk Assessment and Internal Control'},{id:'AA-5',name:'Audit Evidence'},{id:'AA-6',name:'Completion and Review'},{id:'AA-7',name:'Reporting'}]},
-    {label:'Module 2',chapters:[{id:'AA-8',name:'Specialised Areas'},{id:'AA-9',name:'Related Services'},{id:'AA-10',name:'Review of Financial Information'},{id:'AA-11',name:'Prospective Financial Information and Other Assurance Services'},{id:'AA-12',name:'Digital Auditing & Assurance'},{id:'AA-13',name:'Group Audits'},{id:'AA-14',name:'Special Features of Audit of Banks & Non-Banking Financial Companies'}]},
-    {label:'Module 3',chapters:[{id:'AA-15',name:'Overview of Audit of Public Sector Undertakings'},{id:'AA-16',name:'Internal Audit'},{id:'AA-17',name:'Due Diligence, Investigation & Forensic Accounting'},{id:'AA-18',name:'Emerging Areas: SDG & ESG Assurance'},{id:'AA-19',name:'Professional Ethics & Liabilities of Auditors'}]},
-  ]},
-  DT:{name:'Direct Tax Laws & International Taxation',group:2,modules:[
-    {label:'Module 1',chapters:[{id:'DT-1',name:'Basic Concepts'},{id:'DT-2',name:'Incomes which do not form part of Total Income'},{id:'DT-3',name:'Profits and Gains of Business or Profession'},{id:'DT-4',name:'Capital Gains'},{id:'DT-5',name:'Income from Other Sources'},{id:'DT-6',name:'Income of Other Persons included in assessees Total Income'},{id:'DT-7',name:'Aggregation of income, set-off or carry forward of Losses'},{id:'DT-8',name:'Deductions from Gross Total Income'}]},
-    {label:'Module 2',chapters:[{id:'DT-9',name:'Assessment of Various Entities'},{id:'DT-10',name:'Assessment of Trusts and Institutions, Political Parties and Other Special Entities'},{id:'DT-11',name:'Tax Planning, Tax Avoidance & Tax Evasion'},{id:'DT-12',name:'Taxation of Digital Transactions'}]},
-    {label:'Module 3',chapters:[{id:'DT-13',name:'Deduction, Collection and Recovery of Tax'},{id:'DT-14',name:'Income-tax Authorities'},{id:'DT-15',name:'Assessment Procedure'},{id:'DT-16',name:'Appeals and Revision'},{id:'DT-17',name:'Dispute Resolution'},{id:'DT-18',name:'Miscellaneous Provisions'},{id:'DT-19',name:'Provisions to Counteract Unethical Tax Practices'},{id:'DT-20',name:'Tax Audit and Ethical Compliances'}]},
-    {label:'Module 4 — International Taxation',chapters:[{id:'DT-21',name:'Non-resident Taxation'},{id:'DT-22',name:'Double Taxation Relief'},{id:'DT-23',name:'Advance Rulings'},{id:'DT-24',name:'Transfer Pricing'},{id:'DT-25',name:'Fundamentals of BEPS'},{id:'DT-26',name:'Application and Interpretation of Tax Treaties'},{id:'DT-27',name:'Overview of Model Tax Conventions'},{id:'DT-28',name:'Latest Developments in International Taxation'}]},
-  ]},
-  IDT:{name:'Indirect Tax Laws',group:2,modules:[
-    {label:'Part I — GST, Module 1',chapters:[{id:'IDT-1',name:'Supply under GST'},{id:'IDT-2',name:'Charge of GST'},{id:'IDT-3',name:'Place of Supply'},{id:'IDT-4',name:'Exemptions from GST'},{id:'IDT-5',name:'Time of Supply'},{id:'IDT-6',name:'Value of Supply'}]},
-    {label:'Part I — GST, Module 2',chapters:[{id:'IDT-7',name:'Input Tax Credit'},{id:'IDT-8',name:'Registration'},{id:'IDT-9',name:'Tax Invoice, Credit and Debit Notes'},{id:'IDT-10',name:'Accounts and Records; E-way Bill'},{id:'IDT-11',name:'Payment of Tax'},{id:'IDT-12',name:'Electronic Commerce Transactions'},{id:'IDT-13',name:'Returns'}]},
-    {label:'Part I — GST, Module 3',chapters:[{id:'IDT-14',name:'Import and Export under GST'},{id:'IDT-15',name:'Refunds'},{id:'IDT-16',name:'Job Work'},{id:'IDT-17',name:'Assessment and Audit'},{id:'IDT-18',name:'Inspection, Search, Seizure and Arrest'},{id:'IDT-19',name:'Demands and Recovery'},{id:'IDT-20',name:'Liability to Pay Tax in Certain Cases'},{id:'IDT-21',name:'Offences and Penalties and Ethical Aspects under GST'},{id:'IDT-22',name:'Appeals and Revision'},{id:'IDT-23',name:'Advance Ruling'},{id:'IDT-24',name:'Miscellaneous Provisions'}]},
-    {label:'Part II — Customs & FTP, Module 4',chapters:[{id:'IDT-C1',name:'Levy of and Exemptions from Customs Duty'},{id:'IDT-C2',name:'Types of Duty'},{id:'IDT-C3',name:'Classification of Imported and Export Goods'},{id:'IDT-C4',name:'Valuation under the Customs Act, 1962'},{id:'IDT-C5',name:'Importation and Exportation of Goods'},{id:'IDT-C6',name:'Warehousing'},{id:'IDT-C7',name:'Refund'},{id:'IDT-C8',name:'Foreign Trade Policy'}]},
-  ]},
+  AA:{name:'Advanced Auditing & Professional Ethics',group:1,modules:[{label:'Module 1',chapters:[{id:'AA-1',name:'Quality Control'},{id:'AA-2',name:'General Auditing Principles and Auditors Responsibilities'},{id:'AA-3',name:'Audit Planning, Strategy and Execution'},{id:'AA-4',name:'Materiality, Risk Assessment and Internal Control'},{id:'AA-5',name:'Audit Evidence'},{id:'AA-6',name:'Completion and Review'},{id:'AA-7',name:'Reporting'}]},{label:'Module 2',chapters:[{id:'AA-8',name:'Specialised Areas'},{id:'AA-9',name:'Related Services'},{id:'AA-10',name:'Review of Financial Information'},{id:'AA-11',name:'Prospective Financial Information and Other Assurance Services'},{id:'AA-12',name:'Digital Auditing & Assurance'},{id:'AA-13',name:'Group Audits'},{id:'AA-14',name:'Special Features of Audit of Banks & Non-Banking Financial Companies'}]},{label:'Module 3',chapters:[{id:'AA-15',name:'Overview of Audit of Public Sector Undertakings'},{id:'AA-16',name:'Internal Audit'},{id:'AA-17',name:'Due Diligence, Investigation & Forensic Accounting'},{id:'AA-18',name:'Emerging Areas: SDG & ESG Assurance'},{id:'AA-19',name:'Professional Ethics & Liabilities of Auditors'}]}]},
+  DT:{name:'Direct Tax Laws & International Taxation',group:2,modules:[{label:'Module 1',chapters:[{id:'DT-1',name:'Basic Concepts'},{id:'DT-2',name:'Incomes which do not form part of Total Income'},{id:'DT-3',name:'Profits and Gains of Business or Profession'},{id:'DT-4',name:'Capital Gains'},{id:'DT-5',name:'Income from Other Sources'},{id:'DT-6',name:'Income of Other Persons included in assessees Total Income'},{id:'DT-7',name:'Aggregation of income, set-off or carry forward of Losses'},{id:'DT-8',name:'Deductions from Gross Total Income'}]},{label:'Module 2',chapters:[{id:'DT-9',name:'Assessment of Various Entities'},{id:'DT-10',name:'Assessment of Trusts and Institutions, Political Parties and Other Special Entities'},{id:'DT-11',name:'Tax Planning, Tax Avoidance & Tax Evasion'},{id:'DT-12',name:'Taxation of Digital Transactions'}]},{label:'Module 3',chapters:[{id:'DT-13',name:'Deduction, Collection and Recovery of Tax'},{id:'DT-14',name:'Income-tax Authorities'},{id:'DT-15',name:'Assessment Procedure'},{id:'DT-16',name:'Appeals and Revision'},{id:'DT-17',name:'Dispute Resolution'},{id:'DT-18',name:'Miscellaneous Provisions'},{id:'DT-19',name:'Provisions to Counteract Unethical Tax Practices'},{id:'DT-20',name:'Tax Audit and Ethical Compliances'}]},{label:'Module 4 — International Taxation',chapters:[{id:'DT-21',name:'Non-resident Taxation'},{id:'DT-22',name:'Double Taxation Relief'},{id:'DT-23',name:'Advance Rulings'},{id:'DT-24',name:'Transfer Pricing'},{id:'DT-25',name:'Fundamentals of BEPS'},{id:'DT-26',name:'Application and Interpretation of Tax Treaties'},{id:'DT-27',name:'Overview of Model Tax Conventions'},{id:'DT-28',name:'Latest Developments in International Taxation'}]}]},
+  IDT:{name:'Indirect Tax Laws',group:2,modules:[{label:'Part I — GST, Module 1',chapters:[{id:'IDT-1',name:'Supply under GST'},{id:'IDT-2',name:'Charge of GST'},{id:'IDT-3',name:'Place of Supply'},{id:'IDT-4',name:'Exemptions from GST'},{id:'IDT-5',name:'Time of Supply'},{id:'IDT-6',name:'Value of Supply'}]},{label:'Part I — GST, Module 2',chapters:[{id:'IDT-7',name:'Input Tax Credit'},{id:'IDT-8',name:'Registration'},{id:'IDT-9',name:'Tax Invoice, Credit and Debit Notes'},{id:'IDT-10',name:'Accounts and Records; E-way Bill'},{id:'IDT-11',name:'Payment of Tax'},{id:'IDT-12',name:'Electronic Commerce Transactions'},{id:'IDT-13',name:'Returns'}]},{label:'Part I — GST, Module 3',chapters:[{id:'IDT-14',name:'Import and Export under GST'},{id:'IDT-15',name:'Refunds'},{id:'IDT-16',name:'Job Work'},{id:'IDT-17',name:'Assessment and Audit'},{id:'IDT-18',name:'Inspection, Search, Seizure and Arrest'},{id:'IDT-19',name:'Demands and Recovery'},{id:'IDT-20',name:'Liability to Pay Tax in Certain Cases'},{id:'IDT-21',name:'Offences and Penalties and Ethical Aspects under GST'},{id:'IDT-22',name:'Appeals and Revision'},{id:'IDT-23',name:'Advance Ruling'},{id:'IDT-24',name:'Miscellaneous Provisions'}]},{label:'Part II — Customs & FTP, Module 4',chapters:[{id:'IDT-C1',name:'Levy of and Exemptions from Customs Duty'},{id:'IDT-C2',name:'Types of Duty'},{id:'IDT-C3',name:'Classification of Imported and Export Goods'},{id:'IDT-C4',name:'Valuation under the Customs Act, 1962'},{id:'IDT-C5',name:'Importation and Exportation of Goods'},{id:'IDT-C6',name:'Warehousing'},{id:'IDT-C7',name:'Refund'},{id:'IDT-C8',name:'Foreign Trade Policy'}]}]},
 };
-
-// ══ CA INTER ══
 const INTER_SUBJECTS={
-  IACC:{name:'Advanced Accounting',group:1,modules:[
-    {label:'Module I',chapters:[{id:'IACC-1',name:'Introduction to Accounting Standards'},{id:'IACC-2',name:'Framework for Preparation and Presentation of Financial Statements'},{id:'IACC-3',name:'Applicability of Accounting Standards'},{id:'IACC-4',name:'Presentation & Disclosures Based Accounting Standards'}]},
-    {label:'Module II',chapters:[{id:'IACC-5',name:'Assets Based Accounting Standards'},{id:'IACC-6',name:'Liabilities based Accounting Standards'},{id:'IACC-7',name:'Accounting Standards based on items impacting Financial Statements'},{id:'IACC-8',name:'Revenue based Accounting Standards'},{id:'IACC-9',name:'Other Accounting Standards'},{id:'IACC-10',name:'Accounting Standards for Consolidated Financial Statements'}]},
-    {label:'Module III',chapters:[{id:'IACC-11',name:'Financial Statements of Companies'},{id:'IACC-12',name:'Buy back of Securities'},{id:'IACC-13',name:'Amalgamation of companies'},{id:'IACC-14',name:'Accounting for Reconstruction of companies'},{id:'IACC-15',name:'Accounting for Branches including foreign branches'}]},
-  ]},
-  ILAW:{name:'Corporate & Other Laws',group:1,modules:[
-    {label:'Module 1 — Companies Act',chapters:[{id:'ILAW-1',name:'Preliminary'},{id:'ILAW-2',name:'Incorporation of Company and Matters Incidental thereto'},{id:'ILAW-3',name:'Prospectus and Allotment of Securities'},{id:'ILAW-4',name:'Share Capital and Debentures'},{id:'ILAW-5',name:'Acceptance of Deposits by companies'},{id:'ILAW-6',name:'Registration of Charges'}]},
-    {label:'Module 2',chapters:[{id:'ILAW-7',name:'Management and Administration'},{id:'ILAW-8',name:'Declaration and Payment of Dividend'},{id:'ILAW-9',name:'Accounts of Companies'},{id:'ILAW-10',name:'Audit and Auditors'},{id:'ILAW-11',name:'Companies Incorporated Outside India'}]},
-    {label:'Module 3 — Other Laws',chapters:[{id:'ILAW-12',name:'The Limited Liability Partnership Act, 2008'},{id:'ILAW-13',name:'The General Clauses Act, 1897'},{id:'ILAW-14',name:'Interpretation of Statutes'},{id:'ILAW-15',name:'The Foreign Exchange Management Act, 1999'}]},
-  ]},
-  ITAX:{name:'Taxation — Section A (Income Tax)',group:1,modules:[
-    {label:'Module 1',chapters:[{id:'ITAX-1',name:'Basic Concepts'},{id:'ITAX-2',name:'Residence and Scope of Total Income'},{id:'ITAX-3',name:'Heads of Income'}]},
-    {label:'Module 2',chapters:[{id:'ITAX-4',name:"Income of Other Persons included in Assessee's Total Income"},{id:'ITAX-5',name:'Aggregation of Income, Set-off and Carry Forward of Losses'},{id:'ITAX-6',name:'Deductions from Gross Total Income'},{id:'ITAX-7',name:'Advance Tax, Tax Deduction at Source and Tax Collection at Source'},{id:'ITAX-8',name:'Provisions for filing Return of Income and Self-assessment'},{id:'ITAX-9',name:'Income-tax Liability - Computation and Optimisation'}]},
-  ]},
-  IGST:{name:'Taxation — Section B (GST)',group:1,modules:[
-    {label:'Module 1',chapters:[{id:'IGST-1',name:'GST in India — An Introduction'},{id:'IGST-2',name:'Supply under GST'},{id:'IGST-3',name:'Charge of GST'},{id:'IGST-4',name:'Place of Supply'},{id:'IGST-5',name:'Exemptions from GST'},{id:'IGST-6',name:'Time of Supply'},{id:'IGST-7',name:'Value of Supply'}]},
-    {label:'Module 2',chapters:[{id:'IGST-8',name:'Input Tax Credit'},{id:'IGST-9',name:'Registration'},{id:'IGST-10',name:'Tax Invoice; Credit and Debit Notes'},{id:'IGST-11',name:'Accounts and Records'},{id:'IGST-12',name:'E-Way Bill'},{id:'IGST-13',name:'Payment of Tax'},{id:'IGST-14',name:'Tax Deduction at Source and Collection of Tax at Source'},{id:'IGST-15',name:'Returns'}]},
-  ]},
-  ICMA:{name:'Cost & Management Accounting',group:2,modules:[
-    {label:'Module 1',chapters:[{id:'ICMA-1',name:'Introduction to Cost and Management Accounting'},{id:'ICMA-2',name:'Material Cost'},{id:'ICMA-3',name:'Employee Cost and Direct Expenses'},{id:'ICMA-4',name:'Overheads — Absorption Costing Method'},{id:'ICMA-5',name:'Activity Based Costing'},{id:'ICMA-6',name:'Cost Sheet'}]},
-    {label:'Module 2',chapters:[{id:'ICMA-7',name:'Cost Accounting Systems'},{id:'ICMA-8',name:'Unit and Batch Costing'},{id:'ICMA-9',name:'Job Costing'},{id:'ICMA-10',name:'Process and Operation Costing'},{id:'ICMA-11',name:'Joint Products and By-Products'},{id:'ICMA-12',name:'Service Costing'}]},
-    {label:'Module 3',chapters:[{id:'ICMA-13',name:'Standard Costing'},{id:'ICMA-14',name:'Marginal Costing'},{id:'ICMA-15',name:'Budget and Budgetary Control'}]},
-  ]},
-  IAE:{name:'Auditing & Ethics',group:2,modules:[
-    {label:'Module 1',chapters:[{id:'IAE-1',name:'Nature, Objective and Scope of Audit'},{id:'IAE-2',name:'Audit Strategy, Audit Planning and Audit Programme'},{id:'IAE-3',name:'Risk Assessment and Internal Control'},{id:'IAE-4',name:'Audit Evidence'},{id:'IAE-5',name:'Audit of Items of Financial Statements'}]},
-    {label:'Module 2',chapters:[{id:'IAE-6',name:'Audit Documentation'},{id:'IAE-7',name:'Completion and Review'},{id:'IAE-8',name:'Audit Report'},{id:'IAE-9',name:'Special Features of Audit of Different Types of Entities'},{id:'IAE-10',name:'Audit of Banks'},{id:'IAE-11',name:'Ethics and Terms of Audit Engagements'}]},
-  ]},
-  IFMSM:{name:'Financial Management & Strategic Management',group:2,modules:[
-    {label:'Section A — Financial Management',chapters:[{id:'IFMSM-1',name:'Financial Management and Financial Analysis'},{id:'IFMSM-2',name:'Financing Decisions and Cost of Capital'},{id:'IFMSM-3',name:'Capital Investment and Dividend Decisions'},{id:'IFMSM-4',name:'Management of Working Capital'}]},
-    {label:'Section B — Strategic Management',chapters:[{id:'IFMSM-5',name:'Introduction to Strategic Management'},{id:'IFMSM-6',name:'Strategic Analysis — External Environment'},{id:'IFMSM-7',name:'Strategic Analysis — Internal Environment'},{id:'IFMSM-8',name:'Strategic Choices'},{id:'IFMSM-9',name:'Strategy Implementation and Evaluation'}]},
-  ]},
+  IACC:{name:'Advanced Accounting',group:1,modules:[{label:'Module I',chapters:[{id:'IACC-1',name:'Introduction to Accounting Standards'},{id:'IACC-2',name:'Framework for Preparation and Presentation of Financial Statements'},{id:'IACC-3',name:'Applicability of Accounting Standards'},{id:'IACC-4',name:'Presentation & Disclosures Based Accounting Standards'}]},{label:'Module II',chapters:[{id:'IACC-5',name:'Assets Based Accounting Standards'},{id:'IACC-6',name:'Liabilities based Accounting Standards'},{id:'IACC-7',name:'Accounting Standards based on items impacting Financial Statements'},{id:'IACC-8',name:'Revenue based Accounting Standards'},{id:'IACC-9',name:'Other Accounting Standards'},{id:'IACC-10',name:'Accounting Standards for Consolidated Financial Statements'}]},{label:'Module III',chapters:[{id:'IACC-11',name:'Financial Statements of Companies'},{id:'IACC-12',name:'Buy back of Securities'},{id:'IACC-13',name:'Amalgamation of companies'},{id:'IACC-14',name:'Accounting for Reconstruction of companies'},{id:'IACC-15',name:'Accounting for Branches including foreign branches'}]}]},
+  ILAW:{name:'Corporate & Other Laws',group:1,modules:[{label:'Module 1 — Companies Act',chapters:[{id:'ILAW-1',name:'Preliminary'},{id:'ILAW-2',name:'Incorporation of Company and Matters Incidental thereto'},{id:'ILAW-3',name:'Prospectus and Allotment of Securities'},{id:'ILAW-4',name:'Share Capital and Debentures'},{id:'ILAW-5',name:'Acceptance of Deposits by companies'},{id:'ILAW-6',name:'Registration of Charges'}]},{label:'Module 2',chapters:[{id:'ILAW-7',name:'Management and Administration'},{id:'ILAW-8',name:'Declaration and Payment of Dividend'},{id:'ILAW-9',name:'Accounts of Companies'},{id:'ILAW-10',name:'Audit and Auditors'},{id:'ILAW-11',name:'Companies Incorporated Outside India'}]},{label:'Module 3 — Other Laws',chapters:[{id:'ILAW-12',name:'The Limited Liability Partnership Act, 2008'},{id:'ILAW-13',name:'The General Clauses Act, 1897'},{id:'ILAW-14',name:'Interpretation of Statutes'},{id:'ILAW-15',name:'The Foreign Exchange Management Act, 1999'}]}]},
+  ITAX:{name:'Taxation — Section A (Income Tax)',group:1,modules:[{label:'Module 1',chapters:[{id:'ITAX-1',name:'Basic Concepts'},{id:'ITAX-2',name:'Residence and Scope of Total Income'},{id:'ITAX-3',name:'Heads of Income'}]},{label:'Module 2',chapters:[{id:'ITAX-4',name:"Income of Other Persons included in Assessee's Total Income"},{id:'ITAX-5',name:'Aggregation of Income, Set-off and Carry Forward of Losses'},{id:'ITAX-6',name:'Deductions from Gross Total Income'},{id:'ITAX-7',name:'Advance Tax, Tax Deduction at Source and Tax Collection at Source'},{id:'ITAX-8',name:'Provisions for filing Return of Income and Self-assessment'},{id:'ITAX-9',name:'Income-tax Liability - Computation and Optimisation'}]}]},
+  IGST:{name:'Taxation — Section B (GST)',group:1,modules:[{label:'Module 1',chapters:[{id:'IGST-1',name:'GST in India — An Introduction'},{id:'IGST-2',name:'Supply under GST'},{id:'IGST-3',name:'Charge of GST'},{id:'IGST-4',name:'Place of Supply'},{id:'IGST-5',name:'Exemptions from GST'},{id:'IGST-6',name:'Time of Supply'},{id:'IGST-7',name:'Value of Supply'}]},{label:'Module 2',chapters:[{id:'IGST-8',name:'Input Tax Credit'},{id:'IGST-9',name:'Registration'},{id:'IGST-10',name:'Tax Invoice; Credit and Debit Notes'},{id:'IGST-11',name:'Accounts and Records'},{id:'IGST-12',name:'E-Way Bill'},{id:'IGST-13',name:'Payment of Tax'},{id:'IGST-14',name:'Tax Deduction at Source and Collection of Tax at Source'},{id:'IGST-15',name:'Returns'}]}]},
+  ICMA:{name:'Cost & Management Accounting',group:2,modules:[{label:'Module 1',chapters:[{id:'ICMA-1',name:'Introduction to Cost and Management Accounting'},{id:'ICMA-2',name:'Material Cost'},{id:'ICMA-3',name:'Employee Cost and Direct Expenses'},{id:'ICMA-4',name:'Overheads — Absorption Costing Method'},{id:'ICMA-5',name:'Activity Based Costing'},{id:'ICMA-6',name:'Cost Sheet'}]},{label:'Module 2',chapters:[{id:'ICMA-7',name:'Cost Accounting Systems'},{id:'ICMA-8',name:'Unit and Batch Costing'},{id:'ICMA-9',name:'Job Costing'},{id:'ICMA-10',name:'Process and Operation Costing'},{id:'ICMA-11',name:'Joint Products and By-Products'},{id:'ICMA-12',name:'Service Costing'}]},{label:'Module 3',chapters:[{id:'ICMA-13',name:'Standard Costing'},{id:'ICMA-14',name:'Marginal Costing'},{id:'ICMA-15',name:'Budget and Budgetary Control'}]}]},
+  IAE:{name:'Auditing & Ethics',group:2,modules:[{label:'Module 1',chapters:[{id:'IAE-1',name:'Nature, Objective and Scope of Audit'},{id:'IAE-2',name:'Audit Strategy, Audit Planning and Audit Programme'},{id:'IAE-3',name:'Risk Assessment and Internal Control'},{id:'IAE-4',name:'Audit Evidence'},{id:'IAE-5',name:'Audit of Items of Financial Statements'}]},{label:'Module 2',chapters:[{id:'IAE-6',name:'Audit Documentation'},{id:'IAE-7',name:'Completion and Review'},{id:'IAE-8',name:'Audit Report'},{id:'IAE-9',name:'Special Features of Audit of Different Types of Entities'},{id:'IAE-10',name:'Audit of Banks'},{id:'IAE-11',name:'Ethics and Terms of Audit Engagements'}]}]},
+  IFMSM:{name:'Financial Management & Strategic Management',group:2,modules:[{label:'Section A — Financial Management',chapters:[{id:'IFMSM-1',name:'Financial Management and Financial Analysis'},{id:'IFMSM-2',name:'Financing Decisions and Cost of Capital'},{id:'IFMSM-3',name:'Capital Investment and Dividend Decisions'},{id:'IFMSM-4',name:'Management of Working Capital'}]},{label:'Section B — Strategic Management',chapters:[{id:'IFMSM-5',name:'Introduction to Strategic Management'},{id:'IFMSM-6',name:'Strategic Analysis — External Environment'},{id:'IFMSM-7',name:'Strategic Analysis — Internal Environment'},{id:'IFMSM-8',name:'Strategic Choices'},{id:'IFMSM-9',name:'Strategy Implementation and Evaluation'}]}]},
 };
 
-// ══ EXAM DATES ══
-const EXAM_DATES={
-  Final:{'Nov 2026':new Date('2026-11-03'),'May 2027':new Date('2027-05-03'),'Nov 2027':new Date('2027-11-01')},
-  Inter:{'Sep 2026':new Date('2026-09-01'),'Jan 2027':new Date('2027-01-01'),'May 2027':new Date('2027-05-01')}
-};
+const EXAM_DATES={Final:{'Nov 2026':new Date('2026-11-03'),'May 2027':new Date('2027-05-03'),'Nov 2027':new Date('2027-11-01')},Inter:{'Sep 2026':new Date('2026-09-01'),'Jan 2027':new Date('2027-01-01'),'May 2027':new Date('2027-05-01')}};
 const ATTEMPT_OPTIONS={Final:['Nov 2026','May 2027','Nov 2027'],Inter:['Sep 2026','Jan 2027','May 2027']};
+const RANGE_OPTIONS=[{label:'Last 7 Days',days:7},{label:'Last 30 Days',days:30},{label:'Last 2 Months',days:60},{label:'Last 3 Months',days:90},{label:'Last 4 Months',days:120},{label:'Last 5 Months',days:150},{label:'Last 6 Months',days:180}];
+const DEFAULT_DAILY_GOAL=6;
 
 // ══ STATE ══
 let userName='',userAttempt='',userCourse='Final',userGroup='Both',userSeries='IX';
-let studyStartDate=null,streakMinMins=30,shownMilestones={};
+let studyStartDate=null,shownMilestones={};
 let currentView='dashboard';
-let progress={},sessions=[],dailyGoal=6,streak=0,lastStudyDate=null,theme='system';
+let progress={},sessions=[],dailyGoal=6,goalHistory={},streak=0,lastStudyDate=null,theme='system';
+let chartRangeDays=7;
 let expandedChapters=new Set(),expandedFolders=new Set();
 let swRunning=false,swStart=0,swElapsed=0,swTick=null,swSubject='',swChapter='',swChapterName='';
-let pomoRunning=false,pomoTick=null,pomoMode='focus';
-let pomoFocusMins=25,pomoBreakMins=5,pomoLongMins=15,pomoSecsLeft=25*60,pomoCount=0;
+let pomoFocusMins=25,pomoBreakMins=5,pomoLongMins=15;
+let pomoFocusSecsLeft=25*60,pomoBreakSecsLeft=5*60,pomoLongBreakSecsLeft=15*60;
+let pomoMode='focus';
+let pomoRunning=false,pomoTick=null,pomoCount=0;
+let pomoLongBreakActive=false,pomoLongBreakRunning=false,pomoLongBreakTick=null;
 let audioCtx=null,audioNodes={},ambientVolume=0.3;
 let mCourse='Final',mGroup='Both',mSeries='IX';
-const ytThumbCache={};
-let milestoneQueue=[];
+const ytThumbCache={};let milestoneQueue=[];
 
 // ══ HELPERS ══
 const isNISM=()=>userCourse==='NISM';
@@ -635,8 +441,12 @@ function escH(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 function fmtTime(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`}
 function fmtDur(sec){const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);if(h>0)return`${h}h ${m}m`;if(m>0)return`${m}m`;return`${sec}s`}
 function fmtDate(iso){const d=new Date(iso),t=new Date();if(d.toDateString()===t.toDateString())return'Today';return d.toLocaleDateString('en-IN',{month:'short',day:'numeric'})}
+function fmtShortDate(d){return`${d.getDate()} ${d.toLocaleDateString('en-IN',{month:'short'})}`}
 function greeting(){const h=new Date().getHours();if(h<12)return'morning';if(h<17)return'afternoon';return'evening'}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),2500)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('show'),3000)}
+function toISODate(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return`${y}-${m}-${day}`}
+function dateNDaysAgo(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d}
+function getGoalForISODate(iso){const keys=Object.keys(goalHistory).filter(k=>k<=iso).sort();if(keys.length)return goalHistory[keys[keys.length-1]];return DEFAULT_DAILY_GOAL;}
 
 // ══ THEME ══
 function applyTheme(){let e=theme;if(theme==='system')e=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',e)}
@@ -645,41 +455,16 @@ function setTheme(t){theme=t;applyTheme();renderThemeToggle();if(userName)saveDa
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='system')applyTheme()});
 
 // ══ STOPWATCH PERSISTENCE ══
-function saveSwState(){
-  try{
-    if(!swRunning&&swElapsed===0){localStorage.removeItem('sw_state');return;}
-    localStorage.setItem('sw_state',JSON.stringify({swElapsed,swStart,swRunning,swSubject,swChapter,swChapterName}));
-  }catch(e){}
-}
-function restoreSwState(){
-  try{
-    const raw=localStorage.getItem('sw_state');if(!raw)return;
-    const s=JSON.parse(raw);
-    swSubject=s.swSubject||'';swChapter=s.swChapter||'';swChapterName=s.swChapterName||'';
-    if(s.swRunning&&s.swStart){
-      // Recover all time elapsed including the gap while page was away
-      swElapsed=(s.swElapsed||0)+(Date.now()-s.swStart);
-      swStart=Date.now();swRunning=true;
-      swTick=setInterval(updateSwDisplay,1000);
-    } else {
-      swElapsed=s.swElapsed||0;swRunning=false;
-    }
-  }catch(e){}
-}
+function saveSwState(){try{if(!swRunning&&swElapsed===0){localStorage.removeItem('sw_state');return;}localStorage.setItem('sw_state',JSON.stringify({swElapsed,swStart,swRunning,swSubject,swChapter,swChapterName}));}catch(e){}}
+function restoreSwState(){try{const raw=localStorage.getItem('sw_state');if(!raw)return;const s=JSON.parse(raw);swSubject=s.swSubject||'';swChapter=s.swChapter||'';swChapterName=s.swChapterName||'';if(s.swRunning&&s.swStart){swElapsed=(s.swElapsed||0)+(Date.now()-s.swStart);swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);}else{swElapsed=s.swElapsed||0;swRunning=false;}}catch(e){}}
 function clearSwState(){try{localStorage.removeItem('sw_state');}catch(e){}}
 
 // ══ STORAGE ══
-function storageKey(){
-  const n=userName.toLowerCase().trim().replace(/\s+/g,'_');
-  if(isNISM()){const s=userSeries.replace(/[^a-z0-9]/gi,'').toLowerCase();return`nism_${s}_${n}`;}
-  const g=userGroup.replace(/\s+/g,'').toLowerCase();
-  const a=userAttempt.replace(/\s+/g,'').toLowerCase();
-  return`ca_tracker_${userCourse.toLowerCase()}_${n}_${g}_${a}`;
-}
+function storageKey(){const n=userName.toLowerCase().trim().replace(/\s+/g,'_');if(isNISM()){const s=userSeries.replace(/[^a-z0-9]/gi,'').toLowerCase();return`nism_${s}_${n}`;}const g=userGroup.replace(/\s+/g,'').toLowerCase();const a=userAttempt.replace(/\s+/g,'').toLowerCase();return`ca_tracker_${userCourse.toLowerCase()}_${n}_${g}_${a}`;}
 function setSyncStatus(t){const el=document.getElementById('sync-status');if(el)el.textContent=t}
 
 async function saveData(){
-  const data={progress,sessions,dailyGoal,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,theme,userSeries,studyStartDate,streakMinMins,shownMilestones,lastSynced:new Date().toISOString()};
+  const data={progress,sessions,dailyGoal,goalHistory,streak,lastStudyDate,pomoFocusMins,pomoBreakMins,pomoLongMins,pomoCount,theme,userSeries,studyStartDate,shownMilestones,lastSynced:new Date().toISOString()};
   const json=JSON.stringify(data);const key=storageKey();
   try{localStorage.setItem(key,json);}catch(e){}
   try{if(window.storage)await window.storage.set(key,json,false);}catch(e){}
@@ -702,152 +487,58 @@ async function loadData(){
   syncFromFirestore(key);
 }
 async function syncFromFirestore(key){
-  try{
-    if(!window.__fb||!window.__fb.ready)return;
-    const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));if(!snap.exists())return;
-    const remote=snap.data();
-    const rT=remote.lastSynced?new Date(remote.lastSynced).getTime():0;
-    const lRaw=localStorage.getItem(key);const lT=lRaw?new Date(JSON.parse(lRaw).lastSynced||0).getTime():0;
-    if(rT>lT){parseData(remote);initProgress();buildSidebar();renderView();setSyncStatus('Updated from cloud');}
-    else setSyncStatus('Cloud in sync');
-  }catch(e){setSyncStatus('Cloud sync unavailable');}
+  try{if(!window.__fb||!window.__fb.ready)return;const snap=await window.__fb.getDoc(window.__fb.doc(window.__fb.db,'users',key));if(!snap.exists())return;const remote=snap.data();const rT=remote.lastSynced?new Date(remote.lastSynced).getTime():0;const lRaw=localStorage.getItem(key);const lT=lRaw?new Date(JSON.parse(lRaw).lastSynced||0).getTime():0;if(rT>lT){parseData(remote);initProgress();buildSidebar();renderView();setSyncStatus('Updated from cloud');}else setSyncStatus('Cloud in sync');}catch(e){setSyncStatus('Cloud sync unavailable');}
 }
 function parseData(raw){
   try{
     const d=typeof raw==='string'?JSON.parse(raw):raw;
-    progress=d.progress||{};sessions=d.sessions||[];dailyGoal=d.dailyGoal||6;streak=d.streak||0;lastStudyDate=d.lastStudyDate||null;
-    if(d.pomoFocusMins)pomoFocusMins=d.pomoFocusMins;if(d.pomoBreakMins)pomoBreakMins=d.pomoBreakMins;if(d.pomoLongMins)pomoLongMins=d.pomoLongMins;
+    progress=d.progress||{};sessions=d.sessions||[];dailyGoal=d.dailyGoal||6;goalHistory=d.goalHistory||{};streak=d.streak||0;lastStudyDate=d.lastStudyDate||null;
+    if(d.pomoFocusMins){pomoFocusMins=d.pomoFocusMins;pomoFocusSecsLeft=pomoFocusMins*60;}
+    if(d.pomoBreakMins){pomoBreakMins=d.pomoBreakMins;pomoBreakSecsLeft=pomoBreakMins*60;}
+    if(d.pomoLongMins){pomoLongMins=d.pomoLongMins;pomoLongBreakSecsLeft=pomoLongMins*60;}
+    if(typeof d.pomoCount==='number')pomoCount=d.pomoCount;
     if(d.theme)theme=d.theme;if(d.userSeries)userSeries=d.userSeries;
-    if(d.studyStartDate)studyStartDate=d.studyStartDate;if(d.streakMinMins)streakMinMins=d.streakMinMins;
+    if(d.studyStartDate)studyStartDate=d.studyStartDate;
     if(d.shownMilestones)shownMilestones=d.shownMilestones;
-    pomoSecsLeft=pomoFocusMins*60;
   }catch(e){}
 }
-function populateAttemptOptions(selId,course,preserve){
-  const sel=document.getElementById(selId);if(!sel)return;const prev=sel.value;
-  sel.innerHTML='<option value="">— Select attempt —</option>'+(ATTEMPT_OPTIONS[course]||[]).map(a=>`<option value="${a}">${a}</option>`).join('');
-  if(preserve&&(ATTEMPT_OPTIONS[course]||[]).includes(prev))sel.value=prev;
-}
+function populateAttemptOptions(selId,course,preserve){const sel=document.getElementById(selId);if(!sel)return;const prev=sel.value;sel.innerHTML='<option value="">— Select attempt —</option>'+(ATTEMPT_OPTIONS[course]||[]).map(a=>`<option value="${a}">${a}</option>`).join('');if(preserve&&(ATTEMPT_OPTIONS[course]||[]).includes(prev))sel.value=prev;}
 
-// ══ SETUP — STEP NAVIGATION ══
-function showOnly(id){['sca1','sca2','snism1','snism2'].forEach(d=>{const el=document.getElementById(d);if(el)el.style.display=d===id?'':('none');});}
-
+// ══ SETUP ══
+function showOnly(id){['sca1','sca2','snism1'].forEach(d=>{const el=document.getElementById(d);if(el)el.style.display=d===id?'':'none';});}
 function switchToNISM(){userCourse='NISM';showOnly('snism1');setSeries('IX');checkSetupNISM();}
 function switchToCA(){userCourse='Final';showOnly('sca1');setCourse('Final');checkSetupCA();}
-
-function nextStepCA(){
-  const n=document.getElementById('setup-name').value.trim();const a=document.getElementById('setup-attempt').value;
-  if(!n){toast('Please enter your name');return;}if(!a){toast('Please select your exam attempt');return;}
-  showOnly('sca2');
-}
+function nextStepCA(){const n=document.getElementById('setup-name').value.trim();const a=document.getElementById('setup-attempt').value;if(!n){toast('Please enter your name');return;}if(!a){toast('Please select your exam attempt');return;}showOnly('sca2');}
 function prevStepCA(){showOnly('sca1');}
-function nextStepNISM(){
-  const n=document.getElementById('setup-name-n').value.trim();
-  if(!n){toast('Please enter your name');return;}showOnly('snism2');
-}
-function prevStepNISM(){showOnly('snism1');}
-
-function setCourse(c){
-  userCourse=c;
-  document.getElementById('btn-final').className='toggle-btn'+(c==='Final'?' active':'');
-  document.getElementById('btn-inter').className='toggle-btn'+(c==='Inter'?' active':'');
-  document.getElementById('setup-ca-title').textContent=c==='Final'?'CA Final Study Tracker':'CA Inter Study Tracker';
-  if(c==='Inter'){setGroup('Group 1');populateAttemptOptions('setup-attempt',c,false);}
-  else{setGroup('Both');populateAttemptOptions('setup-attempt',c,false);}
-  checkSetupCA();
-}
-function setGroup(g){
-  userGroup=g;
-  ['grp-both','grp-1','grp-2'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='grp-both'&&g==='Both')||(id==='grp-1'&&g==='Group 1')||(id==='grp-2'&&g==='Group 2')?' active-soft':'');});
-  checkSetupCA();
-}
-function setSeries(s){
-  userSeries=s;
-  ['ser-ix','ser-xixc'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='ser-ix'&&s==='IX')||(id==='ser-xixc'&&s==='XIX-C')?' active-nism':'');});
-  checkSetupNISM();
-}
+function setCourse(c){userCourse=c;document.getElementById('btn-final').className='toggle-btn'+(c==='Final'?' active':'');document.getElementById('btn-inter').className='toggle-btn'+(c==='Inter'?' active':'');document.getElementById('setup-ca-title').textContent=c==='Final'?'CA Final Study Tracker':'CA Inter Study Tracker';if(c==='Inter'){setGroup('Group 1');populateAttemptOptions('setup-attempt',c,false);}else{setGroup('Both');populateAttemptOptions('setup-attempt',c,false);}checkSetupCA();}
+function setGroup(g){userGroup=g;['grp-both','grp-1','grp-2'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='grp-both'&&g==='Both')||(id==='grp-1'&&g==='Group 1')||(id==='grp-2'&&g==='Group 2')?' active-soft':'');});checkSetupCA();}
+function setSeries(s){userSeries=s;['ser-ix','ser-xixc'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='ser-ix'&&s==='IX')||(id==='ser-xixc'&&s==='XIX-C')?' active-nism':'');});checkSetupNISM();}
 function checkSetupCA(){const n=document.getElementById('setup-name').value.trim();const a=document.getElementById('setup-attempt').value;const btn=document.getElementById('setup-btn-ca');if(btn)btn.disabled=!(n&&a);}
 function checkSetupNISM(){const n=document.getElementById('setup-name-n').value.trim();const btn=document.getElementById('setup-btn-nism');if(btn)btn.disabled=!n;}
-
-function saveLastProfile(){try{localStorage.setItem('last_profile',JSON.stringify({userName,userCourse,userGroup,userSeries,userAttempt,studyStartDate,streakMinMins}));}catch(e){}}
-
-function launchApp(){
-  document.getElementById('setup-screen').style.display='none';
-  document.getElementById('app').style.display='block';
-  updateSidebarHeader();
-}
-async function startApp(){
-  if(isNISM()){
-    userName=document.getElementById('setup-name-n').value.trim();userAttempt='self-paced';
-    streakMinMins=parseInt(document.getElementById('setup-streak-min-n').value)||30;
-    studyStartDate=null;
-  } else {
-    userName=document.getElementById('setup-name').value.trim();userAttempt=document.getElementById('setup-attempt').value;
-    studyStartDate=document.getElementById('setup-start-date').value||null;
-    streakMinMins=parseInt(document.getElementById('setup-streak-min').value)||30;
-  }
-  saveLastProfile();launchApp();
-  await loadData();applyTheme();renderThemeToggle();initProgress();buildSidebar();renderView();
-  restoreSwState();startSwPersistence();
-}
-function updateSidebarHeader(){
-  document.getElementById('sb-logo').textContent=isNISM()?'NISM Tracker':userCourse==='Final'?'CA Final Tracker':'CA Inter Tracker';
-  document.getElementById('sb-name').textContent=userName;
-  document.getElementById('sb-meta').textContent=isNISM()?getNISMSeries()?.label:userGroup+' · '+userAttempt;
-}
+function saveLastProfile(){try{localStorage.setItem('last_profile',JSON.stringify({userName,userCourse,userGroup,userSeries,userAttempt,studyStartDate}));}catch(e){}}
+function launchApp(){document.getElementById('setup-screen').style.display='none';document.getElementById('app').style.display='block';updateSidebarHeader();}
 function startSwPersistence(){if(!window._swSaveInterval)window._swSaveInterval=setInterval(saveSwState,5000);}
+async function startApp(){
+  if(isNISM()){userName=document.getElementById('setup-name-n').value.trim();userAttempt='self-paced';studyStartDate=null;}
+  else{userName=document.getElementById('setup-name').value.trim();userAttempt=document.getElementById('setup-attempt').value;studyStartDate=document.getElementById('setup-start-date').value||null;}
+  saveLastProfile();launchApp();await loadData();applyTheme();renderThemeToggle();initProgress();buildSidebar();renderView();restoreSwState();startSwPersistence();
+}
+function updateSidebarHeader(){document.getElementById('sb-logo').textContent=isNISM()?'NISM Tracker':userCourse==='Final'?'CA Final Tracker':'CA Inter Tracker';document.getElementById('sb-name').textContent=userName;document.getElementById('sb-meta').textContent=isNISM()?getNISMSeries()?.label:userGroup+' · '+userAttempt;}
 
 // ══ SETTINGS MODAL ══
-function openSettings(){
-  mCourse=userCourse;mGroup=userGroup;mSeries=userSeries;
-  document.getElementById('m-name').value=userName;
-  mSetCourse(mCourse,true);
-  if(mCourse!=='NISM'){document.getElementById('m-attempt').value=userAttempt;document.getElementById('m-start-date').value=studyStartDate||'';}
-  document.getElementById('m-streak-min').value=streakMinMins;
-  document.getElementById('settings-modal').style.display='flex';
-}
+function openSettings(){mCourse=userCourse;mGroup=userGroup;mSeries=userSeries;document.getElementById('m-name').value=userName;mSetCourse(mCourse,true);if(mCourse!=='NISM'){document.getElementById('m-attempt').value=userAttempt;document.getElementById('m-start-date').value=studyStartDate||'';}document.getElementById('settings-modal').style.display='flex';}
 function closeSettings(){document.getElementById('settings-modal').style.display='none';}
-function mSetCourse(c,silent){
-  mCourse=c;
-  ['m-btn-final','m-btn-inter','m-btn-nism'].forEach(id=>document.getElementById(id).className='toggle-btn');
-  document.getElementById(c==='Final'?'m-btn-final':c==='Inter'?'m-btn-inter':'m-btn-nism').className='toggle-btn active';
-  const n=c==='NISM';
-  document.getElementById('m-group-field').style.display=n?'none':'';
-  document.getElementById('m-series-field').style.display=n?'':'none';
-  document.getElementById('m-attempt-field').style.display=n?'none':'';
-  document.getElementById('m-startdate-field').style.display=n?'none':'';
-  if(n){if(!silent)mSetSeries('IX');}
-  else if(c==='Inter'){if(!silent)mSetGroup('Group 1');populateAttemptOptions('m-attempt',c,true);}
-  else{if(!silent)mSetGroup('Both');populateAttemptOptions('m-attempt',c,true);}
-}
+function mSetCourse(c,silent){mCourse=c;['m-btn-final','m-btn-inter','m-btn-nism'].forEach(id=>document.getElementById(id).className='toggle-btn');document.getElementById(c==='Final'?'m-btn-final':c==='Inter'?'m-btn-inter':'m-btn-nism').className='toggle-btn active';const n=c==='NISM';document.getElementById('m-group-field').style.display=n?'none':'';document.getElementById('m-series-field').style.display=n?'':'none';document.getElementById('m-attempt-field').style.display=n?'none':'';document.getElementById('m-startdate-field').style.display=n?'none':'';if(n){if(!silent)mSetSeries('IX');}else if(c==='Inter'){if(!silent)mSetGroup('Group 1');populateAttemptOptions('m-attempt',c,true);}else{if(!silent)mSetGroup('Both');populateAttemptOptions('m-attempt',c,true);}}
 function mSetGroup(g){mGroup=g;['m-grp-both','m-grp-1','m-grp-2'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='m-grp-both'&&g==='Both')||(id==='m-grp-1'&&g==='Group 1')||(id==='m-grp-2'&&g==='Group 2')?' active-soft':'');});}
 function mSetSeries(s){mSeries=s;['m-ser-ix','m-ser-xixc'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='toggle-btn'+((id==='m-ser-ix'&&s==='IX')||(id==='m-ser-xixc'&&s==='XIX-C')?' active-nism':'');});}
-async function applySettings(){
-  const newName=document.getElementById('m-name').value.trim();if(!newName){toast('Please enter your name');return;}
-  if(mCourse!=='NISM'&&!document.getElementById('m-attempt').value){toast('Please select an attempt');return;}
-  userCourse=mCourse;userGroup=mGroup;userSeries=mSeries;userName=newName;
-  userAttempt=mCourse==='NISM'?'self-paced':document.getElementById('m-attempt').value;
-  if(mCourse!=='NISM')studyStartDate=document.getElementById('m-start-date').value||null;
-  streakMinMins=parseInt(document.getElementById('m-streak-min').value)||30;
-  closeSettings();progress={};sessions=[];streak=0;lastStudyDate=null;dailyGoal=6;shownMilestones={};expandedChapters=new Set();
-  await loadData();applyTheme();renderThemeToggle();initProgress();updateSidebarHeader();buildSidebar();showView('dashboard');
-  saveLastProfile();toast('Settings updated — profile loaded');
-}
+async function applySettings(){const newName=document.getElementById('m-name').value.trim();if(!newName){toast('Please enter your name');return;}if(mCourse!=='NISM'&&!document.getElementById('m-attempt').value){toast('Please select an attempt');return;}userCourse=mCourse;userGroup=mGroup;userSeries=mSeries;userName=newName;userAttempt=mCourse==='NISM'?'self-paced':document.getElementById('m-attempt').value;if(mCourse!=='NISM')studyStartDate=document.getElementById('m-start-date').value||null;closeSettings();progress={};sessions=[];streak=0;lastStudyDate=null;dailyGoal=6;goalHistory={};shownMilestones={};expandedChapters=new Set();await loadData();applyTheme();renderThemeToggle();initProgress();updateSidebarHeader();buildSidebar();showView('dashboard');saveLastProfile();toast('Settings updated — profile loaded');}
 
-// ══ ACTIVE SUBJECTS ══
-function getActiveSubjects(){
-  if(isNISM())return{};
-  const src=userCourse==='Final'?FINAL_SUBJECTS:INTER_SUBJECTS;
-  return Object.fromEntries(Object.entries(src).filter(([,s])=>{if(userGroup==='Both')return true;if(userGroup==='Group 1')return s.group===1;if(userGroup==='Group 2')return s.group===2;return true;}));
-}
-
-// ══ INIT PROGRESS ══
+// ══ SUBJECTS ══
+function getActiveSubjects(){if(isNISM())return{};const src=userCourse==='Final'?FINAL_SUBJECTS:INTER_SUBJECTS;return Object.fromEntries(Object.entries(src).filter(([,s])=>{if(userGroup==='Both')return true;if(userGroup==='Group 1')return s.group===1;if(userGroup==='Group 2')return s.group===2;return true;}));}
 function initProgress(){
+  if(Object.keys(goalHistory).length===0){goalHistory['2000-01-01']=dailyGoal||DEFAULT_DAILY_GOAL;}
   if(isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach(ch=>{if(!progress[ch.id])progress[ch.id]={status:0,pct:0,revision:false,notes:''};});return;}
-  Object.values(getActiveSubjects()).forEach(subj=>subj.modules.forEach(mod=>mod.chapters.forEach(ch=>{
-    if(!progress[ch.id])progress[ch.id]={status:0,pct:0,revision:false,notes:''};
-    if(ch.units&&!progress[ch.id].units)progress[ch.id].units=ch.units.map(()=>({status:0,pct:0}));
-  })));
+  Object.values(getActiveSubjects()).forEach(subj=>subj.modules.forEach(mod=>mod.chapters.forEach(ch=>{if(!progress[ch.id])progress[ch.id]={status:0,pct:0,revision:false,notes:''};if(ch.units&&!progress[ch.id].units)progress[ch.id].units=ch.units.map(()=>({status:0,pct:0}));})));
 }
 
 // ══ PROGRESS ══
@@ -856,49 +547,27 @@ function getChapterPct(chId){const p=progress[chId];if(!p)return 0;const ch=find
 function getSubjectPct(code){const subj=getActiveSubjects()[code];if(!subj)return 0;const all=subj.modules.flatMap(m=>m.chapters);if(!all.length)return 0;return Math.round(all.reduce((a,ch)=>a+getChapterPct(ch.id),0)/all.length);}
 function getTotalPct(){if(isNISM())return getNISMOverallPct();const codes=Object.keys(getActiveSubjects());if(!codes.length)return 0;return Math.round(codes.reduce((a,c)=>a+getSubjectPct(c),0)/codes.length);}
 function getTodayHours(){const t=new Date().toDateString();return sessions.filter(s=>new Date(s.date).toDateString()===t).reduce((a,s)=>a+s.duration,0)/3600;}
-function getDaySecs(dateStr){return sessions.filter(s=>new Date(s.date).toDateString()===dateStr).reduce((a,s)=>a+s.duration,0);}
-function getWeeklyConsistency(){let c=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);if(getDaySecs(d.toDateString())>=streakMinMins*60)c++;}return c;}
+function getDaySecs(d){return sessions.filter(s=>new Date(s.date).toDateString()===d).reduce((a,s)=>a+s.duration,0);}
+function getWeeklyConsistency(){let c=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);if(getDaySecs(d.toDateString())>0)c++;}return c;}
 function getRevisionItems(){const items=[];if(isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach(ch=>{const p=progress[ch.id];if(p&&p.revision)items.push({code:'NISM',chId:ch.id,chName:ch.name});});return items;}Object.entries(getActiveSubjects()).forEach(([code,subj])=>subj.modules.forEach(mod=>mod.chapters.forEach(ch=>{const p=progress[ch.id];if(p&&p.revision)items.push({code,chId:ch.id,chName:ch.name});})));return items;}
 function updateSidebarPills(){if(isNISM()){const el=document.getElementById('pil-nism');if(el)el.textContent=getNISMOverallPct()+'%';return;}Object.keys(getActiveSubjects()).forEach(c=>{const el=document.getElementById('pil-'+c);if(el)el.textContent=getSubjectPct(c)+'%';});}
 function updateRevCount(){const el=document.getElementById('rev-count');if(el)el.textContent=getRevisionItems().length;}
 function findChapter(chId){if(isNISM()){const s=getNISMSeries();return s?s.chapters.find(c=>c.id===chId):null;}return Object.values(getActiveSubjects()).flatMap(s=>s.modules.flatMap(m=>m.chapters)).find(c=>c.id===chId);}
 
-// ══ PACE TRACKER ══
-function getPaceInfo(){
-  if(isNISM()||!studyStartDate||!userAttempt)return null;
-  const examDate=EXAM_DATES[userCourse]?.[userAttempt];if(!examDate)return null;
-  const today=new Date();today.setHours(0,0,0,0);const daysToExam=Math.max(1,Math.ceil((examDate-today)/864e5));
-  const startDate=new Date(studyStartDate);startDate.setHours(0,0,0,0);if(startDate>examDate)return null;
-  const subjects=getActiveSubjects();const allCh=Object.values(subjects).flatMap(s=>s.modules.flatMap(m=>m.chapters));
-  const total=allCh.length;const completed=allCh.filter(ch=>(progress[ch.id]?.status||0)===2).length;const remaining=total-completed;
-  const dailyTarget=remaining/daysToExam;
-  const totalDays=Math.max(1,Math.ceil((examDate-startDate)/864e5));const daysElapsed=Math.max(0,Math.ceil((today-startDate)/864e5));
-  const expectedByNow=Math.floor((total/totalDays)*daysElapsed);const onTrack=completed>=expectedByNow;const gap=Math.abs(completed-expectedByNow);
-  return{total,completed,remaining,daysToExam,dailyTarget,onTrack,gap};
-}
+// ══ PACE ══
+function getPaceInfo(){if(isNISM()||!studyStartDate||!userAttempt)return null;const examDate=EXAM_DATES[userCourse]?.[userAttempt];if(!examDate)return null;const today=new Date();today.setHours(0,0,0,0);const daysToExam=Math.max(1,Math.ceil((examDate-today)/864e5));const startDate=new Date(studyStartDate);startDate.setHours(0,0,0,0);if(startDate>examDate)return null;const subjects=getActiveSubjects();const allCh=Object.values(subjects).flatMap(s=>s.modules.flatMap(m=>m.chapters));const total=allCh.length;const completed=allCh.filter(ch=>(progress[ch.id]?.status||0)===2).length;const remaining=total-completed;const dailyTarget=remaining/daysToExam;const totalDays=Math.max(1,Math.ceil((examDate-startDate)/864e5));const daysElapsed=Math.max(0,Math.ceil((today-startDate)/864e5));const expectedByNow=Math.floor((total/totalDays)*daysElapsed);const onTrack=completed>=expectedByNow;const gap=Math.abs(completed-expectedByNow);return{total,completed,remaining,daysToExam,dailyTarget,onTrack,gap};}
 
 // ══ MILESTONES ══
-const MILESTONE_ICONS={25:'🌱',50:'🚀',75:'⭐',100:'🏆'};
-const MILESTONE_MSGS={25:'Great start — a quarter of the way there!',50:'Halfway there — keep the momentum!',75:'Three-quarters done — the finish line is close!',100:'Subject complete — outstanding work!'};
+const MI={25:'🌱',50:'🚀',75:'⭐',100:'🏆'};
+const MM={25:'Great start — a quarter of the way there!',50:'Halfway there — keep the momentum!',75:'Three-quarters done — the finish line is close!',100:'Subject complete — outstanding work!'};
 function checkMilestones(){
-  const toShow=[];const milestones=[25,50,75,100];
-  const op=getTotalPct();
-  milestones.forEach(m=>{const k=`overall_${m}`;if(op>=m&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon:MILESTONE_ICONS[m],pctLabel:m===100?'Complete!':m+'%',subject:'Overall Progress',subtext:MILESTONE_MSGS[m]});}});
-  if(!isNISM()){Object.entries(getActiveSubjects()).forEach(([code,subj])=>{const sp=getSubjectPct(code);milestones.forEach(m=>{const k=`${code}_${m}`;if(sp>=m&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon:MILESTONE_ICONS[m],pctLabel:m===100?'Complete!':m+'%',subject:subj.name,subtext:MILESTONE_MSGS[m]});}});});}
-  [{days:7,icon:'🔥',msg:'7 days in a row — incredible consistency!'},{days:14,icon:'💪',msg:'Two solid weeks of study — unstoppable!'},{days:30,icon:'👑',msg:'30-day streak — elite level dedication!'}].forEach(({days,icon,msg})=>{const k=`streak_${days}`;if(streak>=days&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon,pctLabel:`${days}-Day Streak`,subject:'Consistency Milestone',subtext:msg});}});
+  const toShow=[];const ms=[25,50,75,100];
+  const op=getTotalPct();ms.forEach(m=>{const k=`overall_${m}`;if(op>=m&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon:MI[m],pctLabel:m===100?'Complete!':m+'%',subject:'Overall Progress',subtext:MM[m]});}});
+  if(!isNISM())Object.entries(getActiveSubjects()).forEach(([code,subj])=>{const sp=getSubjectPct(code);ms.forEach(m=>{const k=`${code}_${m}`;if(sp>=m&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon:MI[m],pctLabel:m===100?'Complete!':m+'%',subject:subj.name,subtext:MM[m]});}});});
+  [{days:7,icon:'🔥',msg:'7 days in a row — incredible consistency!'},{days:14,icon:'💪',msg:'Two solid weeks — unstoppable!'},{days:30,icon:'👑',msg:'30-day streak — elite dedication!'}].forEach(({days,icon,msg})=>{const k=`streak_${days}`;if(streak>=days&&!shownMilestones[k]){shownMilestones[k]=true;toShow.push({icon,pctLabel:`${days}-Day Streak`,subject:'Consistency Milestone',subtext:msg});}});
   if(toShow.length){milestoneQueue=[...milestoneQueue,...toShow];if(milestoneQueue.length===toShow.length)showNextMilestone();}
 }
-function showNextMilestone(){
-  if(!milestoneQueue.length)return;const m=milestoneQueue.shift();
-  document.getElementById('milestone-emoji').textContent=m.icon;
-  document.getElementById('milestone-pct-label').textContent=m.pctLabel;
-  document.getElementById('milestone-subject').textContent=m.subject;
-  document.getElementById('milestone-subtext').textContent=m.subtext;
-  const colors=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff'];
-  let cf='';for(let i=0;i<18;i++){const c=colors[i%colors.length],l=Math.random()*90,d=Math.random()*2,dur=2+Math.random()*2;cf+=`<div class="confetti-piece" style="left:${l}%;background:${c};animation-delay:${d}s;animation-duration:${dur}s;top:-10px"></div>`;}
-  document.getElementById('confetti-container').innerHTML=cf;
-  document.getElementById('milestone-modal').style.display='flex';saveData();
-}
+function showNextMilestone(){if(!milestoneQueue.length)return;const m=milestoneQueue.shift();document.getElementById('milestone-emoji').textContent=m.icon;document.getElementById('milestone-pct-label').textContent=m.pctLabel;document.getElementById('milestone-subject').textContent=m.subject;document.getElementById('milestone-subtext').textContent=m.subtext;const colors=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff'];let cf='';for(let i=0;i<18;i++){const c=colors[i%colors.length],l=Math.random()*90,d=Math.random()*2,dur=2+Math.random()*2;cf+=`<div class="confetti-piece" style="left:${l}%;background:${c};animation-delay:${d}s;animation-duration:${dur}s;top:-10px"></div>`;}document.getElementById('confetti-container').innerHTML=cf;document.getElementById('milestone-modal').style.display='flex';saveData();}
 function closeMilestoneModal(){document.getElementById('milestone-modal').style.display='none';setTimeout(showNextMilestone,400);}
 
 // ══ CHAPTER / UNIT ══
@@ -911,23 +580,17 @@ function toggleChapter(chId){if(expandedChapters.has(chId))expandedChapters.dele
 function toggleRevision(chId){progress[chId].revision=!progress[chId].revision;saveData();renderView();buildSidebar();}
 function unflag(chId){progress[chId].revision=false;saveData();renderView();buildSidebar();}
 function updateNotes(chId,val){progress[chId].notes=val;saveData();}
-function setGoal(val){const n=parseFloat(val);if(!isNaN(n)&&n>0){dailyGoal=n;saveData();renderView();}}
+function setGoal(val){const n=parseFloat(val);if(isNaN(n)||n<=0)return;const todayISO=toISODate(new Date());goalHistory[todayISO]=n;dailyGoal=n;saveData();renderView();}
+function setChartRange(d){chartRangeDays=parseInt(d,10);renderView();}
 
 // ══ SIDEBAR ══
 const CA_ICONS={FR:'📊',AFM:'💹',AA:'🔍',DT:'🏛',IDT:'📦',IACC:'📒',ILAW:'⚖️',ITAX:'📋',IGST:'🧾',ICMA:'🧮',IAE:'🔎',IFMSM:'📈'};
 function buildSidebar(){
   const subjects=getActiveSubjects();const g1=Object.entries(subjects).filter(([,s])=>s.group===1);const g2=Object.entries(subjects).filter(([,s])=>s.group===2);
-  let html=`<div class="nav-label" style="margin-top:.2rem">Overview</div>
-    <button class="nav-item" onclick="showView('dashboard')"><span class="nav-icon">◎</span><span>Dashboard</span></button>
-    <button class="nav-item" onclick="showView('revision')"><span class="nav-icon">↺</span><span>Revision list</span><span class="nav-pill" id="rev-count">0</span></button>
-    <button class="nav-item" onclick="showView('sessions')"><span class="nav-icon">⏱</span><span>Session log</span></button>`;
+  let html=`<div class="nav-label" style="margin-top:.2rem">Overview</div><button class="nav-item" onclick="showView('dashboard')"><span class="nav-icon">◎</span><span>Dashboard</span></button><button class="nav-item" onclick="showView('revision')"><span class="nav-icon">↺</span><span>Revision list</span><span class="nav-pill" id="rev-count">0</span></button><button class="nav-item" onclick="showView('sessions')"><span class="nav-icon">⏱</span><span>Session log</span></button>`;
   if(isNISM()){const s=getNISMSeries();html+=`<div class="nav-label">NISM</div><button class="nav-item" onclick="showView('nism_series')"><span class="nav-icon">${s?.icon||'📜'}</span><span>${s?.label||'Series'}</span><span class="nav-pill" id="pil-nism">0%</span></button>`;}
-  else{if(g1.length){html+=`<div class="nav-label">Group 1</div>`;g1.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}
-  if(g2.length){html+=`<div class="nav-label">Group 2</div>`;g2.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}}
-  html+=`<div class="nav-label">Tools</div>
-    <button class="nav-item" onclick="showView('tools')"><span class="nav-icon">⏱</span><span>Stopwatch & Pomodoro</span></button>
-    <button class="nav-item" onclick="showView('music')"><span class="nav-icon">♪</span><span>Music & Sounds</span></button>
-    <button class="nav-item" onclick="showView('resources')"><span class="nav-icon">📁</span><span>Resources</span></button>`;
+  else{if(g1.length){html+=`<div class="nav-label">Group 1</div>`;g1.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}if(g2.length){html+=`<div class="nav-label">Group 2</div>`;g2.forEach(([c,subj])=>{html+=`<button class="nav-item" onclick="showSubject('${c}')"><span class="nav-icon">${CA_ICONS[c]||'📖'}</span><span>${subj.name}</span><span class="nav-pill" id="pil-${c}">0%</span></button>`;});}}
+  html+=`<div class="nav-label">Tools</div><button class="nav-item" onclick="showView('tools')"><span class="nav-icon">⏱</span><span>Stopwatch & Pomodoro</span></button><button class="nav-item" onclick="showView('music')"><span class="nav-icon">♪</span><span>Music & Sounds</span></button><button class="nav-item" onclick="showView('resources')"><span class="nav-icon">📁</span><span>Resources</span></button>`;
   document.getElementById('sidebar-nav').innerHTML=html;
   const bot=document.getElementById('sidebar-bottom');
   if(isNISM()){bot.innerHTML=`<div class="selfpaced-box"><div class="selfpaced-label">NISM — Self-paced</div><div class="selfpaced-sub">${getNISMSeries()?.label||''}</div><div class="selfpaced-sub" style="margin-top:4px">${getNISMOverallPct()}% complete</div></div>`;}
@@ -950,63 +613,85 @@ function renderView(){
   else if(currentView.startsWith('subject_'))mc.innerHTML=renderSubject(currentView.split('_')[1]);
 }
 
-// ══ WEEKLY CHART ══
-function renderWeeklyChart(){
-  const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const days=[];
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const secs=getDaySecs(d.toDateString());days.push({name:dayNames[d.getDay()],hours:secs/3600,isToday:i===0});}
-  const maxH=Math.max(...days.map(d=>d.hours),dailyGoal,0.5);const H=64;
-  const bars=days.map(day=>{
-    const h=Math.round((day.hours/maxH)*H);const has=day.hours>0;
-    const color=!has?'var(--border)':day.hours>=dailyGoal?'var(--accent2)':'var(--amber)';
-    const lbl=has?(day.hours<1?Math.round(day.hours*60)+'m':day.hours.toFixed(1)+'h'):'';
-    return`<div class="weekly-bar-col"><div class="weekly-bar-label">${lbl}</div><div class="weekly-bar-track"><div class="weekly-bar" style="height:${Math.max(h,has?3:0)}px;background:${color}"></div></div><div class="weekly-day-label" style="color:${day.isToday?'var(--accent)':'var(--text3)'};font-weight:${day.isToday?600:400}">${day.name}</div></div>`;
+// ══ ACTIVITY CHART (goal-aware, multi-range) ══
+function renderRangeSelector(){return`<select class="range-select" onchange="setChartRange(this.value)">${RANGE_OPTIONS.map(r=>`<option value="${r.days}" ${chartRangeDays===r.days?'selected':''}>${r.label}</option>`).join('')}</select>`;}
+function renderActivityChart(){if(chartRangeDays<=30)return renderDailyBarsChart(chartRangeDays);return renderWeeklyRowsChart(chartRangeDays);}
+
+function renderDailyBarsChart(days){
+  const items=[];
+  for(let i=days-1;i>=0;i--){const d=dateNDaysAgo(i);const dateStrKey=d.toDateString();const iso=toISODate(d);const hours=getDaySecs(dateStrKey)/3600;const goal=getGoalForISODate(iso);const pct=goal>0?(hours/goal*100):0;items.push({d,hours,goal,pct,isToday:i===0});}
+  const maxVal=Math.max(...items.map(x=>x.hours),...items.map(x=>x.goal),0.5);
+  const H=days<=7?62:46;
+  const dense=days>7;
+  const containerStyle=dense?`display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding-bottom:4px;height:${H+22}px`:`display:flex;align-items:flex-end;gap:.3rem;height:${H+22}px`;
+  const cols=items.map((it,idx)=>{
+    const barH=Math.max(it.hours>0?2:0,Math.round((it.hours/maxVal)*H));
+    const goalTopPct=Math.max(0,Math.min(100,100-(it.goal/maxVal*100)));
+    const color=it.hours<=0?'var(--border)':it.hours>=it.goal?'var(--accent2)':'var(--amber)';
+    const pctLabel=(!dense&&it.hours>0)?Math.round(it.pct)+'%':'';
+    const tooltip=`${it.d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})} — Goal: ${it.goal}h, Achieved: ${it.hours.toFixed(1)}h (${Math.round(it.pct)}%)`;
+    const dayLbl=!dense?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][it.d.getDay()]:(idx%5===0?it.d.getDate():'');
+    const colStyle=dense?'flex:0 0 12px;width:12px':'flex:1';
+    return`<div class="weekly-bar-col" style="${colStyle}" title="${escH(tooltip)}">
+      <div class="weekly-bar-label" style="font-size:${dense?'7px':'9px'}">${pctLabel}</div>
+      <div class="weekly-bar-track" style="height:${H}px;position:relative">
+        <div style="position:absolute;left:0;right:0;top:${goalTopPct}%;border-top:1.5px dashed var(--text3);opacity:.5"></div>
+        <div class="weekly-bar" style="height:${barH}px;background:${color}"></div>
+      </div>
+      <div class="weekly-day-label" style="color:${it.isToday?'var(--accent)':'var(--text3)'};font-weight:${it.isToday?600:400};font-size:${dense?'7px':'10px'}">${dayLbl}</div>
+    </div>`;
   }).join('');
-  return`<div class="weekly-chart-wrap"><div class="weekly-bars">${bars}</div><div class="weekly-legend"><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--accent2)"></div>Goal met</div><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--amber)"></div>Partial</div><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--border)"></div>No study</div></div></div>`;
+  return`<div class="weekly-chart-wrap"><div style="${containerStyle}">${cols}</div>
+    <div class="weekly-legend"><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--accent2)"></div>Goal met</div><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--amber)"></div>Partial</div><div class="weekly-legend-item"><div class="weekly-legend-dot" style="background:var(--border)"></div>No study</div><div class="weekly-legend-item"><span style="display:inline-block;width:10px;border-top:1.5px dashed var(--text3)"></span>Goal line</div></div>
+  </div>`;
+}
+
+function renderWeeklyRowsChart(days){
+  const numWeeks=Math.ceil(days/7);let rows='';
+  for(let w=0;w<numWeeks;w++){
+    const endOffset=w*7;const endDate=dateNDaysAgo(endOffset);
+    let startOffset=Math.min(days-1,endOffset+6);const startDate=dateNDaysAgo(startOffset);
+    let hoursSum=0,goalSum=0;let cursor=new Date(startDate);
+    while(cursor<=endDate){const dateStrKey=cursor.toDateString();const iso=toISODate(cursor);hoursSum+=getDaySecs(dateStrKey)/3600;goalSum+=getGoalForISODate(iso);cursor.setDate(cursor.getDate()+1);}
+    const pct=goalSum>0?(hoursSum/goalSum*100):0;
+    const color=hoursSum<=0?'var(--text3)':hoursSum>=goalSum?'var(--accent2)':'var(--amber)';
+    const label=`${fmtShortDate(startDate)} – ${fmtShortDate(endDate)}`;
+    rows+=`<div class="week-row" title="${escH(label+' — Goal: '+goalSum.toFixed(1)+'h, Achieved: '+hoursSum.toFixed(1)+'h ('+Math.round(pct)+'%)')}"><div style="font-size:11px;color:var(--text2);min-width:88px;flex-shrink:0">${label}</div><div class="pb-wrap" style="max-width:none;flex:1"><div class="pb" style="width:${Math.min(100,pct)}%;background:${color}"></div></div><div style="font-size:11px;color:var(--text3);min-width:92px;text-align:right;flex-shrink:0">${hoursSum.toFixed(1)}h / ${goalSum.toFixed(0)}h</div><div style="font-size:11px;font-weight:600;color:${color};min-width:38px;text-align:right;flex-shrink:0">${Math.round(pct)}%</div></div>`;
+  }
+  return`<div style="max-height:320px;overflow-y:auto;padding-right:2px">${rows}</div>`;
 }
 
 // ══ DASHBOARD ══
 function renderDashboard(){
   const todayHrs=getTodayHours(),totalPct=getTotalPct(),revItems=getRevisionItems().length;
-  const todayPct=Math.min(100,Math.round((todayHrs/dailyGoal)*100));const weeklyC=getWeeklyConsistency();const pace=getPaceInfo();
-  let paceBanner='';
-  if(pace){const cls=pace.onTrack?'pace-on':'pace-off';const icon=pace.onTrack?'📈':'⚠️';paceBanner=`<div class="pace-banner ${cls}"><span class="pace-icon">${icon}</span><div><div class="pace-main">${pace.onTrack?'On track':`${pace.gap} chapter${pace.gap!==1?'s':''} behind`}</div><div class="pace-sub">${pace.dailyTarget.toFixed(1)} chapters/day needed · ${pace.remaining} remaining · ${pace.daysToExam} days to exam</div></div></div>`;}
+  const todayISO=toISODate(new Date());const todayGoal=getGoalForISODate(todayISO);
+  const todayPct=Math.min(100,Math.round((todayHrs/todayGoal)*100));
+  const weeklyC=getWeeklyConsistency();const pace=getPaceInfo();
+  let paceBanner='';if(pace){const cls=pace.onTrack?'pace-on':'pace-off';const icon=pace.onTrack?'📈':'⚠️';paceBanner=`<div class="pace-banner ${cls}"><span class="pace-icon">${icon}</span><div><div class="pace-main">${pace.onTrack?'On track':`${pace.gap} chapter${pace.gap!==1?'s':''} behind`}</div><div class="pace-sub">${pace.dailyTarget.toFixed(1)} chapters/day needed · ${pace.remaining} remaining · ${pace.daysToExam} days to exam</div></div></div>`;}
   let subjHtml='';
   if(isNISM()){const s=getNISMSeries();const pct=getNISMOverallPct();subjHtml=`<div class="subj-row" onclick="showView('nism_series')"><span class="tag bn">NISM</span><span class="subj-name">${s?.label||''}</span><div class="pb-wrap"><div class="pb nism" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;}
-  else{const subjects=getActiveSubjects();const g1=Object.entries(subjects).filter(([,s])=>s.group===1);const g2=Object.entries(subjects).filter(([,s])=>s.group===2);
-    const sRow=([code,subj])=>{const pct=getSubjectPct(code);return`<div class="subj-row" onclick="showSubject('${code}')"><span class="tag ${subj.group===1?'b1':'b2'}">G${subj.group}</span><span class="subj-name">${subj.name}</span><div class="pb-wrap"><div class="pb" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;};
-    if(g1.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem">Group 1</div>`;subjHtml+=g1.map(sRow).join('');}
-    if(g2.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:.7rem 0 .45rem">Group 2</div>`;subjHtml+=g2.map(sRow).join('');}
-  }
+  else{const subjects=getActiveSubjects();const g1=Object.entries(subjects).filter(([,s])=>s.group===1);const g2=Object.entries(subjects).filter(([,s])=>s.group===2);const sRow=([code,subj])=>{const pct=getSubjectPct(code);return`<div class="subj-row" onclick="showSubject('${code}')"><span class="tag ${subj.group===1?'b1':'b2'}">G${subj.group}</span><span class="subj-name">${subj.name}</span><div class="pb-wrap"><div class="pb" style="width:${pct}%"></div></div><span class="subj-pct">${pct}%</span></div>`;};if(g1.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem">Group 1</div>`;subjHtml+=g1.map(sRow).join('');}if(g2.length){subjHtml+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:.7rem 0 .45rem">Group 2</div>`;subjHtml+=g2.map(sRow).join('');}}
   const recent=sessions.slice(-3).reverse().map(s=>`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`).join('')||'<div class="empty" style="padding:1rem">No sessions yet.</div>';
   return`<div class="section-card">
     <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem">
       <div style="flex:1"><div class="section-title">Good ${greeting()}, ${escH(userName.split(' ')[0])} 👋</div><div style="font-size:12px;color:var(--text3)">${isNISM()?'NISM':'CA '+userCourse} · ${isNISM()?getNISMSeries()?.label:userGroup} · ${isNISM()?'Self-paced':userAttempt}</div></div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
-        <div style="display:flex;align-items:center;gap:.5rem">
-          <span style="font-size:16px">🔥</span><span style="font-size:18px;font-weight:300;font-family:'Lora',serif;color:var(--warn)">${streak}</span>
-          <div style="font-size:10px;color:var(--text3)">day streak</div>
-        </div>
+        <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:16px">🔥</span><span style="font-size:18px;font-weight:300;font-family:'Lora',serif;color:var(--warn)">${streak}</span><div style="font-size:10px;color:var(--text3)">day streak</div></div>
         <div style="font-size:11px;color:var(--text3)">${weeklyC}/7 this week</div>
-        <div style="display:flex;gap:2px">${Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const met=getDaySecs(d.toDateString())>=streakMinMins*60;return`<div style="width:10px;height:10px;border-radius:2px;background:${met?'var(--accent2)':'var(--surface2)'}"></div>`;}).join('')}</div>
+        <div style="display:flex;gap:2px">${Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const met=getDaySecs(d.toDateString())>0;return`<div style="width:10px;height:10px;border-radius:2px;background:${met?'var(--accent2)':'var(--surface2)'}"></div>`;}).join('')}</div>
       </div>
     </div>
     ${paceBanner}
     <div class="dash-grid">
       <div class="stat-card"><div class="stat-label">Overall</div><div class="stat-val">${totalPct}%</div><div class="stat-sub">${isNISM()?'page-weighted':''} complete</div></div>
-      <div class="stat-card"><div class="stat-label">Today</div><div class="stat-val">${todayHrs.toFixed(1)}h</div><div class="stat-sub">goal: ${dailyGoal}h</div></div>
+      <div class="stat-card"><div class="stat-label">Today</div><div class="stat-val">${todayHrs.toFixed(1)}h</div><div class="stat-sub">goal: ${todayGoal}h</div></div>
       <div class="stat-card"><div class="stat-label">Sessions</div><div class="stat-val">${sessions.length}</div><div class="stat-sub">total logged</div></div>
       <div class="stat-card"><div class="stat-label">Revision</div><div class="stat-val">${revItems}</div><div class="stat-sub">flagged</div></div>
     </div>
-    <div style="margin-bottom:1rem">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem">
-        <span style="font-size:12px;font-weight:500;color:var(--text2)">Today's goal</span>
-        <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">${todayHrs.toFixed(1)}h / <input type="number" min="1" max="16" step="0.5" value="${dailyGoal}" style="width:44px;padding:2px 4px;border:1px solid var(--border2);border-radius:4px;font-size:11px;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)" onchange="setGoal(this.value)">h</span>
-      </div>
-      <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${todayPct}%;background:${isNISM()?'var(--nism2)':'var(--accent2)'};border-radius:3px;transition:width .4s"></div></div>
-    </div>
+    <div style="margin-bottom:1rem"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem"><span style="font-size:12px;font-weight:500;color:var(--text2)">Today's goal</span><span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">${todayHrs.toFixed(1)}h / <input type="number" min="0.5" max="16" step="0.5" value="${todayGoal}" style="width:44px;padding:2px 4px;border:1px solid var(--border2);border-radius:4px;font-size:11px;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text)" onchange="setGoal(this.value)">h</span></div><div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${todayPct}%;background:${isNISM()?'var(--nism2)':'var(--accent2)'};border-radius:3px;transition:width .4s"></div></div><div style="font-size:10px;color:var(--text3);margin-top:4px">Changing this only affects today onward — past days keep their own goal.</div></div>
     <div style="border-top:1px solid var(--border);padding-top:.875rem">
-      <div style="font-size:12px;font-weight:500;color:var(--text2);margin-bottom:.35rem">Last 7 days</div>
-      ${renderWeeklyChart()}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem"><div style="font-size:12px;font-weight:500;color:var(--text2)">Study activity</div>${renderRangeSelector()}</div>
+      ${renderActivityChart()}
     </div>
   </div>
   <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.875rem">${isNISM()?'Series overview':'Subject overview'}</div>${subjHtml}</div>
@@ -1018,20 +703,10 @@ function renderNISMSeries(){
   const s=getNISMSeries();if(!s)return'<div class="empty">Series not found.</div>';const overallPct=getNISMOverallPct();
   let html=`<div class="section-card"><div class="subject-header"><div><div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--nism);margin-bottom:3px">NISM — Self-paced</div><div class="subject-title">${s.label}</div><div style="font-size:11px;color:var(--text3);margin-top:3px">${s.totalPages} total pages · progress weighted by chapter length</div></div><div style="text-align:right"><div style="font-size:26px;font-family:'Lora',serif;font-weight:300;color:var(--nism)">${overallPct}%</div><div style="font-size:11px;color:var(--text3)">complete</div></div></div>
   <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem"><div style="height:100%;width:${overallPct}%;background:var(--nism2);border-radius:3px"></div></div>`;
-  s.chapters.forEach((ch,i)=>{
-    const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const sc=['s0','s1','s2'][p.status];
-    const weight=((ch.pages/s.totalPages)*100).toFixed(1);const pagesRead=Math.round(p.pct/100*ch.pages);
-    html+=`<div class="chapter-row"><div class="chapter-head" style="cursor:default"><span style="width:12px;flex-shrink:0;display:inline-block"></span><span class="ch-name">${i+1}. ${ch.name}</span>
-      <div class="ch-controls" onclick="event.stopPropagation()"><span class="pw-tag">${ch.pages}pp · ${weight}%</span><span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${p.pct}%</span>
-        <input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider n" onchange="updatePct('${ch.id}',this.value)">
-        <select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)"><option value="0" ${p.status==0?'selected':''}>Not started</option><option value="1" ${p.status==1?'selected':''}>In progress</option><option value="2" ${p.status==2?'selected':''}>Completed</option></select>
-        <button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button>
-        <button class="start-btn" onclick="quickStart('NISM','${ch.id}','${escQ(ch.name)}')">▶ Study</button>
-      </div></div>
+  s.chapters.forEach((ch,i)=>{const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const sc=['s0','s1','s2'][p.status];const weight=((ch.pages/s.totalPages)*100).toFixed(1);const pagesRead=Math.round(p.pct/100*ch.pages);
+    html+=`<div class="chapter-row"><div class="chapter-head" style="cursor:default"><span style="width:12px;flex-shrink:0;display:inline-block"></span><span class="ch-name">${i+1}. ${ch.name}</span><div class="ch-controls" onclick="event.stopPropagation()"><span class="pw-tag">${ch.pages}pp · ${weight}%</span><span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${p.pct}%</span><input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider n" onchange="updatePct('${ch.id}',this.value)"><select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)"><option value="0" ${p.status==0?'selected':''}>Not started</option><option value="1" ${p.status==1?'selected':''}>In progress</option><option value="2" ${p.status==2?'selected':''}>Completed</option></select><button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button><button class="start-btn" onclick="quickStart('NISM','${ch.id}','${escQ(ch.name)}')">▶ Study</button></div></div>
       <div style="padding:4px .875rem 6px 2.1rem;font-size:11px;color:var(--text3)">${pagesRead} of ${ch.pages} pages</div>
-      <textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escH(p.notes)}</textarea>
-    </div>`;
-  });
+      <textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escH(p.notes)}</textarea></div>`;});
   return html+`</div>`;
 }
 
@@ -1042,79 +717,78 @@ function renderSubject(code){
   <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:1.25rem"><div style="height:100%;width:${pct}%;background:var(--accent2);border-radius:3px"></div></div>`;
   subj.modules.forEach(mod=>{
     html+=`<div style="margin-bottom:1.25rem"><div class="module-label">${mod.label}</div>`;
-    mod.chapters.forEach(ch=>{
-      const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const chPct=getChapterPct(ch.id);const hasUnits=ch.units&&ch.units.length;const sc=['s0','s1','s2'][p.status];const chNum=ch.id.split('-').pop();const isOpen=expandedChapters.has(ch.id);
+    mod.chapters.forEach(ch=>{const p=progress[ch.id]||{status:0,pct:0,revision:false,notes:''};const chPct=getChapterPct(ch.id);const hasUnits=ch.units&&ch.units.length;const sc=['s0','s1','s2'][p.status];const chNum=ch.id.split('-').pop();const isOpen=expandedChapters.has(ch.id);
       html+=`<div class="chapter-row"><div class="chapter-head" onclick="toggleChapter('${ch.id}')">
         ${hasUnits?`<span class="ch-expand${isOpen?' open':''}">▶</span>`:'<span style="width:12px;flex-shrink:0;display:inline-block"></span>'}
         <span class="ch-name">${chNum}. ${ch.name}</span>
-        <div class="ch-controls" onclick="event.stopPropagation()"><span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${chPct}%</span>
-          ${!hasUnits?`<input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider" onchange="updatePct('${ch.id}',this.value)">`:``}
+        <div class="ch-controls" onclick="event.stopPropagation()"><span style="font-size:11px;color:var(--text3);min-width:26px;text-align:right">${chPct}%</span>${!hasUnits?`<input type="range" min="0" max="100" step="5" value="${p.pct}" class="pct-slider" onchange="updatePct('${ch.id}',this.value)">`:``}
           <select class="status-sel ${sc}" onchange="updateStatus('${ch.id}',this.value)"><option value="0" ${p.status==0?'selected':''}>Not started</option><option value="1" ${p.status==1?'selected':''}>In progress</option><option value="2" ${p.status==2?'selected':''}>Completed</option></select>
           <button class="rev-btn ${p.revision?'flagged':''}" onclick="toggleRevision('${ch.id}')">↺ ${p.revision?'Flagged':'Revise'}</button>
-          <button class="start-btn" onclick="quickStart('${code}','${ch.id}','${escQ(ch.name)}')">▶ Study</button>
-        </div></div>`;
+          <button class="start-btn" onclick="quickStart('${code}','${ch.id}','${escQ(ch.name)}')">▶ Study</button></div></div>`;
       if(hasUnits){html+=`<div class="unit-rows" style="display:${isOpen?'block':'none'}">`;ch.units.forEach((u,i)=>{const up=(p.units&&p.units[i])||{status:0,pct:0};const usc=['s0','s1','s2'][up.status];html+=`<div class="unit-row"><span class="unit-name">Unit ${i+1}: ${u}</span><div class="ch-controls"><input type="range" min="0" max="100" step="5" value="${up.pct}" class="pct-slider" onchange="updateUnitPct('${ch.id}',${i},this.value)"><span style="font-size:11px;color:var(--text3);min-width:26px">${up.pct}%</span><select class="status-sel ${usc}" onchange="updateUnitStatus('${ch.id}',${i},this.value)"><option value="0" ${up.status==0?'selected':''}>Not started</option><option value="1" ${up.status==1?'selected':''}>In progress</option><option value="2" ${up.status==2?'selected':''}>Completed</option></select></div></div>`;});html+=`</div>`;}
       html+=`<textarea class="notes-input" placeholder="Notes…" rows="1" onchange="updateNotes('${ch.id}',this.value)" onfocus="this.rows=3" onblur="this.rows=1">${escH(p.notes)}</textarea></div>`;
-    });html+=`</div>`;
-  });
-  return html+`</div>`;
-}
+    });html+=`</div>`;});return html+`</div>`;}
 
-// ══ REVISION ══
-function renderRevision(){
-  const items=getRevisionItems();let html=`<div class="section-card"><div class="section-title">Revision list</div><div class="section-sub">${items.length} item${items.length!==1?'s':''} flagged</div>`;
-  if(!items.length)html+=`<div class="empty">No chapters flagged yet.</div>`;
-  else items.forEach(item=>{html+=`<div class="rev-item"><span class="rev-subj-tag">${item.code}</span><div style="flex:1"><div class="rev-ch-name">${escH(item.chName)}</div></div><button class="unflag-btn" onclick="unflag('${item.chId}')">Remove</button><button class="start-btn" onclick="quickStart('${item.code}','${item.chId}','${escQ(item.chName)}')">▶ Study</button></div>`;});
-  return html+`</div>`;
-}
+// ══ REVISION & SESSIONS ══
+function renderRevision(){const items=getRevisionItems();let html=`<div class="section-card"><div class="section-title">Revision list</div><div class="section-sub">${items.length} item${items.length!==1?'s':''} flagged</div>`;if(!items.length)html+=`<div class="empty">No chapters flagged yet.</div>`;else items.forEach(item=>{html+=`<div class="rev-item"><span class="rev-subj-tag">${item.code}</span><div style="flex:1"><div class="rev-ch-name">${escH(item.chName)}</div></div><button class="unflag-btn" onclick="unflag('${item.chId}')">Remove</button><button class="start-btn" onclick="quickStart('${item.code}','${item.chId}','${escQ(item.chName)}')">▶ Study</button></div>`;});return html+`</div>`;}
+function renderSessions(){let html=`<div class="section-card"><div class="section-title">Session log</div><div class="section-sub">${sessions.length} total session${sessions.length!==1?'s':''}</div>`;if(!sessions.length)html+=`<div class="empty">No sessions yet.</div>`;else{const byDate={};sessions.slice().reverse().forEach(s=>{const d=new Date(s.date).toDateString();if(!byDate[d])byDate[d]=[];byDate[d].push(s);});Object.entries(byDate).forEach(([date,ss])=>{const total=ss.reduce((a,s)=>a+s.duration,0);html+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.35rem">${date===new Date().toDateString()?'Today':date} — ${fmtDur(total)}</div>`;ss.forEach(s=>{html+=`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`;});});}return html+`</div>`;}
 
-// ══ SESSIONS ══
-function renderSessions(){
-  let html=`<div class="section-card"><div class="section-title">Session log</div><div class="section-sub">${sessions.length} total session${sessions.length!==1?'s':''}</div>`;
-  if(!sessions.length)html+=`<div class="empty">No sessions yet.</div>`;
-  else{const byDate={};sessions.slice().reverse().forEach(s=>{const d=new Date(s.date).toDateString();if(!byDate[d])byDate[d]=[];byDate[d].push(s);});Object.entries(byDate).forEach(([date,ss])=>{const total=ss.reduce((a,s)=>a+s.duration,0);html+=`<div style="font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin-bottom:.35rem">${date===new Date().toDateString()?'Today':date} — ${fmtDur(total)}</div>`;ss.forEach(s=>{html+=`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`;});});}
-  return html+`</div>`;
-}
-
-// ══ STOPWATCH ══
+// ══ STOPWATCH — NEXUS LOGIC ══
 function swSetSubject(code){swSubject=code;swChapter='';swChapterName='';renderView();}
 function swSetChapter(val){if(!val){swChapter='';swChapterName='';return;}const idx=val.indexOf('|');swChapter=val.slice(0,idx);swChapterName=val.slice(idx+1);}
 function updateSwDisplay(){const el=document.getElementById('sw-display');if(el)el.textContent=fmtTime(swElapsed+(swRunning?Date.now()-swStart:0));}
+
 function swToggle(){
-  if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);}
-  else{swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);}
+  if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);if(!pomoLongBreakActive){clearInterval(pomoTick);pomoMode='break';pomoBreakSecsLeft=pomoBreakMins*60;pomoRunning=true;pomoTick=setInterval(pomoTickFn,1000);}}
+  else{swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);if(!pomoLongBreakActive){clearInterval(pomoTick);pomoMode='focus';pomoRunning=true;pomoTick=setInterval(pomoTickFn,1000);}}
   saveSwState();renderView();
 }
-function swReset(){clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;clearSwState();renderView();}
-function updateStreak(){
-  const today=new Date().toDateString();const todaySecs=getDaySecs(today);
-  if(todaySecs<streakMinMins*60)return;if(lastStudyDate===today)return;
-  const y=new Date();y.setDate(y.getDate()-1);
-  if(lastStudyDate===y.toDateString())streak++;else streak=1;lastStudyDate=today;
-}
+function swReset(){clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;clearSwState();if(pomoRunning){clearInterval(pomoTick);pomoRunning=false;}renderView();}
+function updateStreak(){const today=new Date().toDateString();const todaySecs=getDaySecs(today);if(todaySecs<=0)return;if(lastStudyDate===today)return;const y=new Date();y.setDate(y.getDate()-1);if(lastStudyDate===y.toDateString())streak++;else streak=1;lastStudyDate=today;}
 function swLog(){
   const totalMs=swElapsed+(swRunning?Date.now()-swStart:0),totalSec=Math.round(totalMs/1000);
   if(totalSec<5){toast('Study for a bit first');return;}if(!swSubject||!swChapter){toast('Select a subject and chapter first');return;}
   const subjName=(swSubject==='NISM'||isNISM())?(getNISMSeries()?.label||'NISM'):getActiveSubjects()[swSubject]?.name||swSubject;
   sessions.push({subject:subjName,chapterName:swChapterName||swChapter,duration:totalSec,date:new Date().toISOString()});
-  updateStreak();clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;clearSwState();
+  updateStreak();clearInterval(swTick);swRunning=false;swElapsed=0;swStart=0;clearSwState();clearInterval(pomoTick);pomoRunning=false;pomoMode='focus';pomoFocusSecsLeft=pomoFocusMins*60;pomoBreakSecsLeft=pomoBreakMins*60;
   saveData();checkMilestones();renderView();buildSidebar();toast('Session logged: '+fmtDur(totalSec));
 }
-function quickStart(code,chId,chName){swSubject=code;swChapter=chId;swChapterName=chName;if(!swRunning){swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);}saveSwState();showView('tools');}
+function quickStart(code,chId,chName){swSubject=code;swChapter=chId;swChapterName=chName;if(!swRunning){swStart=Date.now();swRunning=true;swTick=setInterval(updateSwDisplay,1000);if(!pomoLongBreakActive){clearInterval(pomoTick);pomoMode='focus';pomoRunning=true;pomoTick=setInterval(pomoTickFn,1000);}}saveSwState();showView('tools');}
 
-// ══ POMODORO ══
-function currentPomoTotal(){return(pomoMode==='focus'?pomoFocusMins:pomoMode==='break'?pomoBreakMins:pomoLongMins)*60;}
-function setPomoMode(mode){clearInterval(pomoTick);pomoRunning=false;pomoMode=mode;pomoSecsLeft=currentPomoTotal();renderView();}
-function updatePomoDisplay(){const d=document.getElementById('pomo-display');if(d)d.textContent=fmtTime(pomoSecsLeft*1000);const arc=document.getElementById('pomo-arc');if(arc){const r=60,c=2*Math.PI*r;arc.setAttribute('stroke-dashoffset',c*(pomoSecsLeft/currentPomoTotal()));}}
-function pomoToggle(){if(pomoRunning){clearInterval(pomoTick);pomoRunning=false;}else{pomoRunning=true;pomoTick=setInterval(()=>{pomoSecsLeft--;if(pomoSecsLeft<=0){clearInterval(pomoTick);pomoRunning=false;if(pomoMode==='focus'){pomoCount++;toast('Focus done — take a break');setPomoMode(pomoCount%4===0?'long':'break');}else{toast('Break over — back to focus');setPomoMode('focus');}return;}updatePomoDisplay();},1000);}renderView();}
-function pomoReset(){clearInterval(pomoTick);pomoRunning=false;pomoSecsLeft=currentPomoTotal();renderView();}
-function adjPomo(t,d){if(t==='focus')pomoFocusMins=Math.max(5,Math.min(120,pomoFocusMins+d));if(t==='break')pomoBreakMins=Math.max(1,Math.min(30,pomoBreakMins+d));if(t==='long')pomoLongMins=Math.max(5,Math.min(60,pomoLongMins+d));if(!pomoRunning&&pomoMode===t)pomoSecsLeft=currentPomoTotal();saveData();renderView();}
+// ══ POMODORO — TICK ENGINE ══
+function pomoTickFn(){
+  if(pomoMode==='focus'){
+    pomoFocusSecsLeft--;
+    if(pomoFocusSecsLeft<=0){
+      clearInterval(pomoTick);pomoRunning=false;pomoCount++;
+      if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);saveSwState();}
+      pomoFocusSecsLeft=pomoFocusMins*60;
+      if(pomoCount%4===0){renderView();showLongBreakOffer();}
+      else{pomoMode='break';pomoBreakSecsLeft=pomoBreakMins*60;pomoRunning=true;pomoTick=setInterval(pomoTickFn,1000);toast('Focus session done! Short break starting ☕');renderView();}
+      saveData();return;
+    }
+  } else {
+    pomoBreakSecsLeft--;
+    if(pomoBreakSecsLeft<=0){clearInterval(pomoTick);pomoRunning=false;pomoBreakSecsLeft=pomoBreakMins*60;pomoMode='focus';toast('Break over! Select a chapter and hit Start when ready 📚');renderView();return;}
+  }
+  updatePomoDisplays();
+}
+function longBreakTickFn(){pomoLongBreakSecsLeft--;if(pomoLongBreakSecsLeft<=0){clearInterval(pomoLongBreakTick);pomoLongBreakRunning=false;pomoLongBreakSecsLeft=0;showLongBreakDone();renderView();return;}const d=document.getElementById('pomo-lb-display');if(d)d.textContent=fmtTime(pomoLongBreakSecsLeft*1000);const arc=document.getElementById('pomo-lb-arc');if(arc){const r=55,c=2*Math.PI*r;arc.setAttribute('stroke-dashoffset',(c*(pomoLongBreakSecsLeft/(pomoLongMins*60))).toFixed(2));}}
+function updatePomoDisplays(){if(pomoMode==='focus'){const d=document.getElementById('pomo-focus-display');if(d)d.textContent=fmtTime(pomoFocusSecsLeft*1000);const arc=document.getElementById('pomo-focus-arc');if(arc){const r=38,c=2*Math.PI*r;arc.setAttribute('stroke-dashoffset',(c*(pomoFocusSecsLeft/(pomoFocusMins*60))).toFixed(2));}}else{const d=document.getElementById('pomo-break-display');if(d)d.textContent=fmtTime(pomoBreakSecsLeft*1000);const arc=document.getElementById('pomo-break-arc');if(arc){const r=38,c=2*Math.PI*r;arc.setAttribute('stroke-dashoffset',(c*(pomoBreakSecsLeft/(pomoBreakMins*60))).toFixed(2));}}}
+
+// ══ LONG BREAK ══
+function showLongBreakOffer(){const btn=document.getElementById('pomo-lb-start-btn');if(btn)btn.textContent=`Start Long Break (${pomoLongMins} min)`;document.getElementById('pomo-lb-offer').style.display='flex';}
+function showLongBreakDone(){document.getElementById('pomo-lb-done').style.display='flex';}
+function startLongBreak(){document.getElementById('pomo-lb-offer').style.display='none';clearInterval(pomoTick);pomoRunning=false;if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);saveSwState();}pomoLongBreakActive=true;pomoLongBreakSecsLeft=pomoLongMins*60;pomoLongBreakRunning=true;clearInterval(pomoLongBreakTick);pomoLongBreakTick=setInterval(longBreakTickFn,1000);renderView();}
+function startLongBreakManual(){clearInterval(pomoTick);pomoRunning=false;if(swRunning){swElapsed+=Date.now()-swStart;swRunning=false;clearInterval(swTick);saveSwState();}pomoLongBreakActive=true;pomoLongBreakSecsLeft=pomoLongMins*60;pomoLongBreakRunning=true;clearInterval(pomoLongBreakTick);pomoLongBreakTick=setInterval(longBreakTickFn,1000);renderView();}
+function keepGoing(){document.getElementById('pomo-lb-offer').style.display='none';pomoMode='focus';pomoFocusSecsLeft=pomoFocusMins*60;toast('Keep going! Start the stopwatch when ready 💪');renderView();}
+function returnFromLongBreak(){document.getElementById('pomo-lb-done').style.display='none';clearInterval(pomoLongBreakTick);pomoLongBreakActive=false;pomoLongBreakRunning=false;pomoMode='focus';pomoFocusSecsLeft=pomoFocusMins*60;pomoBreakSecsLeft=pomoBreakMins*60;pomoCount=0;saveData();renderView();}
+function endLongBreakManually(){clearInterval(pomoLongBreakTick);pomoLongBreakActive=false;pomoLongBreakRunning=false;pomoLongBreakSecsLeft=pomoLongMins*60;pomoMode='focus';pomoFocusSecsLeft=pomoFocusMins*60;renderView();}
+function adjPomo(t,d){if(t==='focus'){pomoFocusMins=Math.max(5,Math.min(120,pomoFocusMins+d));if(!pomoRunning||pomoMode!=='focus')pomoFocusSecsLeft=pomoFocusMins*60;}if(t==='break'){pomoBreakMins=Math.max(1,Math.min(30,pomoBreakMins+d));if(!pomoRunning||pomoMode!=='break')pomoBreakSecsLeft=pomoBreakMins*60;}if(t==='long'){pomoLongMins=Math.max(5,Math.min(60,pomoLongMins+d));if(!pomoLongBreakRunning)pomoLongBreakSecsLeft=pomoLongMins*60;}saveData();renderView();}
 
 // ══ TOOLS VIEW ══
 function renderTools(){
   const elapsed=swElapsed+(swRunning?Date.now()-swStart:0);
-  const r=60,circ=2*Math.PI*r,dash=circ*(pomoSecsLeft/currentPomoTotal());
-  const phaseLabel={focus:'Focus time',break:'Short break',long:'Long break'}[pomoMode];
   let sOpts=`<option value="">— Select subject —</option>`;
   if(isNISM()){const s=getNISMSeries();if(s)sOpts+=`<option value="NISM" ${swSubject==='NISM'?'selected':''}>${s.label}</option>`;}
   else Object.entries(getActiveSubjects()).forEach(([c,subj])=>{sOpts+=`<option value="${c}" ${swSubject===c?'selected':''}>${subj.name}</option>`;});
@@ -1122,27 +796,47 @@ function renderTools(){
   if(swSubject==='NISM'||isNISM()){const s=getNISMSeries();if(s)s.chapters.forEach((ch,i)=>{cOpts+=`<option value="${ch.id}|${escQ(ch.name)}" ${swChapter===ch.id?'selected':''}>${i+1}. ${ch.name}</option>`;});}
   else if(swSubject&&getActiveSubjects()[swSubject])getActiveSubjects()[swSubject].modules.forEach(mod=>mod.chapters.forEach(ch=>{cOpts+=`<option value="${ch.id}|${escQ(ch.name).replace(/"/g,'&quot;')}" ${swChapter===ch.id?'selected':''}>${ch.id.split('-').pop()}. ${ch.name}</option>`;}));
   const todaySessions=sessions.filter(s=>new Date(s.date).toDateString()===new Date().toDateString());
-  const savedBadge=swRunning?`<div class="timer-saved-badge">⚑ Timer auto-saved — will resume if page reloads</div>`:'';
+  const savedBadge=swRunning?`<div class="timer-saved-badge">⚑ Timer auto-saved — survives page reloads</div>`:'';
+  let pomoCard='';
+  if(pomoLongBreakActive){
+    const r=55,circ=2*Math.PI*r,dash=circ*(pomoLongBreakSecsLeft/(pomoLongMins*60));
+    pomoCard=`<div class="tool-card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem"><div class="tool-title" style="margin:0">🌙 Long Break</div><button class="btn-tool" style="font-size:10px;padding:3px 10px" onclick="endLongBreakManually()">End Early</button></div>
+      <div class="pomo-lb-wrap"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="6"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--nism2)" stroke-width="6" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dash.toFixed(2)}" stroke-linecap="round" id="pomo-lb-arc"/></svg><div class="pomo-lb-inner"><div style="font-size:28px;font-weight:300;font-family:'Lora',serif;color:var(--nism)" id="pomo-lb-display">${fmtTime(pomoLongBreakSecsLeft*1000)}</div><div style="font-size:10px;color:var(--text3);margin-top:3px">Long Break</div></div></div>
+      <div class="pomo-count-row">${pomoCount} pomodoro${pomoCount!==1?'s':''} complete</div>
+      <div class="pomo-settings" style="grid-template-columns:1fr"><div class="pomo-sf"><div class="pomo-sl">Long break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('long',-5)">−</button><span class="pomo-val">${pomoLongMins}m</span><button class="pomo-adj" onclick="adjPomo('long',5)">+</button></div></div></div>
+    </div>`;
+  } else {
+    const rf=38,circf=2*Math.PI*rf;
+    const fDash=(circf*(pomoFocusSecsLeft/(pomoFocusMins*60))).toFixed(2);
+    const bDash=(circf*(pomoBreakSecsLeft/(pomoBreakMins*60))).toFixed(2);
+    const fActive=pomoRunning&&pomoMode==='focus';const bActive=pomoRunning&&pomoMode==='break';
+    const fColor=fActive?'var(--accent2)':'var(--border)';const bColor=bActive?'var(--amber)':'var(--border)';
+    const nextLB=4-(pomoCount%4)||4;
+    pomoCard=`<div class="tool-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem"><div class="tool-title" style="margin:0">🍅 Pomodoro</div><span style="font-size:9px;background:var(--accent-bg);color:var(--accent);border-radius:20px;padding:2px 7px">↔ Linked to stopwatch</span></div>
+      <div class="pomo-dual">
+        <div class="pomo-ring-col"><div class="pomo-ring-wrap" style="width:100px;height:100px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${rf}" fill="none" stroke="var(--surface2)" stroke-width="5"/><circle cx="50" cy="50" r="${rf}" fill="none" stroke="${fColor}" stroke-width="5" stroke-dasharray="${circf.toFixed(2)}" stroke-dashoffset="${fDash}" stroke-linecap="round" id="pomo-focus-arc"/></svg><div class="pomo-ring-inner"><div style="font-size:17px;font-weight:300;font-family:'Lora',serif;color:${fActive?'var(--accent)':'var(--text2)'}" id="pomo-focus-display">${fmtTime(pomoFocusSecsLeft*1000)}</div></div></div><div class="pomo-ring-label" style="color:${fActive?'var(--accent)':'var(--text3)'}">${fActive?`<span class="pomo-dot" style="background:var(--accent)"></span>`:''}Focus</div></div>
+        <div style="font-size:18px;color:var(--border2);line-height:1;user-select:none">→</div>
+        <div class="pomo-ring-col"><div class="pomo-ring-wrap" style="width:100px;height:100px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${rf}" fill="none" stroke="var(--surface2)" stroke-width="5"/><circle cx="50" cy="50" r="${rf}" fill="none" stroke="${bColor}" stroke-width="5" stroke-dasharray="${circf.toFixed(2)}" stroke-dashoffset="${bDash}" stroke-linecap="round" id="pomo-break-arc"/></svg><div class="pomo-ring-inner"><div style="font-size:17px;font-weight:300;font-family:'Lora',serif;color:${bActive?'var(--amber)':'var(--text2)'}" id="pomo-break-display">${fmtTime(pomoBreakSecsLeft*1000)}</div></div></div><div class="pomo-ring-label" style="color:${bActive?'var(--amber)':'var(--text3)'}">${bActive?`<span class="pomo-dot" style="background:var(--amber)"></span>`:''}Break</div></div>
+      </div>
+      <div class="pomo-count-row">${pomoCount} pomodoro${pomoCount!==1?'s':''} complete · <span style="color:var(--text3)">long break in ${nextLB}</span></div>
+      <div style="text-align:center;margin-bottom:.6rem"><button class="btn-tool" style="font-size:11px;padding:5px 14px" onclick="startLongBreakManual()">🌙 Take Long Break (${pomoLongMins}m)</button></div>
+      <div class="pomo-settings">
+        <div class="pomo-sf"><div class="pomo-sl">Focus</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('focus',-5)">−</button><span class="pomo-val">${pomoFocusMins}m</span><button class="pomo-adj" onclick="adjPomo('focus',5)">+</button></div></div>
+        <div class="pomo-sf"><div class="pomo-sl">Break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('break',-1)">−</button><span class="pomo-val">${pomoBreakMins}m</span><button class="pomo-adj" onclick="adjPomo('break',1)">+</button></div></div>
+        <div class="pomo-sf"><div class="pomo-sl">Long break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('long',-5)">−</button><span class="pomo-val">${pomoLongMins}m</span><button class="pomo-adj" onclick="adjPomo('long',5)">+</button></div></div>
+      </div>
+    </div>`;
+  }
   return`<div class="tools-grid">
-    <div class="tool-card"><div class="tool-title">⏱ Stopwatch</div>
-      ${savedBadge}
+    <div class="tool-card"><div class="tool-title">⏱ Stopwatch</div>${savedBadge}
       <select class="log-sel" onchange="swSetSubject(this.value)">${sOpts}</select>
       <select class="log-sel" onchange="swSetChapter(this.value)">${cOpts}</select>
       <div class="clock-display" id="sw-display">${fmtTime(elapsed)}</div>
       <div class="clock-sub">${swChapterName?'Logging to: '+escH(swChapterName):'Select subject & chapter above'}</div>
       <div class="tool-controls"><button class="btn-tool primary" onclick="swToggle()">${swRunning?'Pause':'Start'}</button><button class="btn-tool" onclick="swReset()">Reset</button><button class="btn-tool" onclick="swLog()">Log session</button></div>
     </div>
-    <div class="tool-card"><div class="tool-title">🍅 Pomodoro</div>
-      <div class="pomo-mode"><button class="pomo-tab ${pomoMode==='focus'?'active':''}" onclick="setPomoMode('focus')">Focus</button><button class="pomo-tab ${pomoMode==='break'?'active':''}" onclick="setPomoMode('break')">Break</button><button class="pomo-tab ${pomoMode==='long'?'active':''}" onclick="setPomoMode('long')">Long break</button></div>
-      <div class="pomo-ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="6"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--accent2)" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${dash}" stroke-linecap="round" id="pomo-arc"/></svg><div class="pomo-ring-text"><div class="pomo-time" id="pomo-display">${fmtTime(pomoSecsLeft*1000)}</div><div class="pomo-phase">${phaseLabel}</div></div></div>
-      <div class="pomo-count">${pomoCount} pomodoro${pomoCount!==1?'s':''} complete</div>
-      <div class="tool-controls"><button class="btn-tool primary" onclick="pomoToggle()">${pomoRunning?'Pause':'Start'}</button><button class="btn-tool" onclick="pomoReset()">Reset</button></div>
-      <div class="pomo-settings">
-        <div class="pomo-sf"><div class="pomo-sl">Focus</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('focus',-5)">−</button><span class="pomo-val">${pomoFocusMins}m</span><button class="pomo-adj" onclick="adjPomo('focus',5)">+</button></div></div>
-        <div class="pomo-sf"><div class="pomo-sl">Break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('break',-1)">−</button><span class="pomo-val">${pomoBreakMins}m</span><button class="pomo-adj" onclick="adjPomo('break',1)">+</button></div></div>
-        <div class="pomo-sf"><div class="pomo-sl">Long break</div><div class="pomo-sr"><button class="pomo-adj" onclick="adjPomo('long',-5)">−</button><span class="pomo-val">${pomoLongMins}m</span><button class="pomo-adj" onclick="adjPomo('long',5)">+</button></div></div>
-      </div>
-    </div>
+    ${pomoCard}
   </div>
   <div class="section-card"><div class="section-title" style="font-size:15px;margin-bottom:.6rem">Today's sessions</div>
     ${todaySessions.length?todaySessions.slice().reverse().map(s=>`<div class="session-item"><span class="sess-subj">${escH(s.subject)}</span><span class="sess-ch">${escH(s.chapterName)}</span><span class="sess-dur">${fmtDur(s.duration)}</span></div>`).join(''):'<div class="empty" style="padding:1rem">No sessions today yet.</div>'}
@@ -1156,56 +850,28 @@ function renderResources(){
   const folders=getResourceFolders();const courseLabel=isNISM()?NISM_DATA[userSeries]?.label:'CA '+userCourse;
   let html=`<div class="section-card"><div class="section-title">Resources</div><div class="section-sub">${courseLabel} · ${folders.length} folder${folders.length!==1?'s':''}</div>`;
   if(!folders.length){html+=`<div class="empty">No folders configured.</div></div>`;return html;}
-  folders.forEach(folder=>{
-    const isOpen=expandedFolders.has(folder.id);
+  folders.forEach(folder=>{const isOpen=expandedFolders.has(folder.id);
     html+=`<div class="resource-folder"><div class="resource-folder-head" onclick="toggleFolder('${folder.id}')"><span class="rf-chevron${isOpen?' open':''}">▶</span><span class="rf-icon">${folder.icon}</span><span class="rf-name">${folder.name}</span><span class="rf-count">${folder.items.length} item${folder.items.length!==1?'s':''}</span></div>`;
-    if(isOpen){html+=`<div class="resource-folder-body">`;
-      if(!folder.items.length)html+=`<div class="res-empty">No resources added yet.</div>`;
-      else folder.items.forEach((item,i)=>{
-        const tid=`yt-${folder.id}-${i}`;
+    if(isOpen){html+=`<div class="resource-folder-body">`;if(!folder.items.length)html+=`<div class="res-empty">No resources added yet.</div>`;
+      else folder.items.forEach((item,i)=>{const tid=`yt-${folder.id}-${i}`;
         if(item.type==='yt-playlist'||item.type==='yt-video'){html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item"><div class="yt-thumb-wrap"><div class="yt-thumb-placeholder">▶</div><img id="${tid}" class="yt-thumb-img" data-url="${item.url}" src="" alt="" style="display:none"></div><div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">YouTube ${item.type==='yt-playlist'?'Playlist':'Video'} · Opens in browser</div></div><span class="res-arrow">↗</span></a>`;}
         else if(item.type==='pdf'){const vUrl=item.url.includes('drive.google.com/file')?item.url.replace('/view','/preview').replace('/edit','/preview'):item.url;html+=`<a href="${vUrl}" target="_blank" rel="noopener" class="resource-item"><div class="res-type-icon icon-pdf">📄</div><div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">PDF · Opens in browser</div></div><span class="res-arrow">↗</span></a>`;}
         else if(item.type==='gdrive-folder'){html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item"><div class="res-type-icon icon-drive">📂</div><div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">Google Drive Folder</div></div><span class="res-arrow">↗</span></a>`;}
         else{html+=`<a href="${item.url}" target="_blank" rel="noopener" class="resource-item"><div class="res-type-icon icon-link">🔗</div><div class="res-info"><div class="res-title">${escH(item.title)}</div><div class="res-sub">External link</div></div><span class="res-arrow">↗</span></a>`;}
-      });html+=`</div>`;}
-    html+=`</div>`;
-  });
-  return html+`</div>`;
-}
-async function loadYTThumb(url,imgId){
-  if(ytThumbCache[url]){const el=document.getElementById(imgId);if(el){el.src=ytThumbCache[url];el.style.display='block';}return;}
-  try{const r=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);if(!r.ok)return;const d=await r.json();if(d.thumbnail_url){ytThumbCache[url]=d.thumbnail_url;const el=document.getElementById(imgId);if(el){el.src=d.thumbnail_url;el.style.display='block';}}}catch(e){}
-}
+      });html+=`</div>`;}html+=`</div>`;});return html+`</div>`;}
+async function loadYTThumb(url,imgId){if(ytThumbCache[url]){const el=document.getElementById(imgId);if(el){el.src=ytThumbCache[url];el.style.display='block';}return;}try{const r=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);if(!r.ok)return;const d=await r.json();if(d.thumbnail_url){ytThumbCache[url]=d.thumbnail_url;const el=document.getElementById(imgId);if(el){el.src=d.thumbnail_url;el.style.display='block';}}}catch(e){}}
 function loadAllYTThumbs(){document.querySelectorAll('.yt-thumb-img').forEach(img=>{if(img.dataset.url)loadYTThumb(img.dataset.url,img.id);});}
 
-// ══ AMBIENT ══
+// ══ AMBIENT & MUSIC ══
 function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();}
 function makeNoiseBuffer(brown){const bs=2*audioCtx.sampleRate,buf=audioCtx.createBuffer(1,bs,audioCtx.sampleRate),data=buf.getChannelData(0);if(brown){let last=0;for(let i=0;i<bs;i++){const w=Math.random()*2-1;data[i]=(last+0.02*w)/1.02;last=data[i];data[i]*=3.5;}}else for(let i=0;i<bs;i++)data[i]=Math.random()*2-1;return buf;}
 function toggleAmbient(type){initAudio();if(audioNodes[type]){try{audioNodes[type].source.stop();}catch(e){}delete audioNodes[type];renderView();return;}Object.keys(audioNodes).forEach(k=>{try{audioNodes[k].source.stop();}catch(e){}delete audioNodes[k];});const source=audioCtx.createBufferSource();source.buffer=makeNoiseBuffer(type==='brown');source.loop=true;const gain=audioCtx.createGain();gain.gain.value=ambientVolume;if(type==='rain'){const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=1200;f.Q.value=0.6;source.connect(f);f.connect(gain);}else source.connect(gain);gain.connect(audioCtx.destination);source.start();audioNodes[type]={source,gain};renderView();}
 function setVolume(val){ambientVolume=val/100;Object.values(audioNodes).forEach(n=>n.gain.gain.value=ambientVolume);}
-
-// ══ MUSIC ══
-function renderMusic(){
-  const types=[{id:'rain',icon:'🌧',label:'Rain'},{id:'white',icon:'📻',label:'White Noise'},{id:'brown',icon:'🌊',label:'Brown Noise'}];
-  return`<div class="music-card"><div class="tool-title">Ambient sounds</div><div class="ambient-grid">${types.map(t=>`<button class="ambient-btn ${audioNodes[t.id]?'playing':''}" onclick="toggleAmbient('${t.id}')"><span class="ambient-icon">${t.icon}</span><span>${t.label}</span></button>`).join('')}</div><div class="vol-row"><span class="vol-label">Volume</span><input type="range" class="vol-slider" min="0" max="100" value="${ambientVolume*100}" onchange="setVolume(this.value)"></div></div>
-  <div class="music-card"><div class="tool-title">Lofi study playlist</div>
-    <div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 1</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/3Zmk5G6h-qo" frameborder="0" allowfullscreen></iframe></div></div>
-    <div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 2</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/O5f0pIlCKww" frameborder="0" allowfullscreen></iframe></div></div>
-  </div>`;
-}
+function renderMusic(){const types=[{id:'rain',icon:'🌧',label:'Rain'},{id:'white',icon:'📻',label:'White Noise'},{id:'brown',icon:'🌊',label:'Brown Noise'}];return`<div class="music-card"><div class="tool-title">Ambient sounds</div><div class="ambient-grid">${types.map(t=>`<button class="ambient-btn ${audioNodes[t.id]?'playing':''}" onclick="toggleAmbient('${t.id}')"><span class="ambient-icon">${t.icon}</span><span>${t.label}</span></button>`).join('')}</div><div class="vol-row"><span class="vol-label">Volume</span><input type="range" class="vol-slider" min="0" max="100" value="${ambientVolume*100}" onchange="setVolume(this.value)"></div></div><div class="music-card"><div class="tool-title">Lofi study playlist</div><div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 1</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/3Zmk5G6h-qo" frameborder="0" allowfullscreen></iframe></div></div><div class="yt-block"><div class="yt-label">Lofi Beats — Study Mix 2</div><div class="yt-embed"><iframe width="100%" height="220" src="https://www.youtube.com/embed/O5f0pIlCKww" frameborder="0" allowfullscreen></iframe></div></div></div>`;}
 
 // ══ AUTO LOGIN ══
 async function checkAutoLogin(){
-  try{
-    const saved=localStorage.getItem('last_profile');if(!saved)return;
-    const p=JSON.parse(saved);if(!p.userName)return;
-    userName=p.userName;userCourse=p.userCourse||'Final';userGroup=p.userGroup||'Both';
-    userSeries=p.userSeries||'IX';userAttempt=p.userAttempt||'';
-    studyStartDate=p.studyStartDate||null;streakMinMins=p.streakMinMins||30;
-    launchApp();
-    await loadData();applyTheme();renderThemeToggle();initProgress();buildSidebar();renderView();
-    restoreSwState();startSwPersistence();
-  }catch(e){}
+  try{const saved=localStorage.getItem('last_profile');if(!saved)return;const p=JSON.parse(saved);if(!p.userName)return;userName=p.userName;userCourse=p.userCourse||'Final';userGroup=p.userGroup||'Both';userSeries=p.userSeries||'IX';userAttempt=p.userAttempt||'';studyStartDate=p.studyStartDate||null;launchApp();await loadData();applyTheme();renderThemeToggle();initProgress();buildSidebar();renderView();restoreSwState();startSwPersistence();}catch(e){}
 }
 
 // ══ INIT ══
